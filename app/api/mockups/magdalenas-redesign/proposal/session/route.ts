@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
-import { DIRECTIONS, PROPOSAL_SLUG, isPaidBooking } from '@/lib/mockups/magdalenas-redesign/core.mjs';
+import { DIRECTIONS, PROPOSAL_SLUG, isPaidBooking, paymentPlan } from '@/lib/mockups/magdalenas-redesign/core.mjs';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
@@ -9,6 +9,8 @@ export async function GET(req: NextRequest) {
   try {
     const session = await stripe.checkout.sessions.retrieve(id);
     if (session.metadata?.proposalSlug !== PROPOSAL_SLUG) return NextResponse.json({ error: 'Payment not found.' }, { status: 404 });
-    return NextResponse.json({ paid: isPaidBooking(session), direction: DIRECTIONS[session.metadata.direction as keyof typeof DIRECTIONS] ?? null }, { headers: { 'Cache-Control': 'private, no-store' } });
+    const plan = paymentPlan(session.metadata.paymentPlan);
+    return NextResponse.json({ paid: isPaidBooking(session), amountPaidCents: plan?.amountCents ?? null, balanceCents: plan?.balanceCents ?? null,
+      direction: DIRECTIONS[session.metadata.direction as keyof typeof DIRECTIONS] ?? null }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch { return NextResponse.json({ error: 'Could not verify this payment.' }, { status: 404 }); }
 }

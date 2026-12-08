@@ -9,6 +9,18 @@ async function post(path, data) {
   return result;
 }
 const booking = document.querySelector('#booking-form');
+if (booking) {
+  const select = booking.elements.paymentPlan;
+  const updatePayment = () => {
+    const split = select.value === 'split';
+    booking.querySelector('button[type=submit]').textContent = split ? 'Start redesign · Pay $250' : 'Purchase redesign · Pay $500';
+    document.querySelector('#payment-summary').textContent = split
+      ? 'Pay $250 today. The remaining $250 will be invoiced upon completion. No automatic second charge.'
+      : 'Pay $500 today. No remaining balance.';
+  };
+  select.addEventListener('change', updatePayment);
+  updatePayment();
+}
 booking?.addEventListener('submit', async event => {
   event.preventDefault();
   const button = booking.querySelector('button[type=submit]');
@@ -50,7 +62,10 @@ if (booking) {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Could not verify payment.');
         if (data.paid) {
-          booking.innerHTML = '<p class="cap" style="color:#B8A893">Purchase confirmed</p><h2 class="serif" style="font-size:36px">Thank you.</h2><p>Your $500 website redesign purchase is confirmed.</p><p id="paid-direction"></p><p>Next, send your photo without the text and confirm the apostrophe in Magdalena’s. We’ll be in touch to get started.</p><a href="' + BASE + '">Back to overview</a>';
+          booking.innerHTML = '<p class="cap" style="color:#B8A893">Purchase confirmed</p><h2 class="serif" style="font-size:36px">Thank you.</h2><p>Your $500 website redesign purchase is confirmed.</p><p id="paid-summary"></p><p id="paid-direction"></p><p>Next, send your photo without the text and confirm the apostrophe in Magdalena’s. We’ll be in touch to get started.</p><a href="' + BASE + '">Back to overview</a>';
+          document.querySelector('#paid-summary').textContent = data.balanceCents === 25000
+            ? '$250 deposit received. The remaining $250 will be invoiced upon completion. No automatic second charge.'
+            : '$500 received. Paid in full.';
           document.querySelector('#paid-direction').textContent = data.direction;
           sessionStorage.removeItem('magdalena-booking-attempt');
         } else if (++tries < 6) { status.textContent = 'Payment is still processing. Checking again…'; setTimeout(check, 2500); }
