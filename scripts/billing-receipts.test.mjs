@@ -17,6 +17,33 @@ function load(path, deps) {
   return loadedModule.exports;
 }
 
+test("shared webhook accepts the separate Magdalena signing secret", async () => {
+  const oldGeneral = process.env.STRIPE_WEBHOOK_SECRET;
+  const oldMagdalena = process.env.STRIPE_WEBHOOK_SECRET_MAGDALENASMOCKUP;
+  process.env.STRIPE_WEBHOOK_SECRET = 'general-test';
+  process.env.STRIPE_WEBHOOK_SECRET_MAGDALENASMOCKUP = 'magdalena-test';
+  try {
+    let fulfilled = 0;
+    const { POST } = load('app/api/stripe/webhook/route.ts', {
+      '@/lib/stripe': { stripe: { webhooks: { constructEvent(body, signature, secret) {
+        assert.equal(body, 'raw');
+        if (signature !== secret) throw new Error('Invalid signature');
+        return { type: 'checkout.session.completed', data: { object: { id: 'cs_test' } } };
+      } } } },
+      '@/lib/mockups/magdalenas-redesign/fulfillment': { async fulfillMagdalenaCheckout() { fulfilled++; } },
+    });
+    const request = signature => new Request('https://cel3interactive.com/api/stripe/webhook', { method: 'POST', body: 'raw', headers: { 'stripe-signature': signature } });
+    assert.equal((await POST(request('magdalena-test'))).status, 200);
+    assert.equal((await POST(request('general-test'))).status, 200);
+    assert.equal((await POST(request('invalid'))).status, 400);
+    assert.equal(fulfilled, 2);
+  } finally {
+    for (const [key, value] of [['STRIPE_WEBHOOK_SECRET', oldGeneral], ['STRIPE_WEBHOOK_SECRET_MAGDALENASMOCKUP', oldMagdalena]]) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+});
+
 test("paid receipts persist their payload, deduplicate, and stop unsafe late retries", async () => {
   const previous = { key: process.env.RESEND_API_KEY, from: process.env.RESEND_FROM_EMAIL };
   process.env.RESEND_API_KEY = "test";

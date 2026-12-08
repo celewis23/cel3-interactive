@@ -6,16 +6,20 @@ import { fulfillMagdalenaCheckout } from "@/lib/mockups/magdalenas-redesign/fulf
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) return NextResponse.json({ error: "Webhook is not configured" }, { status: 503 });
+  const secrets = [process.env.STRIPE_WEBHOOK_SECRET, process.env.STRIPE_WEBHOOK_SECRET_MAGDALENASMOCKUP]
+    .filter((secret): secret is string => Boolean(secret));
+  if (!secrets.length) return NextResponse.json({ error: "Webhook is not configured" }, { status: 503 });
   const signature = request.headers.get("stripe-signature");
   if (!signature) return NextResponse.json({ error: "Missing signature" }, { status: 400 });
   let event;
-  try {
-    event = stripe.webhooks.constructEvent(await request.text(), signature, secret);
-  } catch {
-    return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+  const body = await request.text();
+  for (const secret of secrets) {
+    try {
+      event = stripe.webhooks.constructEvent(body, signature, secret);
+      break;
+    } catch { /* Another configured endpoint may have signed this event. */ }
   }
+  if (!event) return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   try {
     if (event.type === "invoice.paid") {
       await sendPaidInvoiceReceipt(event.data.object);
