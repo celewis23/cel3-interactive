@@ -1,0 +1,31 @@
+{
+  "projectId": "prj_6zz2N4HC9KQlmvnDDGHpMB7CAjXv",
+  "teamId": "team_TiBsCvg6TESoU95AVqToWZgI",
+  "origin": "https://cel3interactive.com",
+  "environment": "production",
+  "approvedAt": "2026-12-08",
+  "applicationsRemainPrivate": true,
+  "backupVerified": true,
+  "backupAt": "2026-12-08T06:18:38.836Z",
+  "backupTableCount": 34,
+  "backupRows": 25104,
+  "backupSha256": "23b1902122f99e7eb94b9a49d3b6135e28b2628dbfb0442ba73a80d92e0dcf8d",
+  "managedRestoreVerified": false,
+  "migrated": true,
+  "blobStoreId": "store_3tZkqK7OzLqHZdPh",
+  "blobConnected": true,
+  "configured": true,
+  "productionOrigin": "https://cel3interactive.com",
+  "deploymentId": "dpl_8xWCHEw2u1tRurXoRiY3HyY8vXXG",
+  "deploymentUrl": "https://cel3-interactive-a83gbkoqc-cls-projects-d55444a4.vercel.app",
+  "deploymentStatus": "READY",
+  "commit": "7d4e384d5c5e6daf8b3a9e2d2f817d1375af8e7c",
+  "validatorEnvironment": {
+    "name": "app-hub-validation",
+    "requiredReviewer": "celewis23",
+    "branch": "main",
+    "workerScopeOnly": true,
+    "credentialDays": 30,
+    "recurringWorkerEnabled": false
+  }
+}

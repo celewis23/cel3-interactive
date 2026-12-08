@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-08T06:27:14.782Z",
+  "source": "Verified encrypted pre-Hub production snapshot",
+  "restoreTarget": "Separate local PGlite PostgreSQL engine; no live database changes",
+  "tablesVerified": 34,
+  "rowsVerified": 25104,
+  "foreignKeysRevalidated": true,
+  "identitySequencesReset": true,
+  "managedProviderRestoreVerified": false
+}

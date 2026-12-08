@@ -2,6 +2,11 @@
 
 ## Latest acceptance — 2026-12-08
 
+- [Hosted CI run 48000325211](https://github.com/celewis23/cel3-interactive/actions/runs/48000325211): clean npm install, Hub tests, full TypeScript check, Android Direct/Play builds, Java unit test and real signed-sample parsing in the restricted container passed. Initial runner setup/runtime failures were corrected and are not reported as successful runs.
+- Approved production pre-migration snapshot: **34 tables / 25,104 rows** restored into a separate local PostgreSQL engine with exact row checks, foreign-key revalidation and identity-sequence reset. See `production-recovery-results.json`.
+- Approved production private storage: actual write/authenticated read passed; anonymous access returned 403; the verification object was removed. Production signing key/pin verification passed.
+- Production existing owner login/PIN and Hub overview passed; registry contains only internal/draft Bounce, anonymous metadata access returned 401 and detail access returned 404. Worker authentication passed with an empty queue; worker registry access returned 403.
+
 - `npm audit`: zero findings following focused dependency remediation.
 - Full TypeScript check and targeted App Hub ESLint: passed.
 - Selected Hub/auth/document/activity/audit/email/attachment regression run: **71 tests passed**.

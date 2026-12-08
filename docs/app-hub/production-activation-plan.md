@@ -1,5 +1,7 @@
 # Production activation plan
 
+Approved and executed on 2026-12-08, including separately approved GitHub worker-secret/protection setup. See [the activation record](production-activation.md). This plan remains the reviewed scope; it does not authorize future application publication or recurring workers.
+
 Prepared against the existing production project and database on 2026-12-08. This is the concrete infrastructure plan required by the original request's sensitive/billable-operation approval clause.
 
 - Target: existing Vercel project `cel3-interactive` (`prj_6zz2N4HC9KQlmvnDDGHpMB7CAjXv`) and existing PostgreSQL database `cel3_interactive`.

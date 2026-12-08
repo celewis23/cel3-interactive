@@ -52,6 +52,13 @@ node scripts/app-hub/staging-deploy.mjs
 node scripts/app-hub/staging-worker.mjs
 # Recheck the existing live signed-update/download/withdrawal results:
 node scripts/app-hub/staging-live-test.mjs verify
+# Rehearse encrypted recovery into a separate local PostgreSQL engine:
+node scripts/app-hub/staging-recovery-check.mjs
+# Verify bounded concurrency and a delayed reader using the actual sample:
+node scripts/app-hub/staging-delivery-check.mjs
+# Optional browser QA tools remain outside application dependencies:
+npm install --prefix .app-hub-staging/qa playwright @axe-core/playwright --ignore-scripts --no-audit --no-fund
+node scripts/app-hub/staging-browser-check.mjs
 ```
 
 `staging-provision.mjs` is the operator provisioning utility. It refuses mismatched staging resource identities and stores secrets only in the ignored directory. Keep that directory securely backed up while this environment is in use. Do not rerun sample uploads against immutable completed paths; create a new actual build/version for a different binary.
@@ -71,3 +78,5 @@ Real Android installation, app-data preservation, notification/background behavi
 Next.js and its ESLint configuration were updated to **16.5.1** for the staging deployment. The updated module passed 56 existing/Hub checks, Vercel's optimized build/type check, and live API/storage tests. npm no longer reports a Next.js advisory; other repository dependencies still report 28 advisories (1 critical, 19 high, 8 moderate) and require review before production activation. No blanket forced dependency upgrade was applied.
 
 Final browser rerun passed: Chrome at 1440×1000 and 390×844, storefront light/dark plus authenticated populated overview, with zero WCAG 2 A/AA / 2.1 AA axe violations, no horizontal page overflow and no page exceptions. This is automated page coverage, not a full accessibility certification; see staging-browser-results.json.
+
+Expanded browser acceptance also passed all 20 checks: storefront dark/light plus all eight console tabs at 1440 and 390 pixels, including the registry form and real sample release details. The scrollable Developer Center example is keyboard focusable. No horizontal page overflow, page exceptions or tested WCAG axe violations were observed. See staging-browser-results.json and scripts/app-hub/staging-browser-check.mjs.

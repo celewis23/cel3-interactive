@@ -1,5 +1,14 @@
 # Changelog
 
+## Approved production activation — 2026-12-08
+
+- Backed up and locally restored all 34 existing production tables and 25,104 rows before additive Hub migration.
+- Provisioned dedicated private production storage and separate Ed25519 signing identity; retained the existing domain and login/PIN.
+- Activated the private/draft Project Bounce registry without publishing any sample or production Android release.
+- Configured the separately approved main-only GitHub validator environment with required owner review and a worker-only encrypted credential.
+- Verified protected access, private Blob denial, signing identity and worker scope. Hosted web, Android builds/unit tests and actual restricted-container parsing passed.
+- Added App Hub-specific light-theme contrast styling following production browser verification.
+
 ## Staging acceptance and hardening — 2026-12-08
 
 - Activated isolated staging and verified real sample upload, validation, publication, signed discovery, download and withdrawal.

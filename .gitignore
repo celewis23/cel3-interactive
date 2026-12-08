@@ -71,3 +71,6 @@ client-packages/
 artifacts/juliansjuicebox-app-layout/
 artifacts/admin-notifications/
 artifacts/annual-statements/
+
+# Private production activation backups and signing material
+.app-hub-production/

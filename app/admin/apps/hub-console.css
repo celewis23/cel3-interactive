@@ -1,0 +1,36 @@
+/* Keep contrast local to App Hub while honoring the backoffice theme setting. */
+[data-admin-theme="light"]
+  .admin-shell
+  .app-hub-console
+  :is(
+    .text-white\/40,
+    .text-white\/45,
+    .text-white\/50,
+    .text-white\/55,
+    .text-white\/60,
+    .text-white\/65
+  ) {
+  color: #52525b !important;
+}
+
+[data-admin-theme="light"]
+  .admin-shell
+  .app-hub-console
+  :is(.text-sky-200, .text-sky-300, .text-sky-400) {
+  color: #075985 !important;
+}
+
+[data-admin-theme="light"] .admin-shell .app-hub-console .text-red-200 {
+  color: #991b1b !important;
+}
+
+[data-admin-theme="light"] .admin-shell .app-hub-console .text-amber-200 {
+  color: #92400e !important;
+}
+
+[data-admin-theme="light"]
+  .admin-shell
+  .app-hub-console
+  :is(.text-emerald-200, .text-emerald-300) {
+  color: #065f46 !important;
+}

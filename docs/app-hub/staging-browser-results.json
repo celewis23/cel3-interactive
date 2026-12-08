@@ -1,53 +1,141 @@
 {
-  "checkedAt": "2026-12-08T06:05:49.213Z",
-  "browser": "Local Google Chrome via Playwright",
-  "scope": "Actual staging pages; 1440x1000 and 390x844, storefront light/dark and authenticated overview",
+  "checkedAt": "2026-12-08T06:12:39.490Z",
+  "browser": "Google Chrome via Playwright",
+  "scope": "Actual staging storefront light/dark and all eight console tabs, including registry form and real sample release data",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 390,
+      "height": 1000
+    }
+  ],
   "results": [
     {
-      "page": "store",
+      "page": "storefront",
       "width": 1440,
       "theme": "dark",
       "horizontalOverflow": false,
-      "axeWcagViolations": 0,
-      "pageErrors": 0
+      "axeWcagViolations": []
     },
     {
-      "page": "store",
+      "page": "storefront",
       "width": 1440,
       "theme": "light",
       "horizontalOverflow": false,
-      "axeWcagViolations": 0,
-      "pageErrors": 0
+      "axeWcagViolations": []
     },
     {
-      "page": "admin",
+      "page": "Overview",
       "width": 1440,
       "horizontalOverflow": false,
-      "axeWcagViolations": 0,
-      "pageErrors": 0
+      "axeWcagViolations": []
     },
     {
-      "page": "store",
+      "page": "Applications",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Releases",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Distribution",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Analytics",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Developer Center",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Security",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Settings",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "storefront",
       "width": 390,
       "theme": "dark",
       "horizontalOverflow": false,
-      "axeWcagViolations": 0,
-      "pageErrors": 0
+      "axeWcagViolations": []
     },
     {
-      "page": "store",
+      "page": "storefront",
       "width": 390,
       "theme": "light",
       "horizontalOverflow": false,
-      "axeWcagViolations": 0,
-      "pageErrors": 0
+      "axeWcagViolations": []
     },
     {
-      "page": "admin",
+      "page": "Overview",
       "width": 390,
       "horizontalOverflow": false,
-      "axeWcagViolations": 0,
-      "pageErrors": 0
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Applications",
+      "width": 390,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Releases",
+      "width": 390,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Distribution",
+      "width": 390,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Analytics",
+      "width": 390,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Developer Center",
+      "width": 390,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Security",
+      "width": 390,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
+    },
+    {
+      "page": "Settings",
+      "width": 390,
+      "horizontalOverflow": false,
+      "axeWcagViolations": []
     }
   ],
   "automatedChecksAreNotFullAccessibilityCertification": true

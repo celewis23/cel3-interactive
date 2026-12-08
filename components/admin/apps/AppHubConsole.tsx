@@ -241,7 +241,7 @@ export default function AppHubConsole() {
     });
   }
   return (
-    <div className="mx-auto max-w-7xl space-y-6 pb-12">
+    <div className="app-hub-console mx-auto max-w-7xl space-y-6 pb-12">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm tracking-[0.2em] text-sky-400">

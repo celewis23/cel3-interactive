@@ -4,9 +4,9 @@ State: **draft / not integrated**. No Project Bounce codebase or signed APK was 
 
 Registered draft slug after migration: `project-bounce`. Name: Project Bounce. Subtitle: Performance Lab. Category: Health & Fitness. Publisher: CEL3 Interactive. Visibility: internal. There is no package identity or trusted certificate registered by the seed.
 
-Initial deployment candidate: `https://cel3interactive.com/api/v1`. The proposed `https://apps.cel3interactive.com/api/v1` requires domain setup and approval. Neither endpoint's App Hub deployment has been verified; use HUB_PUBLIC_ORIGIN from the approved environment after activation.
+Verified production API origin: `https://cel3interactive.com/api/v1`. Production Project Bounce is internal/draft, with no package identity, certificate or release. The alternative `https://apps.cel3interactive.com/api/v1` would require separate domain setup and approval; no DNS change was made.
 
-Verified staging API: `https://cel3-app-hub-staging.vercel.app/api/v1`. Its internal Project Bounce listing remains a draft without a package identity or APK. The successful live distribution test used the explicitly identified SDK sample, not Bounce. Staging public manifest pins are available in `staging-manifest-public-key.json`; use production pins only after a separately approved production deployment.
+Verified staging API: `https://cel3-app-hub-staging.vercel.app/api/v1`. Its internal Project Bounce listing remains a draft without a package identity or APK. The successful live distribution test used the explicitly identified SDK sample, not Bounce. Staging pins are in `staging-manifest-public-key.json`; production pins are in `production-manifest-public-key.json`. Never substitute the staging key for the production pin. The connected GitHub repository search also returned no Bounce repository; the actual separate project inputs remain required.
 
 Before giving the integration agent a production configuration, supply:
 

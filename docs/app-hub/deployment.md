@@ -1,6 +1,6 @@
 # Deployment and activation
 
-Staging was activated after user approval; see [the verified activation record](staging-activation.md). The checklist below describes the rollout requirements. Production migration/deployment and custom DNS changes remain pending separate authorization.
+Staging and production were activated after explicit approval. See [staging verification](staging-activation.md) and [production activation](production-activation.md). The checklist below records the rollout requirements; no custom DNS change was made.
 
 ## Approval required
 
