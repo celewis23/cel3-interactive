@@ -6,6 +6,8 @@
 - Approved production pre-migration snapshot: **34 tables / 25,104 rows** restored into a separate local PostgreSQL engine with exact row checks, foreign-key revalidation and identity-sequence reset. See `production-recovery-results.json`.
 - Approved production private storage: actual write/authenticated read passed; anonymous access returned 403; the verification object was removed. Production signing key/pin verification passed.
 - Production existing owner login/PIN and Hub overview passed; registry contains only internal/draft Bounce, anonymous metadata access returned 401 and detail access returned 404. Worker authentication passed with an empty queue; worker registry access returned 403.
+- Final live production browser checks passed all 32 console tab/theme/viewport combinations and storefront dark/light checks at desktop/mobile widths. No tested WCAG axe violations remained inside App Hub after the scoped light-theme corrections. See `production-live-results.json`.
+- Production activation refusal paths passed in a credential-free local fixture: explicit `--apply` is required, and a missing established signing key is not regenerated. No production operations were performed by these refusal tests.
 
 - `npm audit`: zero findings following focused dependency remediation.
 - Full TypeScript check and targeted App Hub ESLint: passed.

@@ -1,0 +1,275 @@
+{
+  "checkedAt": "2026-12-08T06:36:19.975Z",
+  "environment": "production",
+  "origin": "https://cel3interactive.com",
+  "checks": [
+    "existing owner login/PIN and configured Hub overview",
+    "only Project Bounce internal/draft; no test listing",
+    "anonymous private API and detail access rejected"
+  ],
+  "browserResults": [
+    {
+      "page": "storefront",
+      "width": 1440,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "storefront",
+      "width": 1440,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "admin overview",
+      "width": 1440,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "admin overview",
+      "width": 1440,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "storefront",
+      "width": 390,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "storefront",
+      "width": 390,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "admin overview",
+      "width": 390,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "admin overview",
+      "width": 390,
+      "theme": "light",
+      "violations": []
+    }
+  ],
+  "productionReleasesPublished": 0,
+  "deviceTestingDeferred": true,
+  "verifiedApplicationCommit": "ac69d6ed1ec48c0f4d2281ca8be9b60a45ee510a",
+  "consoleTabs": [
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tab": "Overview",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tab": "Applications",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tab": "Releases",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tab": "Distribution",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tab": "Analytics",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tab": "Developer Center",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tab": "Security",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tab": "Settings",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tab": "Overview",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tab": "Applications",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tab": "Releases",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tab": "Distribution",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tab": "Analytics",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tab": "Developer Center",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tab": "Security",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "tab": "Settings",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tab": "Overview",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tab": "Applications",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tab": "Releases",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tab": "Distribution",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tab": "Analytics",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tab": "Developer Center",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tab": "Security",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tab": "Settings",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tab": "Overview",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tab": "Applications",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tab": "Releases",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tab": "Distribution",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tab": "Analytics",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tab": "Developer Center",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tab": "Security",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tab": "Settings",
+      "violations": []
+    }
+  ],
+  "privateStorage": {
+    "authenticatedReadWrite": true,
+    "anonymousStatus": 403,
+    "probeObjectRemoved": true
+  },
+  "signingIdentityVerified": true,
+  "workerAuthorization": {
+    "claimSucceeded": true,
+    "queueEmpty": true,
+    "registryAccessDeniedStatus": 403
+  },
+  "githubProtection": {
+    "environment": "app-hub-validation",
+    "allowedBranch": "main",
+    "requiredReviewer": "celewis23",
+    "encryptedWorkerSecretPresent": true
+  },
+  "automatedChecksAreNotFullAccessibilityCertification": true
+}

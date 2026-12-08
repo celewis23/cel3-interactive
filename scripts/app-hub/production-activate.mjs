@@ -9,6 +9,7 @@ import {
   createCipheriv,
   createDecipheriv,
   createHash,
+  createPublicKey,
 } from "node:crypto";
 import nextEnv from "@next/env";
 import { neon } from "@neondatabase/serverless";
@@ -50,6 +51,30 @@ if (
 const save = () =>
   fs.writeFile(statePath, JSON.stringify(state, null, 2) + "\n");
 let secrets = await read(directory + "/secrets.json", {});
+if (state.configured) {
+  if (!secrets.HUB_MANIFEST_PRIVATE_KEY)
+    throw Error(
+      "Restore the established production signing secret; activation must never silently rotate it",
+    );
+  const pin = await read(
+    "docs/app-hub/production-manifest-public-key.json",
+    {},
+  );
+  const publicKey = createPublicKey(secrets.HUB_MANIFEST_PRIVATE_KEY)
+    .export({ type: "spki", format: "der" })
+    .toString("base64");
+  if (
+    publicKey !== pin.x509Ed25519PublicKeyBase64 ||
+    secrets.HUB_MANIFEST_KEY_ID !== pin.keyId
+  )
+    throw Error(
+      "Local production signing identity differs from the established public pin",
+    );
+}
+if (state.backupVerified) {
+  await fs.access(directory + "/pre-hub-database.enc");
+  await fs.access(directory + "/backup-key.bin");
+}
 const saveSecrets = () =>
   fs.writeFile(directory + "/secrets.json", JSON.stringify(secrets, null, 2), {
     mode: 0o600,

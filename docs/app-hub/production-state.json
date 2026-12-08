@@ -16,10 +16,10 @@
   "blobConnected": true,
   "configured": true,
   "productionOrigin": "https://cel3interactive.com",
-  "deploymentId": "dpl_8xWCHEw2u1tRurXoRiY3HyY8vXXG",
-  "deploymentUrl": "https://cel3-interactive-a83gbkoqc-cls-projects-d55444a4.vercel.app",
+  "deploymentId": "dpl_2s3fc8sDqHFAZ71Wj3ZxcP1jmdG3",
+  "deploymentUrl": "https://cel3-interactive-hhshtiqpw-cls-projects-d55444a4.vercel.app",
   "deploymentStatus": "READY",
-  "commit": "7d4e384d5c5e6daf8b3a9e2d2f817d1375af8e7c",
+  "commit": "ac69d6ed1ec48c0f4d2281ca8be9b60a45ee510a",
   "validatorEnvironment": {
     "name": "app-hub-validation",
     "requiredReviewer": "celewis23",
@@ -27,5 +27,7 @@
     "workerScopeOnly": true,
     "credentialDays": 30,
     "recurringWorkerEnabled": false
-  }
+  },
+  "liveVerifiedAt": "2026-12-08T06:38:54.009Z",
+  "productionReleasesPublished": 0
 }
