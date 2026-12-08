@@ -50,6 +50,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
       - run: sdkmanager 'build-tools;35.0.0' 'platforms;android-35'
       - run: bash android/gradlew -p packages/cel3-update-sdk :library:assembleDirectRelease :library:assemblePlayRelease :library:testDirectReleaseUnitTest :sample:assembleDirectDebug :sample:assemblePlayDebug :sample:assembleDirectRelease
       - name: Exercise the network-isolated parser with a real signed test APK
