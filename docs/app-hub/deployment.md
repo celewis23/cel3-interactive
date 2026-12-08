@@ -1,6 +1,8 @@
 # Deployment and activation
 
-Staging and production were activated after explicit approval. See [staging verification](staging-activation.md) and [production activation](production-activation.md). The checklist below records the rollout requirements; no custom DNS change was made.
+Staging and production were activated after explicit approval. See [staging verification](staging-activation.md) and [production activation](production-activation.md). The checklist below records the rollout requirements.
+
+On December 8, 2026, the owner requested subdomain setup. `apps.cel3interactive.com` was attached to the existing production Vercel project using its existing Vercel nameservers and automatic DNS/TLS. Its root rewrites to `/apps`; catalog links and the admin console retain their existing paths. The canonical signed-download/API origin remains `https://cel3interactive.com`, preserving existing SDK configuration and signing identity.
 
 ## Approval required
 
@@ -10,7 +12,7 @@ Choose staging first and approve these concrete changes:
 2. Provision/link a **private** Vercel Blob store for that environment. Storage and package egress can incur provider charges. Keep staging packages and credentials separate from production.
 3. Register a new staging-only Ed25519 manifest signing secret/key ID and the approved HTTPS origin. A production key needs a separate reviewed generation/backup process.
 4. Configure an isolated validation runner and protected CI environments. Runner invocations can incur compute charges. Start with manual validation; authorize a recurring queue poller separately.
-5. Deploy the reviewed application changes to the selected Vercel environment. No new domain is required for `/apps` and `/api/v1` on the existing host. `apps.cel3interactive.com` needs an explicit DNS/domain decision before changing it.
+5. Deploy the reviewed application changes to the selected Vercel environment. `/apps` and `/api/v1` remain available on the existing host; the approved `apps.cel3interactive.com` alias also opens the catalog.
 
 Infrastructure costs depend on retained APK sizes, traffic, worker minutes and hosting plan. No purchase or plan upgrade is included in the code change.
 

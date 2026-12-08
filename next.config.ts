@@ -21,7 +21,15 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "apps.cel3interactive.com" }],
+          destination: "/apps",
+        },
+      ],
+      afterFiles: [
       { source: "/projectbounce", destination: "/projectbounce/index.html" },
       { source: "/mockups/index.html", destination: "/mockups" },
       { source: "/mockups/electric-sun-society", destination: "/mockups/electric-sun-society/index.html" },
@@ -138,7 +146,8 @@ const nextConfig: NextConfig = {
         source: `/mockups/juliansjuicebox/${d}/${route}`,
         destination: `/mockups/juliansjuicebox/_apps/${file}.dc.html`,
       }))),
-    ];
+      ],
+    };
   },
   async headers() {
     return [
