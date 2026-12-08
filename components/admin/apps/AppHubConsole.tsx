@@ -1055,7 +1055,11 @@ export default function AppHubConsole() {
             isolated validator. Approval and publication are separate
             operations.
           </p>
-          <code className="block overflow-auto rounded-xl bg-black/40 p-4 text-sm text-sky-200">
+          <code
+            tabIndex={0}
+            aria-label="Example update API request"
+            className="block overflow-auto rounded-xl bg-black/40 p-4 text-sm text-sky-200"
+          >
             GET
             /api/v1/apps/&#123;slug&#125;/updates?platform=android&amp;versionCode=1&amp;channel=stable&amp;sdkVersion=35&amp;architecture=arm64-v8a
           </code>

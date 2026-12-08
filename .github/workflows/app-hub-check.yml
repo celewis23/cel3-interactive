@@ -59,6 +59,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/hub-validator"
           cp "$ANDROID_HOME/build-tools/35.0.0/aapt" "$RUNNER_TEMP/hub-validator/aapt"
+          cp -R "$ANDROID_HOME/build-tools/35.0.0/lib64" "$RUNNER_TEMP/hub-validator/lib64"
           cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" "$RUNNER_TEMP/hub-validator/apksigner.jar"
           cp scripts/app-hub/apk-validation.mjs scripts/app-hub/container-inspect.mjs "$RUNNER_TEMP/hub-validator/"
           docker build -f scripts/app-hub/validator.Dockerfile -t "cel3-apk-validator:$GITHUB_SHA" "$RUNNER_TEMP/hub-validator"
