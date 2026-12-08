@@ -1,4 +1,8 @@
 /* Keep contrast local to App Hub while honoring the backoffice theme setting. */
+[data-admin-theme="light"] .admin-shell .app-hub-console .bg-black\/40 {
+  background-color: rgb(17 17 17 / 0.04) !important;
+}
+
 [data-admin-theme="light"]
   .admin-shell
   .app-hub-console
