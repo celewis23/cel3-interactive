@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+ <application><provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.cel3.updates" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/cel3_update_paths"/></provider></application>
+</manifest>

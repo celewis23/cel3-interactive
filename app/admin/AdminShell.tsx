@@ -33,6 +33,11 @@ const TEAM_NAV: NavItem = {
 
 const NAV: NavItem[] = [
   {
+    label: "App Hub",
+    href: "/admin/apps",
+    icon: <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>,
+  },
+  {
     label: "Dashboard",
     href: "/admin",
     icon: (
@@ -435,7 +440,7 @@ const NAV_SECTION_DEFS = [
   },
   {
     title: "Content",
-    hrefs: ["/admin/drive", "/admin/assets", "/admin/photos", "/admin/content", "/admin/case-studies"],
+    hrefs: ["/admin/apps", "/admin/drive", "/admin/assets", "/admin/photos", "/admin/content", "/admin/case-studies"],
   },
   {
     title: "Operations",

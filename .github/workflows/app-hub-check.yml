@@ -1,0 +1,73 @@
+name: App Hub checks
+on:
+  push:
+    branches: [main]
+    paths:
+      [
+        "lib/app-hub/**",
+        "app/apps/**",
+        "app/api/app-hub/**",
+        "app/api/v1/**",
+        "components/admin/apps/**",
+        "packages/cel3-update-sdk/**",
+        "db/migrations/023_app_hub.sql",
+        "scripts/app-hub*",
+        "scripts/app-hub/**",
+        "package*.json",
+        ".github/workflows/app-hub*.yml",
+      ]
+  pull_request:
+    paths:
+      [
+        "lib/app-hub/**",
+        "app/apps/**",
+        "app/api/app-hub/**",
+        "app/api/v1/**",
+        "components/admin/apps/**",
+        "packages/cel3-update-sdk/**",
+        "db/migrations/023_app_hub.sql",
+        "scripts/app-hub*",
+        "scripts/app-hub/**",
+        "package*.json",
+      ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: npm ci
+      - run: npm run test:app-hub
+      - run: npx tsc --noEmit --incremental false
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'build-tools;35.0.0' 'platforms;android-35'
+      - run: bash android/gradlew -p packages/cel3-update-sdk :library:assembleDirectRelease :library:assemblePlayRelease :library:testDirectReleaseUnitTest :sample:assembleDirectDebug :sample:assemblePlayDebug :sample:assembleDirectRelease
+      - name: Exercise the network-isolated parser with a real signed test APK
+        run: |
+          mkdir -p "$RUNNER_TEMP/hub-validator"
+          cp "$ANDROID_HOME/build-tools/35.0.0/aapt" "$RUNNER_TEMP/hub-validator/aapt"
+          cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" "$RUNNER_TEMP/hub-validator/apksigner.jar"
+          cp scripts/app-hub/apk-validation.mjs scripts/app-hub/container-inspect.mjs "$RUNNER_TEMP/hub-validator/"
+          docker build -f scripts/app-hub/validator.Dockerfile -t "cel3-apk-validator:$GITHUB_SHA" "$RUNNER_TEMP/hub-validator"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/test-only.p12" -storetype PKCS12 -storepass test-only-password -keypass test-only-password -alias sample -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=CEL3 CI Test Only'
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/test-only.p12" --ks-pass pass:test-only-password --out "$RUNNER_TEMP/sample.apk" packages/cel3-update-sdk/sample/build/outputs/apk/direct/release/sample-direct-release-unsigned.apk
+          export HUB_VALIDATOR_IMAGE="cel3-apk-validator:$GITHUB_SHA" HUB_TEST_APK="$RUNNER_TEMP/sample.apk"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {validateApkInContainer} from './scripts/app-hub/isolated-validation.mjs';
+          const result=validateApkInContainer(process.env.HUB_TEST_APK,process.env.HUB_VALIDATOR_IMAGE);
+          assert.equal(result.packageName,'com.cel3.updates.sample');
+          assert.equal(result.debuggable,false);
+          assert.equal(result.signatureVerified,true);
+          console.log('Real signed sample passed restricted-container validation.');
+          JS

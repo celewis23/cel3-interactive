@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-08T06:02:27.853Z",
+  "environment": "staging",
+  "source": "live consistent PostgreSQL snapshot and private artifact objects",
+  "restoreTarget": "separate local PGlite PostgreSQL engine; no live rows overwritten",
+  "encryption": "AES-256-GCM; key kept outside archive in ignored local directory",
+  "tableCounts": {
+    "app_documents": 22,
+    "hub_api_keys": 2,
+    "hub_applications": 2,
+    "hub_artifacts": 2,
+    "hub_audit": 26,
+    "hub_events": 11,
+    "hub_media": 0,
+    "hub_memberships": 0,
+    "hub_organizations": 1,
+    "hub_rate_limits": 8,
+    "hub_release_channels": 2,
+    "hub_releases": 2,
+    "hub_signing_identities": 1,
+    "hub_validation_jobs": 2
+  },
+  "artifactObjectsVerified": 2,
+  "signingIdentityPreserved": true,
+  "managedDatabaseRestoreVerified": false
+}

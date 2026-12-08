@@ -11,7 +11,8 @@ const readActions = new Set([
 // Page-view/click telemetry already has its own analytics store; it is not a
 // business action. Excluding it also avoids generating a log for every visit.
 // Download POSTs are private reads: never retain the access code in activity logs.
-const excluded = new Set(["/api/analytics/collect", "/api/downloads/[slug]", "/api/mockups/access"]);
+// App Hub owns transactional release/audit records. Never wrap its temporary upload credential protocol in generic activity logging.
+const excluded = new Set(["/api/analytics/collect", "/api/downloads/[slug]", "/api/mockups/access", "/api/app-hub/upload"]);
 const check = process.argv.includes("--check");
 let changed = 0;
 let covered = 0;

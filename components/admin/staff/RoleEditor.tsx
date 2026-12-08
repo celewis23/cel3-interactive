@@ -26,6 +26,7 @@ const MODULE_LABELS: Record<string, string> = {
   email:           "Email",
   calendar:        "Calendar",
   drive:           "Drive",
+  appHub:          "App Hub",
   forms:           "Forms",
   photos:          "Photos",
   chat:            "Chat",

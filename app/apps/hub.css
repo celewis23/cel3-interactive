@@ -1,0 +1,54 @@
+.hub-surface {
+  --hub-bg: #080b11;
+  --hub-fg: #eef4ff;
+  --hub-muted: #9aaac1;
+  --hub-panel: #101824;
+  --hub-border: #26354b;
+  --hub-accent: #80d2ff;
+  background: var(--hub-bg);
+  color: var(--hub-fg);
+}
+.hub-surface[data-hub-theme="light"] {
+  --hub-bg: #f4f7fb;
+  --hub-fg: #101e32;
+  --hub-muted: #4e6078;
+  --hub-panel: #fff;
+  --hub-border: #ced8e6;
+  --hub-accent: #075e96;
+}
+.hub-card {
+  background: var(--hub-panel);
+  border: 1px solid var(--hub-border);
+}
+.hub-muted {
+  color: var(--hub-muted);
+}
+.hub-accent {
+  color: var(--hub-accent);
+}
+.hub-outline {
+  border: 1px solid var(--hub-border);
+}
+.hub-surface input,
+.hub-surface select {
+  background: var(--hub-panel);
+  border: 1px solid var(--hub-border);
+  color: var(--hub-fg);
+}
+.hub-card-link {
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.hub-card-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--hub-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-card-link {
+    transition: none;
+  }
+  .hub-card-link:hover {
+    transform: none;
+  }
+}

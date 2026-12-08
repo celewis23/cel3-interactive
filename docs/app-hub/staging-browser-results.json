@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-08T06:05:49.213Z",
+  "browser": "Local Google Chrome via Playwright",
+  "scope": "Actual staging pages; 1440x1000 and 390x844, storefront light/dark and authenticated overview",
+  "results": [
+    {
+      "page": "store",
+      "width": 1440,
+      "theme": "dark",
+      "horizontalOverflow": false,
+      "axeWcagViolations": 0,
+      "pageErrors": 0
+    },
+    {
+      "page": "store",
+      "width": 1440,
+      "theme": "light",
+      "horizontalOverflow": false,
+      "axeWcagViolations": 0,
+      "pageErrors": 0
+    },
+    {
+      "page": "admin",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "axeWcagViolations": 0,
+      "pageErrors": 0
+    },
+    {
+      "page": "store",
+      "width": 390,
+      "theme": "dark",
+      "horizontalOverflow": false,
+      "axeWcagViolations": 0,
+      "pageErrors": 0
+    },
+    {
+      "page": "store",
+      "width": 390,
+      "theme": "light",
+      "horizontalOverflow": false,
+      "axeWcagViolations": 0,
+      "pageErrors": 0
+    },
+    {
+      "page": "admin",
+      "width": 390,
+      "horizontalOverflow": false,
+      "axeWcagViolations": 0,
+      "pageErrors": 0
+    }
+  ],
+  "automatedChecksAreNotFullAccessibilityCertification": true
+}

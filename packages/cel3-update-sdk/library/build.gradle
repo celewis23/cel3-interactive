@@ -1,0 +1,15 @@
+plugins { id 'com.android.library' }
+android {
+ namespace 'com.cel3.updates'
+ compileSdk 35
+ defaultConfig { minSdk 26; consumerProguardFiles 'consumer-rules.pro' }
+ flavorDimensions += 'distribution'
+ productFlavors { direct { dimension 'distribution' }; play { dimension 'distribution' } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+ implementation 'androidx.core:core:1.13.1'
+ api 'androidx.work:work-runtime:2.9.1'
+ implementation 'org.bouncycastle:bcprov-jdk18on:1.83'
+ testImplementation 'junit:junit:4.13.2'
+}

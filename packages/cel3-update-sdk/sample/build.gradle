@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.cel3.updates.sample'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'com.cel3.updates.sample'
+  minSdk 26
+  targetSdk 35
+  versionCode providers.gradleProperty('sampleVersionCode').getOrElse('1').toInteger()
+  versionName providers.gradleProperty('sampleVersionName').getOrElse('1.0.0')
+ }
+ flavorDimensions += 'distribution'
+ productFlavors { direct { dimension 'distribution' }; play { dimension 'distribution' } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation project(':library') }

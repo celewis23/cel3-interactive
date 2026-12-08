@@ -1,0 +1,21 @@
+name: Approve and publish validated App Hub release
+on:
+  workflow_dispatch:
+    inputs:
+      release-id: { required: true, type: string, description: 'Validated release UUID reviewed by the release manager' }
+permissions:
+  contents: read
+jobs:
+  publish:
+    environment: app-hub-production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Approve then publish the reviewed release
+        env:
+          HUB_PUBLIC_ORIGIN: ${{ vars.HUB_PUBLIC_ORIGIN }}
+          HUB_APPROVER_KEY: ${{ secrets.HUB_APPROVER_KEY }}
+          RELEASE_ID: ${{ inputs.release-id }}
+        run: |
+          [[ "$RELEASE_ID" =~ ^[a-fA-F0-9-]{36}$ ]] || exit 1
+          curl --fail-with-body --proto '=https' --max-time 30 -X POST "$HUB_PUBLIC_ORIGIN/api/app-hub/releases/$RELEASE_ID/approve" -H "Authorization: Bearer $HUB_APPROVER_KEY" -H 'Content-Type: application/json' --data '{}'
+          curl --fail-with-body --proto '=https' --max-time 30 -X POST "$HUB_PUBLIC_ORIGIN/api/app-hub/releases/$RELEASE_ID/publish" -H "Authorization: Bearer $HUB_APPROVER_KEY" -H 'Content-Type: application/json' --data '{}'

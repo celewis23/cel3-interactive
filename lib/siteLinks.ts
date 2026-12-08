@@ -3,6 +3,7 @@ export type NavLink = { href: string; label: string };
 export const NAV_LINKS: NavLink[] = [
   { href: "/build-your-platform", label: "Build Your Platform" },
   { href: "/work", label: "Case Studies" },
+  { href: "/apps", label: "App Hub" },
   { href: "/#capabilities", label: "Capabilities" },
   { href: "/#approach", label: "Approach" },
   { href: "/#fit", label: "Fit" },

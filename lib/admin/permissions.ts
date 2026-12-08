@@ -17,6 +17,7 @@ export const MODULES = {
   email:            ["view", "edit"],
   calendar:         ["view", "edit"],
   drive:            ["view", "edit"],
+  appHub:           ["view", "edit", "manage"],
   forms:            ["view", "edit"],
   photos:           ["view", "edit"],
   chat:             ["view", "edit"],

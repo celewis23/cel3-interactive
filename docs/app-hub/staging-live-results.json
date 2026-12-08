@@ -1,0 +1,37 @@
+{
+  "environment": "staging",
+  "origin": "https://cel3-app-hub-staging.vercel.app",
+  "releases": {
+    "1": {
+      "id": "77af3bfa-30ed-4377-a3e1-88d0fd5439d8",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "sha256": "11948ad642448649f48952d3c06f8614b876eeb6cc9a4dcae4c7a5797e49cac6",
+      "signingCertificateSha256": "2a406b6c8273dd574820b10e1bb009d9e1128db7474b64ac0699f59782d02768",
+      "published": true,
+      "withdrawn": true
+    },
+    "2": {
+      "id": "e451bf46-16c1-45d9-9d44-42102d3cf1a8",
+      "versionCode": 2,
+      "versionName": "1.1.0",
+      "sha256": "81d140e92b9c5deab48aebe8696132441e9262e7ff80705ef072b996871cda65",
+      "signingCertificateSha256": "2a406b6c8273dd574820b10e1bb009d9e1128db7474b64ac0699f59782d02768",
+      "published": true
+    }
+  },
+  "checks": [
+    "real owner login and PIN",
+    "real private Blob upload v1",
+    "independent real validation and reviewed private publication v1",
+    "real private Blob upload v2",
+    "independent real validation and reviewed private publication v2",
+    "anonymous private access rejected",
+    "live signed update discovery v1 → v2",
+    "live authorized APK download and exact checksum/size verification",
+    "live withdrawal blocks new downloads"
+  ],
+  "applicationId": "5dcf27ff-180b-4c25-9f50-d1d5aabfbecf",
+  "slug": "cel3-sdk-staging-sample",
+  "deviceInstallationVerified": false
+}

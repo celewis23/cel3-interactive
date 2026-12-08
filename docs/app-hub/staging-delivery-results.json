@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-08T06:00:57.809Z",
+  "environment": "staging",
+  "concurrentDownloads": 3,
+  "downloads": [
+    {
+      "bytes": 4694393,
+      "slowReader": false,
+      "durationMs": 984
+    },
+    {
+      "bytes": 4694393,
+      "slowReader": false,
+      "durationMs": 906
+    },
+    {
+      "bytes": 4694393,
+      "slowReader": true,
+      "durationMs": 9660
+    }
+  ],
+  "allChecksumsVerified": true,
+  "largestSupportedArtifactTested": false,
+  "scope": "Actual 4.7 MB sample with three concurrent authorized streams, one delayed reader; not a 512 MB capacity qualification"
+}

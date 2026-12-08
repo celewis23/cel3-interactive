@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+CEL3 App Hub documentation, setup and implementation status: [docs/app-hub/README.md](docs/app-hub/README.md). The module requires its database migration and private storage/signing configuration before live distribution.
+
 ## Getting Started
 
 First, run the development server:

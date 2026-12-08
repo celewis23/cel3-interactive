@@ -53,6 +53,13 @@ android/local.properties
 android/signing.properties
 android/*.jks
 android/*.keystore
+packages/cel3-update-sdk/.gradle/
+packages/cel3-update-sdk/**/build/
+packages/cel3-update-sdk/local.properties
+packages/cel3-update-sdk/*.jks
+packages/cel3-update-sdk/*.keystore
+!.env.example
+.app-hub-staging/
 
 # local data repair backups
 repair-backups/

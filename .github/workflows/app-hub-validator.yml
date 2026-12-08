@@ -1,0 +1,36 @@
+name: App Hub isolated APK validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: app-hub-validator
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: app-hub-validation
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'build-tools;35.0.0'
+      - name: Build disposable parser image before exposing the worker credential
+        run: |
+          mkdir -p "$RUNNER_TEMP/hub-validator"
+          cp "$ANDROID_HOME/build-tools/35.0.0/aapt" "$RUNNER_TEMP/hub-validator/aapt"
+          cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" "$RUNNER_TEMP/hub-validator/apksigner.jar"
+          cp scripts/app-hub/apk-validation.mjs scripts/app-hub/container-inspect.mjs "$RUNNER_TEMP/hub-validator/"
+          docker build -f scripts/app-hub/validator.Dockerfile -t "cel3-apk-validator:$GITHUB_SHA" "$RUNNER_TEMP/hub-validator"
+      - name: Validate one queued private APK without executing it
+        env:
+          HUB_PUBLIC_ORIGIN: ${{ vars.HUB_PUBLIC_ORIGIN }}
+          HUB_WORKER_KEY: ${{ secrets.HUB_WORKER_KEY }}
+        run: |
+          export HUB_VALIDATOR_IMAGE="cel3-apk-validator:$GITHUB_SHA"
+          node scripts/app-hub/worker.mjs
