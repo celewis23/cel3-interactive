@@ -19,7 +19,7 @@ export async function fulfillMagdalenaCheckout(session: Stripe.Checkout.Session)
       owner: null, stage: 'won', stageEnteredAt: now, estimatedValue: 500, closedAt: now,
       stripeCustomerId: typeof session.customer === 'string' ? session.customer : session.customer?.id ?? null })
     .createIfNotExists({ _id: `magdalena-paid-${session.id}`, _type: 'pipelineActivity', contactId,
-      type: 'won', text: `Booked full website redesign — ${direction}; $500 paid in full.`,
+      type: 'won', text: `Purchased full website redesign — ${direction}; $500 paid in full.`,
       fromStage: null, toStage: 'won', author: 'Magdalena’s Botanica proposal' })
     .patch(bookingId, { set: { status: 'paid', stripeCheckoutSessionId: session.id }, setIfMissing: { paidAt: now } })
     .commit();

@@ -37,7 +37,7 @@ question?.addEventListener('submit', async event => {
 });
 if (booking) {
   const params = new URLSearchParams(location.search);
-  if (params.get('canceled')) document.querySelector('#booking-status').textContent = 'Payment canceled. Nothing was booked. You can choose your direction and try again.';
+  if (params.get('canceled')) document.querySelector('#booking-status').textContent = 'Payment canceled. Your purchase was not completed. You can choose your direction and try again.';
   const session = params.get('session_id');
   if (session) {
     const status = document.querySelector('#booking-status');
@@ -50,7 +50,7 @@ if (booking) {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Could not verify payment.');
         if (data.paid) {
-          booking.innerHTML = '<p class="cap" style="color:#B8A893">Booked</p><h2 class="serif" style="font-size:36px">Thank you.</h2><p>Your $500 website redesign is booked.</p><p id="paid-direction"></p><p>Next, send your photo without the text and confirm the apostrophe in Magdalena’s. We’ll be in touch to get started.</p><a href="' + BASE + '">Back to overview</a>';
+          booking.innerHTML = '<p class="cap" style="color:#B8A893">Purchase confirmed</p><h2 class="serif" style="font-size:36px">Thank you.</h2><p>Your $500 website redesign purchase is confirmed.</p><p id="paid-direction"></p><p>Next, send your photo without the text and confirm the apostrophe in Magdalena’s. We’ll be in touch to get started.</p><a href="' + BASE + '">Back to overview</a>';
           document.querySelector('#paid-direction').textContent = data.direction;
           sessionStorage.removeItem('magdalena-booking-attempt');
         } else if (++tries < 6) { status.textContent = 'Payment is still processing. Checking again…'; setTimeout(check, 2500); }
