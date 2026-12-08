@@ -253,6 +253,9 @@ export default function DriveClient() {
   const [nextPageToken, setNextPageToken] = useState<string | undefined>();
   const [loading,      setLoading]      = useState(true);
   const [uploading,    setUploading]    = useState(false);
+  const [isDraggingFiles, setIsDraggingFiles] = useState(false);
+  const dragDepth = useRef(0);
+  const uploadInProgress = useRef(false);
   const [error,        setError]        = useState<string | null>(null);
   const [newFolderMode, setNewFolderMode] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
@@ -381,9 +384,9 @@ export default function DriveClient() {
 
   // ── Upload ───────────────────────────────────────────────────────────────────
 
-  async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  async function uploadFiles(filesToUpload: File[]) {
+    if (filesToUpload.length === 0 || uploadInProgress.current) return;
+    uploadInProgress.current = true;
     setUploading(true);
     setError(null);
     try {
@@ -393,18 +396,60 @@ export default function DriveClient() {
         throw new Error("Google Drive is not connected. Reconnect Google and try again.");
       }
 
-      await uploadDriveFileDirect({
-        accessToken: config.accessToken as string,
-        file,
-        folderId,
-      });
+      const failures: string[] = [];
+      for (const file of filesToUpload) {
+        try {
+          await uploadDriveFileDirect({
+            accessToken: config.accessToken as string,
+            file,
+            folderId,
+          });
+        } catch (e) {
+          failures.push(`${file.name}: ${(e as Error).message}`);
+        }
+      }
       await fetchFiles(folderId);
+      if (failures.length > 0) setError(failures.join("; "));
     } catch (e) {
       setError((e as Error).message);
     } finally {
+      uploadInProgress.current = false;
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
+  }
+
+  function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    void uploadFiles(Array.from(e.target.files ?? []));
+  }
+
+  function handleDragEnter(e: React.DragEvent<HTMLDivElement>) {
+    if (!e.dataTransfer.types.includes("Files")) return;
+    e.preventDefault();
+    dragDepth.current += 1;
+    if (!uploadInProgress.current && !editor && !moveModal) setIsDraggingFiles(true);
+  }
+
+  function handleDragLeave(e: React.DragEvent<HTMLDivElement>) {
+    if (!e.dataTransfer.types.includes("Files")) return;
+    e.preventDefault();
+    dragDepth.current = Math.max(0, dragDepth.current - 1);
+    if (dragDepth.current === 0) setIsDraggingFiles(false);
+  }
+
+  function handleDrop(e: React.DragEvent<HTMLDivElement>) {
+    if (!e.dataTransfer.types.includes("Files")) return;
+    e.preventDefault();
+    dragDepth.current = 0;
+    setIsDraggingFiles(false);
+    if (uploadInProgress.current || editor || moveModal) return;
+    const items = Array.from(e.dataTransfer.items);
+    const hasFolders = items.some((item) => item.webkitGetAsEntry?.()?.isDirectory);
+    if (hasFolders) {
+      setError("Please drop files only. Folder uploads are not supported.");
+      return;
+    }
+    void uploadFiles(Array.from(e.dataTransfer.files));
   }
 
   // ── Create folder ─────────────────────────────────────────────────────────────
@@ -561,7 +606,24 @@ export default function DriveClient() {
   const selectedFiles = files.filter((f) => selected.has(f.id));
 
   return (
-    <div>
+    <div
+      className="relative"
+      onDragEnter={handleDragEnter}
+      onDragLeave={handleDragLeave}
+      onDragOver={(e) => {
+        if (!e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = uploading || editor || moveModal ? "none" : "copy";
+      }}
+      onDrop={handleDrop}
+    >
+      {isDraggingFiles && (
+        <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-sky-400 bg-sky-950/90 p-6" role="status">
+          <p className="text-center text-lg font-medium text-sky-100">
+            Drop files to upload to {breadcrumbs[breadcrumbs.length - 1].name}
+          </p>
+        </div>
+      )}
       {/* Modals */}
       {editor && (
         <DocEditorModal
@@ -656,7 +718,7 @@ export default function DriveClient() {
             </svg>
             {uploading ? "Uploading…" : "Upload"}
           </button>
-          <input ref={fileInputRef} type="file" className="hidden" onChange={handleUpload} />
+          <input ref={fileInputRef} type="file" multiple className="hidden" onChange={handleUpload} />
         </div>
       </div>
 
@@ -762,6 +824,9 @@ export default function DriveClient() {
       )}
 
       {/* File list */}
+      <p className="mb-3 text-xs text-white/40">
+        Drag and drop files here to upload to {breadcrumbs[breadcrumbs.length - 1].name}, or use Upload.
+      </p>
       <div className="bg-white/3 border border-white/8 rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
           {/* Table header */}
