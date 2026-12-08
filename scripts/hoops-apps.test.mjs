@@ -100,7 +100,8 @@ test('legacy app URLs redirect to Parent and each role uses its matching new exp
   const redirects = await config.redirects();
   assert.equal(redirects.length, 13);
   assert(redirects.every(r => r.destination.endsWith('/app/parent')));
-  const routes = await config.rewrites();
+  const rewrites = await config.rewrites();
+  const routes = Array.isArray(rewrites) ? rewrites : [...rewrites.beforeFiles, ...rewrites.afterFiles, ...(rewrites.fallback ?? [])];
   for (const role of ['coach', 'parent', 'athlete']) {
     const route = routes.find(r => r.source.endsWith('/app/' + role));
     assert(route); assert(existsSync('public' + route.destination));

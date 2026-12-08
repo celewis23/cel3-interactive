@@ -70,20 +70,23 @@ test("webhook verifies the raw body and asks Stripe to retry delivery failures",
   const old = process.env.STRIPE_WEBHOOK_SECRET;
   process.env.STRIPE_WEBHOOK_SECRET = "secret";
   try {
-    let sends = 0;
+    let sends = 0, bookings = 0;
     const { POST } = load("app/api/stripe/webhook/route.ts", {
       "@/lib/stripe": { stripe: { webhooks: { constructEvent(body, signature, secret) {
         assert.equal(body, "raw"); assert.equal(secret, "secret");
         if (signature !== "valid") throw new Error("bad signature");
-        return { type: "invoice.paid", data: { object: { id: "in_1" } } };
+        return { type: bookings === 0 ? "checkout.session.completed" : "invoice.paid", data: { object: { id: "in_1" } } };
       } } } },
       "@/lib/billing/receipts": { async sendPaidInvoiceReceipt() { sends++; throw new Error("provider down"); } },
+      "@/lib/mockups/magdalenas-redesign/fulfillment": { async fulfillMagdalenaCheckout() { bookings++; throw new Error("database down"); } },
     });
     const request = signature => new Request("https://example.com/api/stripe/webhook", {
       method: "POST", body: "raw", headers: { "stripe-signature": signature },
     });
     assert.equal((await POST(request("bad"))).status, 400);
     assert.equal(sends, 0);
+    assert.equal((await POST(request("valid"))).status, 500);
+    assert.equal(bookings, 1);
     assert.equal((await POST(request("valid"))).status, 500);
     assert.equal(sends, 1);
   } finally {

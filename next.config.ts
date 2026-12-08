@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [
+      { source: "/mockups/magdalenas-redesign", destination: "/mockups/magdalenas-redesign/start-here/index.html" },
+      ...["option-a", "option-b", "logo", "proposal"].map(page => ({
+        source: `/mockups/magdalenas-redesign/${page}`,
+        destination: `/mockups/magdalenas-redesign/start-here/${page}.html`,
+      })),
       { source: "/projectbounce", destination: "/projectbounce/index.html" },
       { source: "/mockups/index.html", destination: "/mockups" },
       { source: "/mockups/electric-sun-society", destination: "/mockups/electric-sun-society/index.html" },
@@ -151,6 +156,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/mockups/magdalenas-redesign/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
       {
         source: "/projectbounce/sw.js",
         headers: [{ key: "Cache-Control", value: "no-cache" }],
