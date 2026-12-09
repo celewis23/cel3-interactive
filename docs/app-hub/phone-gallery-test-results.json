@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1440,
+    "theme": "dark",
+    "images": 5,
+    "phoneRatio": true,
+    "expandedWidth": 480,
+    "arrows": true,
+    "keyboard": true,
+    "horizontalBrowsing": true,
+    "touchSwipe": false,
+    "focusAndClose": true
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "images": 5,
+    "phoneRatio": true,
+    "expandedWidth": 480,
+    "arrows": true,
+    "keyboard": true,
+    "horizontalBrowsing": true,
+    "touchSwipe": false,
+    "focusAndClose": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "images": 5,
+    "phoneRatio": true,
+    "expandedWidth": 350,
+    "arrows": true,
+    "keyboard": true,
+    "horizontalBrowsing": true,
+    "touchSwipe": true,
+    "focusAndClose": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "images": 5,
+    "phoneRatio": true,
+    "expandedWidth": 350,
+    "arrows": true,
+    "keyboard": true,
+    "horizontalBrowsing": true,
+    "touchSwipe": true,
+    "focusAndClose": true
+  }
+]

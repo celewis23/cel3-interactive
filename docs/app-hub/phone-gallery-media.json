@@ -1,0 +1,49 @@
+{
+  "oldScreenshots": [
+    "https://cel3interactive.com/api/v1/apps/fd1d5a60-373f-4754-bafd-432039120428/media/802335eb-7c7d-42b6-9058-ce751331fced"
+  ],
+  "screenshots": [
+    {
+      "screen": "dashboard",
+      "label": "Dashboard",
+      "id": "20f5d2e8-9cf1-4e1e-ae45-996a61c872e1",
+      "url": "https://cel3interactive.com/api/v1/apps/fd1d5a60-373f-4754-bafd-432039120428/media/20f5d2e8-9cf1-4e1e-ae45-996a61c872e1",
+      "width": 780,
+      "height": 1688
+    },
+    {
+      "screen": "today",
+      "label": "Workouts",
+      "id": "892b7faf-5261-4ba2-ac24-52346c8bb8fa",
+      "url": "https://cel3interactive.com/api/v1/apps/fd1d5a60-373f-4754-bafd-432039120428/media/892b7faf-5261-4ba2-ac24-52346c8bb8fa",
+      "width": 780,
+      "height": 1688
+    },
+    {
+      "screen": "performance",
+      "label": "Performance",
+      "id": "82c4bf51-9711-4b84-9863-7722c798bcdf",
+      "url": "https://cel3interactive.com/api/v1/apps/fd1d5a60-373f-4754-bafd-432039120428/media/82c4bf51-9711-4b84-9863-7722c798bcdf",
+      "width": 780,
+      "height": 1688
+    },
+    {
+      "screen": "calendar",
+      "label": "Calendar",
+      "id": "dc750432-b8fb-46af-91fa-f35f072afe49",
+      "url": "https://cel3interactive.com/api/v1/apps/fd1d5a60-373f-4754-bafd-432039120428/media/dc750432-b8fb-46af-91fa-f35f072afe49",
+      "width": 780,
+      "height": 1688
+    },
+    {
+      "screen": "library",
+      "label": "Exercise library",
+      "id": "e2dc9783-eb81-49a6-aeee-2ed4b1b208c6",
+      "url": "https://cel3interactive.com/api/v1/apps/fd1d5a60-373f-4754-bafd-432039120428/media/e2dc9783-eb81-49a6-aeee-2ed4b1b208c6",
+      "width": 780,
+      "height": 1688
+    }
+  ],
+  "verifiedAt": "2026-12-09T04:18:45.523Z",
+  "productData": "Fresh empty profile; no fabricated progress or private user records"
+}
