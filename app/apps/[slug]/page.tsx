@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Box, Download, Globe, ShieldCheck } from "lucide-react";
+import ScreenshotGallery from "@/components/hub/ScreenshotGallery";
 import { findApp, sql, type HubRelease, type Artifact } from "@/lib/app-hub/db";
 export const dynamic = "force-dynamic";
 export default async function Page({
@@ -113,21 +114,7 @@ export default async function Page({
           </div>
         </div>
       </section>
-      {app.screenshots.length > 0 && (
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold">A closer look</h2>
-          <div className="mt-5 flex snap-x gap-4 overflow-x-auto pb-4">
-            {app.screenshots.map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt={`${app.name} screenshot ${i + 1}`}
-                className="hub-card h-80 w-auto max-w-[85vw] shrink-0 snap-start rounded-2xl object-contain"
-              />
-            ))}
-          </div>
-        </section>
-      )}
+      <ScreenshotGallery appName={app.name} screenshots={app.screenshots} />
       <div className="mt-10 grid gap-6 md:grid-cols-[1fr_320px]">
         <div className="space-y-6">
           {app.features.length > 0 && (
