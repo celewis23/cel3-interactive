@@ -14,7 +14,12 @@ export function NavBar() {
 
   // keep nav links consistent (exclude Fit from the inline list)
   const links = useMemo(
-    () => NAV_LINKS.filter((l) => l.label !== "Fit"),
+    () => NAV_LINKS.filter((l) => l.label !== "Fit").map((link) => ({
+      ...link,
+      href: link.href.startsWith("/")
+        ? `https://www.cel3interactive.com${link.href}`
+        : link.href,
+    })),
     []
   );
 
@@ -60,7 +65,7 @@ export function NavBar() {
   ].join(" ");
 
   function handleLogoClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (pathname !== "/") return;
+    if (pathname !== "/" || window.location.hostname !== "www.cel3interactive.com") return;
     event.preventDefault();
     setOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -82,7 +87,7 @@ export function NavBar() {
         <Container>
           <div className="flex items-center justify-between py-4">
             <div className="text-white font-semibold tracking-tight">
-              <Logo href="/" onClick={handleLogoClick} />
+              <Logo href="https://www.cel3interactive.com" onClick={handleLogoClick} />
             </div>
 
             {/* Desktop nav */}
@@ -98,7 +103,7 @@ export function NavBar() {
               ))}
 
               <Link
-                href="/#fit"
+                href="https://www.cel3interactive.com/#fit"
                 className="text-sm text-white border border-white/20 hover:bg-[rgb(var(--accent))]/100 rounded-full px-4 py-2 transition-colors"
               >
                 Start Discovery
@@ -196,7 +201,7 @@ export function NavBar() {
                 </div>
 
                 <Link
-                  href="/#fit"
+                  href="https://www.cel3interactive.com/#fit"
                   onClick={() => setOpen(false)}
                   className={[
                     "mt-4 block text-center rounded-full px-5 py-3 text-sm",
