@@ -16,6 +16,17 @@
   --hub-border: #ced8e6;
   --hub-accent: #075e96;
 }
+.hub-nav-link {
+  border: 1px solid transparent;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+.hub-nav-link:hover,
+.hub-nav-link:focus-visible,
+.hub-nav-active {
+  background: var(--hub-panel);
+  border-color: var(--hub-border);
+  color: var(--hub-accent);
+}
 .hub-card {
   background: var(--hub-panel);
   border: 1px solid var(--hub-border);
