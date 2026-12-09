@@ -1,10 +1,16 @@
 /* eslint-disable @next/next/no-img-element -- Publisher media is delivered through the App Hub storage adapter. */
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Box, Download, Globe, ShieldCheck } from "lucide-react";
+import { Box, Globe, ShieldCheck } from "lucide-react";
+import type { Metadata } from "next";
+import DeviceDownload from "@/components/hub/DeviceDownload";
 import ScreenshotGallery from "@/components/hub/ScreenshotGallery";
 import { findApp, sql, type HubRelease, type Artifact } from "@/lib/app-hub/db";
 export const dynamic = "force-dynamic";
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  return { manifest: `/apps/${encodeURIComponent(slug)}/manifest.webmanifest` };
+}
 export default async function Page({
   params,
 }: {
@@ -26,6 +32,13 @@ export default async function Page({
   );
   const latest = releases[0];
   const available = ["available", "beta"].includes(app.status);
+  // Android browsers expose versionName, not versionCode. Exclude names reused
+  // across any builds/channels; those cannot establish an exact installed build.
+  const uniqueVersions = latest ? await sql.query<{ name: string; code: number }>(
+    "SELECT version_name AS name, MIN(version_code)::int AS code FROM hub_releases WHERE application_id=$1 GROUP BY version_name HAVING COUNT(DISTINCT version_code)=1",
+    [app.id],
+  ) : [];
+  const publicNames = new Set(releases.map(release => release.version_name));
   return (
     <main className="mx-auto max-w-6xl px-6">
       <Link href="/apps" className="hub-muted text-sm">
@@ -63,13 +76,7 @@ export default async function Page({
               {app.status.replaceAll("_", " ")}
             </p>
             {available && app.platform === "android" && latest ? (
-              <a
-                className="flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-5 py-3 font-medium text-slate-950"
-                href={`/api/v1/releases/${latest.id}/download`}
-              >
-                <Download size={18} />
-                Download APK
-              </a>
+              <DeviceDownload packageName={app.package_name} downloadUrl={`/api/v1/releases/${latest.id}/download`} latestCode={Number(latest.version_code)} versions={uniqueVersions.filter(v => publicNames.has(v.name)).map(v => ({ name: v.name, code: Number(v.code) }))} />
             ) : available && app.platform === "web" && app.launch_url ? (
               <a
                 className="flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-5 py-3 font-medium text-slate-950"

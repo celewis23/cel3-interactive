@@ -1,0 +1,24 @@
+# Adapt wrapper/task/output and define app-scoped protected environment secrets before activation.
+name: CEL3 App Hub internal draft
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draft:
+    uses: celewis23/cel3-interactive/.github/workflows/app-hub-android-release.yml@202de7f6c7417c8095554895bb3f54125c951a3b
+    with:
+      application-id: ${{ vars.HUB_APPLICATION_ID }}
+      hub-origin: ${{ vars.HUB_PUBLIC_ORIGIN }}
+      hub-ref: '202de7f6c7417c8095554895bb3f54125c951a3b'
+      gradle-task: assembleRelease
+      apk-path: app/build/outputs/apk/release/app-release-unsigned.apk
+      channel: internal
+      wait-for-validation: true
+    secrets:
+      HUB_PUBLISHER_KEY: ${{ secrets.HUB_PUBLISHER_KEY }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      HUB_TOOLING_GITHUB_TOKEN: ${{ secrets.HUB_TOOLING_GITHUB_TOKEN }}
