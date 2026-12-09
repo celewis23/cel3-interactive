@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-08",
+  "origin": "https://cel3interactive.com",
+  "apiVersion": "1.0.0",
+  "applicationId": "fd1d5a60-373f-4754-bafd-432039120428",
+  "slug": "project-bounce",
+  "version": "4.1.1",
+  "versionCode": 8,
+  "releaseId": "7e6f82f0-974f-4fd2-a66a-24dac766ce29",
+  "sizeBytes": 4780764,
+  "sha256": "8d8b25ed2de491de1c62945da9b13506e2ff582c0448969c0fe324faba763a0f",
+  "signingCertificateSha256": "c81212ddb074d7737c21ec27e207be83662e2fa62467bb286f0e3e3a25115a00",
+  "checks": [
+    "deployed API contract matches source",
+    "catalog, search, category/platform filter and apps subdomain list Project Bounce",
+    "public detail page includes download and current version",
+    "anonymous app metadata, actual icon and screenshot delivery",
+    "anonymous stable update discovery, production signature/pin, package/signer and tamper rejection",
+    "no update at current/newer version, SDK incompatibility filtering, internal channel remains protected",
+    "public APK download, exact size/hash/headers and optional local signed artifact comparison"
+  ],
+  "deviceInstallationVerified": false,
+  "dataPreservationVerifiedOnDevice": false
+}
