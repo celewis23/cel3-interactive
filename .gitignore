@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/.tmp/
 
 # next.js
 /.next/
@@ -70,6 +71,7 @@ client-packages/
 # Local screenshot review output (regenerated during visual QA)
 artifacts/juliansjuicebox-app-layout/
 artifacts/admin-notifications/
+artifacts/sayswhatshewants/
 artifacts/annual-statements/
 
 # Private production activation backups and signing material

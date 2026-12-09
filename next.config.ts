@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [
+      // SaysWhatSheWants — compiled exports, matching the static Hoops hub routing.
+      { source: "/mockups/sayswhatshewants", destination: "/mockups/sayswhatshewants/start-here/index.html" },
+      ...["a", "b"].flatMap(option => ["", "/services", "/about", "/book", "/workshops", "/app", "/app/overview", "/admin"].map(page => ({
+        source: `/mockups/sayswhatshewants/${option}${page}`,
+        destination: `/mockups/sayswhatshewants/${option}${page}/index.html`,
+      }))),
+      { source: "/mockups/sayswhatshewants/proposal", destination: "/mockups/sayswhatshewants/proposal/index.html" },
       { source: "/mockups/magdalenas-redesign", destination: "/mockups/magdalenas-redesign/start-here/index.html" },
       ...["option-a", "option-b", "logo", "proposal"].map(page => ({
         source: `/mockups/magdalenas-redesign/${page}`,

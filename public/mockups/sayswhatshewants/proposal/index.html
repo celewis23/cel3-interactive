@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say What You Want — Proposal</title>
+<meta name="claude:search" content="A proposal from CEL3 Interactive built around speech bubbles. The reader picks one of three packages for a website, admin console and client app, sees one-time and monthly prices in a summary bubble, agrees to terms and pays a deposit. White page with deep crimson and blush pink accents and serif headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/mockups/sayswhatshewants/fonts/StartHere/fonts.css">
+<style>
+/* VOICE  warm occasion: a client choosing her package, confident not salesy
+   IDEA   a conversation: she "says what she wants" by picking a speech bubble
+   PICTURE three answer bubbles to pick from and a live reply bubble that totals the choice
+   COLOUR white, blush #FBE3E6 fields, crimson #B3263A accent, near-black ink
+   TYPE   Fraunces for headings + Figtree for text
+   LAYOUT laptop: menu left, ticket right; phone: title, plates, ticket, then details */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1d1416,#f4ecec);--mute:light-dark(#5e4f53,#c2b4b7);--line:light-dark(#eadfe0,#3a2e31);--card:light-dark(#ffffff,#1d1719);--tur:light-dark(#F3A7B3,#c96a7a);--turSoft:light-dark(#FBE3E6,#2a1519);--chili:light-dark(#B3263A,#ef6b7d);--onChili:light-dark(#ffffff,#1a0d0f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-0.02em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+a{color:var(--chili)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--tur);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex, nofollow"><meta property="og:title" content="Say What You Want — Proposal"><meta property="og:type" content="website"><meta property="og:image" content="https://www.cel3interactive.com/mockups/sayswhatshewants/start-here/images/char-hero.jpg"><meta property="og:image:alt" content="Char Curry"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Say What You Want — Proposal"><meta name="twitter:image" content="https://www.cel3interactive.com/mockups/sayswhatshewants/start-here/images/char-hero.jpg"></head>
+<body>
+
+<style>
+.top{background:var(--chili);color:var(--onChili)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px;font-weight:700;font-size:14px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding-top:clamp(32px,5vw,64px)}
+.hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center 30%;border:4px solid var(--tur);display:block}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.hero p{margin:10px 0 0;font-size:18px;color:var(--mute);max-width:640px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero img{width:88px;height:88px}}
+</style>
+<div class="top"><div class="wrap"><span>CEL3 Interactive</span><span>Proposal for Char Curry · @sayswhatshewants · December 2026</span></div></div>
+<div class="wrap" style="padding-top:16px"><a href="/mockups/sayswhatshewants">← Back to overview</a></div><header class="wrap hero">
+<img src="/mockups/sayswhatshewants/proposal/char.jpg" alt="Char Curry">
+<div>
+<h1>Say what you want.</h1>
+<p>Char, you’ve built a brand on saying what you want. Now it’s your call: a website with your own admin console, a client app with video sessions, or all of it.</p>
+</div>
+</header>
+
+<style>
+.order{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.plates{display:grid;gap:14px}
+.plate{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border:2px solid var(--line);border-radius:26px 26px 26px 6px;padding:22px;background:var(--card);cursor:pointer;text-align:left;color:inherit;width:100%;transition:border-color .15s,background .15s}
+.plate:hover{border-color:var(--tur)}
+.plate[aria-checked=true]{border-color:var(--chili);background:var(--turSoft)}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center}
+.plate[aria-checked=true] .dot{border-color:var(--chili);background:var(--chili)}
+.plate[aria-checked=true] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--onChili)}
+.plate h3{font-size:26px}
+.plate .what{margin:4px 0 0;color:var(--mute)}
+.price{text-align:right;white-space:nowrap}
+.price b{font-family:Fraunces,Georgia,serif;font-size:30px;display:block;line-height:1}
+.price span{font-size:14px;color:var(--mute)}
+.tag{position:absolute;top:-12px;left:22px;background:var(--chili);color:var(--onChili);font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px}
+.dots{border-bottom:2px dotted var(--line);flex:1;margin:0 8px;transform:translateY(-5px)}
+@media(max-width:600px){.plate{grid-template-columns:auto minmax(0,1fr)}.price{grid-column:2;text-align:left}}
+</style>
+<style>
+.ticket{position:sticky;top:16px;background:var(--card);border:2px solid var(--ink);border-radius:28px 28px 6px 28px;padding:26px 26px 22px;box-shadow:8px 8px 0 var(--tur)}
+.ticket h2{font-size:24px;margin-bottom:4px}
+.ticket .no{font-size:13px;color:var(--mute);margin-bottom:16px}
+.line{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0;gap:8px}
+.line .v{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.rule{border:0;border-top:2px dashed var(--line);margin:12px 0}
+.due{font-family:Fraunces,Georgia,serif;font-size:40px;line-height:1;white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);border-radius:12px;padding:3px;margin:14px 0}
+.seg button{border:0;background:none;color:var(--ink);padding:10px;border-radius:9px;min-height:44px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 14px}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--chili);flex:none}
+.pay{display:block;width:100%;text-align:center;background:var(--chili);color:var(--onChili);text-decoration:none;font-weight:700;font-size:17px;padding:16px;border-radius:12px;border:0;cursor:pointer;min-height:52px}
+.pay[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:900px){.order{grid-template-columns:1fr}.ticket{position:static}}
+</style>
+<main class="wrap band">
+<div class="order">
+<div>
+<div class="plates" id="plates" role="radiogroup" aria-label="Choose your option"></div>
+<p class="note" style="margin-top:14px">Every option includes the design style you pick from the two options we showed you (Gold Hour or Say It Plain).</p>
+</div>
+<aside class="ticket" aria-live="polite">
+<h2>You said…</h2>
+<div class="no">Your summary · CEL3 Interactive</div>
+<div class="line"><span id="tName"></span><span class="v" id="tOne"></span></div>
+<div class="line"><span>Monthly plan</span><span class="v" id="tMo"></span></div>
+<div class="line" id="tSaveRow"><span>You save</span><span class="v" id="tSave" style="color:var(--chili)"></span></div>
+<div class="seg" role="group" aria-label="How to pay">
+<button id="optDep" aria-pressed="true">50% deposit</button>
+<button id="optFull" aria-pressed="false">Pay in full</button>
+</div>
+<hr class="rule">
+<div class="line"><span>Due today</span><span class="due" id="tDue"></span></div>
+<div class="line"><span>Due at launch</span><span class="v" id="tLaunch"></span></div>
+<div class="line"><span>Monthly, starting at launch</span><span class="v" id="tMo2"></span></div>
+<hr class="rule">
+<label class="agree"><input type="checkbox" id="agree"><span>I’ve read what’s included and the terms below.</span></label>
+<a class="pay" id="pay" href="#" aria-disabled="true">Pay</a>
+<p class="note" id="payNote">Secure checkout by card. You’ll get a receipt by email.</p>
+</aside>
+</div>
+</main>
+
+<style>
+.inc{background:var(--turSoft)}
+.inc h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.inc .lead{color:var(--mute);margin:0 0 24px;max-width:640px}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+.tbl th,.tbl td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl thead th{font-family:Fraunces,Georgia,serif;font-size:18px}
+.tbl td.c{text-align:center;width:16%;font-weight:700}
+.yes{color:var(--chili)}.no{color:var(--mute);font-weight:400}
+.tbl tr.sel td.c:nth-child(2),.tbl tr.sel td.c:nth-child(3),.tbl tr.sel td.c:nth-child(4){}
+.sub{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.tbl th,.tbl td{padding:10px 6px}.tbl thead th{font-size:14px}.sub{font-size:13px}}
+</style>
+<section class="inc band">
+<div class="wrap">
+<h2>What each option includes</h2>
+<p class="lead">Everything below is built for you and branded as yours. Your clients never see someone else’s logo.</p>
+<div class="scroll"><table class="tbl" id="tbl"><thead><tr><th scope="col">Feature</th><th scope="col" style="text-align:center">Say It All</th><th scope="col" style="text-align:center">Say It Online</th><th scope="col" style="text-align:center">Say It on the Go</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.two h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--tur);margin-top:7px}
+.ai{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(24px,3vw,40px)}
+.ai h2{color:var(--bg)}
+.ai p{margin:0 0 14px;opacity:.9}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>What the monthly plan covers</h2>
+<ul class="list">
+<li><span><b>Hosting</b> for your website, admin console and app, kept fast and online.</span></li>
+<li><span><b>Video sessions and secure messaging</b> running on paid, encrypted services.</span></li>
+<li><span><b>Security updates, daily backups and uptime monitoring</b>, so problems get caught before clients notice.</span></li>
+<li><span><b>App updates</b> when Apple and Google change their rules or phones get new software.</span></li>
+<li><span><b>Small changes</b>: new photos, prices, hours and wording, when you need them.</span></li>
+<li><span><b>A real person to text</b> when something isn’t working.</span></li>
+</ul>
+</div>
+<div class="ai">
+<h2>“Can’t AI just build this?”</h2>
+<p>AI is a great tool, and we use it. It’s a big reason this costs a fraction of a typical custom build.</p>
+<p>But a working practice platform is more than pages. Client information has to stay private. Video calls, payments and text reminders run on paid services that have to be set up and connected. Apps have to pass Apple and Google review, be tested on real phones and be updated every year.</p>
+<p style="margin:0">And when a client can’t join a session at 7 PM, you need someone to call, not a chatbot. That’s what you’re paying for.</p>
+</div>
+</div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;counter-reset:s}
+.step{border-top:6px solid var(--tur);background:var(--card);border-radius:0 0 16px 16px;padding:18px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;margin-bottom:4px}
+.step span{color:var(--mute);font-size:15px}
+.step em{display:block;font-style:normal;font-weight:700;color:var(--chili);font-size:14px;margin-bottom:6px}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2 style="font-size:clamp(28px,3.6vw,40px)">How it comes together</h2>
+<div class="steps">
+<div class="step"><em>Week 1</em><b>Kickoff</b><span>Deposit, pick your style, send photos, bio, prices and policies.</span></div>
+<div class="step"><em>Week 2</em><b>Design sign-off</b><span>You review your pages and screens with your real content.</span></div>
+<div class="step"><em>Weeks 3–6</em><b>Build &amp; test</b><span>Booking, payments, video and messaging connected and tested.</span></div>
+<div class="step"><em>Launch</em><b>Go live &amp; training</b><span>A walkthrough of your admin console. Monthly plan begins.</span></div>
+</div>
+<p class="note">Timeline is an estimate and is confirmed at kickoff. The app can take extra days for Apple and Google review.</p>
+</div>
+</section>
+
+<style>
+.terms{background:var(--turSoft)}
+.terms ul{margin:14px 0 0;padding-left:20px;display:grid;gap:8px;max-width:820px}
+.foot{padding-block:28px;font-size:14px;color:var(--mute)}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="terms band">
+<div class="wrap">
+<h2 style="font-size:clamp(28px,3.6vw,40px)">The fine print, in plain words</h2>
+<ul>
+<li>Choose a 50% deposit to start, with the rest due at launch, or pay in full up front.</li>
+<li>Your monthly plan starts the day your site or app goes live.</li>
+<li>Your photos, words, brand and client information belong to you.</li>
+<li>Outside fees are paid directly by you: card processing on client payments, and app store accounts (Apple charges $99 a year and Google a one-time $25) if your option includes the app.</li>
+<li>New features beyond this proposal are quoted separately before any work starts.</li>
+</ul>
+</div>
+</section>
+
+<footer class="foot"><div class="wrap"><span>CEL3 Interactive · cel3interactive.com</span><span>Prepared for Char Curry (@sayswhatshewants)</span></div></footer>
+
+<script type="module">
+import { PAY } from '/mockups/sayswhatshewants/payments.js';
+{
+/* Paste a checkout link (for example a Stripe Payment Link) for each option. */
+
+const plates = [
+  {id:'full', name:'Say It All', what:'Website + admin console + client app', one:1700, mo:150, tag:'Best value'},
+  {id:'main', name:'Say It Online', what:'Website + admin console', one:1200, mo:100},
+  {id:'side', name:'Say It on the Go', what:'Client app for iPhone and Android', one:800, mo:100}
+];
+const rows = [
+  ['Custom website','Home, Services, About, Booking and Workshops pages',1,1,0],
+  ['Online booking','Clients pick a session type, format, day and time',1,1,1],
+  ['Admin console','Calendar, clients, billing, email and forms in one place',1,1,0],
+  ['Workshop request form','Churches, schools and teams can request you',1,1,0],
+  ['Client app','Your own app on iPhone and Android',1,0,1],
+  ['One-tap video sessions','Clients join from the app, no links to hunt for',1,0,1],
+  ['Secure messaging','Check-ins between sessions',1,0,1],
+  ['Intake & consent forms','Filled out and signed before the first session',1,1,1],
+  ['Payments & receipts','Card on file, receipts for insurance',1,1,1]
+];
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + n.toLocaleString('en-US');
+let sel = 'full', mode = 'deposit';
+
+$('plates').innerHTML = plates.map(p => `<button class="plate" role="radio" aria-checked="false" data-id="${p.id}">
+${p.tag ? `<span class="tag">${p.tag} · save $300 + $50/mo</span>` : ''}
+<span class="dot" aria-hidden="true"></span>
+<span><h3>${p.name}</h3><p class="what">${p.what}</p></span>
+<span class="price"><b>${fmt(p.one)}</b><span>+ ${fmt(p.mo)}/month</span></span>
+</button>`).join('');
+
+$('tbl').tBodies[0].innerHTML = rows.map(r => `<tr><th scope="row">${r[0]}<span class="sub">${r[1]}</span></th>${[2,3,4].map(i => `<td class="c">${r[i] ? '<span class="yes" aria-label="Included">✓</span>' : '<span class="no" aria-label="Not included">—</span>'}</td>`).join('')}</tr>`).join('');
+
+function render(){
+  const p = plates.find(x => x.id === sel);
+  document.querySelectorAll('.plate').forEach(b => { b.setAttribute('aria-checked', b.dataset.id === sel); b.tabIndex = b.dataset.id === sel ? 0 : -1; });
+  $('tName').textContent = p.name;
+  $('tOne').textContent = fmt(p.one);
+  $('tMo').textContent = fmt(p.mo) + '/mo';
+  $('tMo2').textContent = fmt(p.mo) + '/mo';
+  const full = sel === 'full';
+  $('tSaveRow').style.display = full ? '' : 'none';
+  $('tSave').textContent = '$300 + $50/mo';
+  const today = mode === 'deposit' ? p.one / 2 : p.one;
+  $('tDue').textContent = fmt(today);
+  $('tLaunch').textContent = fmt(p.one - today);
+  $('optDep').setAttribute('aria-pressed', mode === 'deposit');
+  $('optFull').setAttribute('aria-pressed', mode === 'full');
+  const link = PAY[sel][mode === 'deposit' ? 'deposit' : 'total'];
+  const ok = $('agree').checked;
+  const pay = $('pay');
+  pay.textContent = !link ? "Checkout link coming from C.L. Text him to lock in your choice." : (mode === 'deposit' ? 'Pay deposit · ' : 'Pay in full · ') + fmt(today);
+  pay.href = link || '#';
+  pay.setAttribute('aria-disabled', !ok); pay.tabIndex = ok ? 0 : -1;
+  $('payNote').textContent = !ok ? 'Check the box above to continue.' : (link ? 'Secure checkout by card. You’ll get a receipt by email.' : 'Checkout link coming from C.L. Text him to lock in your choice.');
+}
+$('plates').addEventListener('click', e => { const b = e.target.closest('.plate'); if (b) { sel = b.dataset.id; render(); } });
+$('plates').addEventListener('keydown', e => {
+  if (!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)) return;
+  e.preventDefault();
+  const i = plates.findIndex(p => p.id === sel), d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+  sel = plates[(i + d + plates.length) % plates.length].id; render();
+  document.querySelector(`.plate[data-id="${sel}"]`).focus();
+});
+$('optDep').onclick = () => { mode = 'deposit'; render(); };
+$('optFull').onclick = () => { mode = 'full'; render(); };
+$('agree').onchange = render;
+$('pay').addEventListener('click', e => { if (!$('agree').checked || !PAY[sel][mode === 'deposit' ? 'deposit' : 'total']) e.preventDefault(); });
+render();
+}
+</script>
+</body>
+</html>

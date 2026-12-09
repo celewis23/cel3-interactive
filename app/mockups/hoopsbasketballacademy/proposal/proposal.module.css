@@ -1,4 +1,4 @@
-:global([data-hoops]) {
+.page:global([data-hoops]) {
   --navy: #012169;
   --royal: #00539b;
   --deep-navy: #00103f;

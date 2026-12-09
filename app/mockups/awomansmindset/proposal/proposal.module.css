@@ -1,4 +1,4 @@
-:global([data-awm]) {
+.page:global([data-awm]) {
   --ink: #2a0910;
   --deep: #120709;
   --wine: #5a0f1c;

@@ -1,4 +1,4 @@
-:global([data-juicebox]) {
+.page:global([data-juicebox]) {
   --ink: #141a16;
   --green: #245c22;
   --deep: #0d120e;

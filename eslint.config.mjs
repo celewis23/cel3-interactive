@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".tmp/**",
+    ".claude/**",
+    ".app-hub-staging/**",
+    ".app-hub-production/**",
+    ".android-tools/**",
+    "repair-backups/**",
+    "public/**/vendor/**",
+    "public/**/support.js",
   ]),
 ]);
 
