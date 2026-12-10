@@ -191,6 +191,7 @@ a{color:inherit}a:hover{opacity:.85}
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { side:'A', platform:'ytm', playing:0, email:'', joined:false, size:'M', cart:0, rsvp:{} }; }
   renderVals() {
+    window.MichaelCartCount = count => this.setState({cart:count});
     const S = window.MichaelAlbum;
     const cur = S[this.state.side];
     const P = [['ytm','YouTube Music'],['spotify','Spotify'],['apple','Apple Music'],['tidal','Tidal'],['youtube','YouTube'],['even','EVEN']];
@@ -211,7 +212,7 @@ class Component extends DCLogic {
       tabs, tracks, platforms, active, cur, sizes, shows, merch,
       nowTitle: cur.tracks[this.state.playing], nowNum: String(cur.start+this.state.playing).padStart(2,'0'),
       cartCount: this.state.cart, hasCart: this.state.cart>0,
-      addToCart: () => this.setState({cart:this.state.cart+1}),
+      addToCart: (event) => window.MichaelCart.add(event.currentTarget),
       joined: this.state.joined, notJoined: !this.state.joined,
       email: this.state.email, onEmail: (e) => this.setState({email:e.target.value}),
       join: (e) => { e && e.preventDefault && e.preventDefault(); this.setState({joined:true}); },
