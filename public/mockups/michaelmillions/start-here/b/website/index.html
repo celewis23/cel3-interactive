@@ -27,16 +27,16 @@ a{color:inherit}a:hover{opacity:.85}
 <div style="font-family: Inter, system-ui, sans-serif; color: #f2f2f2; width: 100%; background: #0b0b0b">
 
 <!-- HERO -->
-<header style="position: relative; min-height: 920px; display: flex; flex-direction: column; overflow: hidden">
+<header class="artist-hero" style="position: relative; min-height: 920px; display: flex; flex-direction: column; overflow: hidden">
 <img src="/mockups/michaelmillions/start-here/images/doing-just-fine-cover.jpg" alt="Michael Millions and DJ Harrison against a stamped leather wall" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: contrast(1.15)">
 <div class="shade" style="position: absolute; inset: 0"></div>
-<nav aria-label="Main" style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 22px clamp(20px, 4vw, 48px)">
+<nav class="artist-nav" aria-label="Main" style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 22px clamp(20px, 4vw, 48px)">
 <a href="#top" style="font-family: Anton, sans-serif; font-size: 26px; letter-spacing: .04em; text-decoration: none">MM × DJH</a>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'Space Mono', monospace; font-size: 14px">
+<button class="menu-toggle" type="button" aria-controls="artist-links" aria-expanded="false">Menu</button><div class="artist-links" id="artist-links" style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'Space Mono', monospace; font-size: 14px">
 <a href="#b-listen" style="text-decoration: none; padding: 12px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5)">Listen</a><a href="#b-story" style="text-decoration: none; padding: 12px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5)">Story</a><a href="#b-merch" style="text-decoration: none; padding: 12px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5)">Merch ({{cartCount}})</a><a href="#b-shows" style="text-decoration: none; padding: 12px 16px; border-radius: 999px; background: #f2f2f2; color: #000">Shows</a>
 </div>
 </nav>
-<div style="position: relative; margin-top: auto; padding: 0 clamp(20px, 4vw, 48px) 56px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div class="hero-copy" style="position: relative; margin-top: auto; padding: 0 clamp(20px, 4vw, 48px) 56px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(88px, 15vw, 230px); line-height: .84; text-transform: uppercase; letter-spacing: -.01em">Doing<br>Just Fine</h1>
 <div style="max-width: 380px; padding-bottom: 12px">
 <p style="margin: 0 0 18px; font-family: 'Space Mono', monospace; font-size: 15px; line-height: 1.6">MICHAEL MILLIONS &amp; DJ HARRISON<br>12 SONGS · 3 EPs · OUT NOW</p>
@@ -56,18 +56,18 @@ a{color:inherit}a:hover{opacity:.85}
 <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 120px); line-height: .9; text-transform: uppercase">The Playlist</h2>
 <p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 15px; max-width: 380px; line-height: 1.6; color: #ddd">Pick an EP: Doing Just Fine (Side A), Doing Just Fine (Side B), or Keep Dealing. Four tracks on each release.</p>
 </div>
-<div role="tablist" aria-label="Choose a part" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 36px">
+<div role="tablist" aria-label="Choose an EP" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 36px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="background: {{t.bBg}}; color: {{t.bFg}}; border: 1px solid #f2f2f2; border-radius: 18px; padding: 18px 20px; min-height: 72px; text-align: left; cursor: pointer; font-family: Anton, sans-serif; font-size: 26px; letter-spacing: .02em; text-transform: uppercase">{{t.label}}</button></sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px)">
-<div style="flex: 1 1 360px; min-width: 0; max-width: 520px">
+<div class="listen-art" style="flex: 1 1 360px; min-width: 0; max-width: 520px">
 <div style="background: #e9e9e9; padding: 14px 14px 10px; border-radius: 6px">
-<img src="{{cur.cover}}" alt="Cover art for {{cur.title}}" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block">
+<img class="ep-cover" src="{{cur.cover}}" alt="Cover art for {{cur.title}}" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block">
 <p style="margin: 10px 0 0; font-family: 'Space Mono', monospace; font-size: 13px; color: #111; display: flex; justify-content: space-between"><span>{{cur.title}}</span><span>{{cur.date}}</span></p>
 </div>
 </div>
-<div style="flex: 999 1 480px; min-width: 0">
-<ol style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px">
+<div class="listen-panel" style="flex: 999 1 480px; min-width: 0">
+<div class="mobile-release"><img class="mobile-cover" src="{{cur.cover}}" alt="Cover art for {{cur.title}}"><p>{{cur.title}}<br><span>{{cur.date}}</span></p></div><ol style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px">
 <sc-for list="{{tracks}}" as="tr" hint-placeholder-count="4"><li><button onClick="{{tr.pick}}" aria-pressed="{{tr.on}}" style="width: 100%; min-height: 84px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 14px 16px; border-radius: 14px; border: 1px solid #666; background: {{tr.bg}}; color: {{tr.fg}}; text-align: left; cursor: pointer"><span style="font-family: 'Space Mono', monospace; font-size: 13px">FR {{tr.n}}</span><span style="font: 600 17px Inter, sans-serif">{{tr.title}}</span></button></li></sc-for>
 </ol>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 999px; background: #1c1c1c; border: 1px solid #444; margin-bottom: 22px">

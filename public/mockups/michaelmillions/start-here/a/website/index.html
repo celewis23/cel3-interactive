@@ -28,17 +28,17 @@ a{color:inherit}a:hover{opacity:.85}
 <div style="font-family: Inter, system-ui, sans-serif; color: #111; width: 100%">
 
 <!-- HERO -->
-<header style="position: relative; min-height: 900px; overflow: hidden; display: flex; flex-direction: column; background: #000">
+<header class="artist-hero" style="position: relative; min-height: 900px; overflow: hidden; display: flex; flex-direction: column; background: #000">
 <img src="/mockups/michaelmillions/start-here/images/doing-just-fine-cover.jpg" alt="Michael Millions and DJ Harrison in front of a stamped leather wall reading Doing Just Fine" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%">
 <div class="shade" style="position: absolute; inset: 0"></div>
-<nav aria-label="Main" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px clamp(20px, 4vw, 56px); color: #fff">
+<nav class="artist-nav" aria-label="Main" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px clamp(20px, 4vw, 56px); color: #fff">
 <a href="#top" style="font-family: Ultra, serif; font-size: 20px; letter-spacing: .02em; text-decoration: none">MICHAEL MILLIONS <span style="font-family: 'Special Elite', monospace; font-size: 14px">× DJ HARRISON</span></a>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: 'Special Elite', monospace; font-size: 15px; letter-spacing: .12em; align-items: center">
+<button class="menu-toggle" type="button" aria-controls="artist-links" aria-expanded="false">Menu</button><div class="artist-links" id="artist-links" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: 'Special Elite', monospace; font-size: 15px; letter-spacing: .12em; align-items: center">
 <a href="#listen" style="text-decoration: none; padding: 12px 0">LISTEN</a><a href="#record" style="text-decoration: none; padding: 12px 0">THE EPs</a><a href="#story" style="text-decoration: none; padding: 12px 0">STORY</a><a href="#credits" style="text-decoration: none; padding: 12px 0">CREDITS</a><a href="#merch" style="text-decoration: none; padding: 12px 0">MERCH</a><a href="#shows" style="text-decoration: none; padding: 12px 0">SHOWS</a>
 <a href="#merch" aria-label="Cart" style="text-decoration: none; border: 1px solid #fff; padding: 10px 14px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">CART ({{cartCount}})</a>
 </div>
 </nav>
-<div style="position: relative; margin-top: auto; padding: 0 clamp(20px, 4vw, 56px) 64px; color: #fff; max-width: 1100px">
+<div class="hero-copy" style="position: relative; margin-top: auto; padding: 0 clamp(20px, 4vw, 56px) 64px; color: #fff; max-width: 1100px">
 <p style="margin: 0 0 14px; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: .2em">THREE EPs · OUT NOW</p>
 <h1 style="margin: 0; font-family: Ultra, serif; font-weight: 400; font-size: clamp(56px, 10vw, 148px); line-height: .92; letter-spacing: -.01em">Doing Just Fine</h1>
 <p style="margin: 20px 0 32px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; max-width: 600px; color: #f0f0f0">Michael Millions &amp; DJ Harrison. Twelve songs across three EPs — Doing Just Fine (Side A), Doing Just Fine (Side B) and Keep Dealing.</p>
@@ -52,16 +52,16 @@ a{color:inherit}a:hover{opacity:.85}
 <!-- LISTEN -->
 <section id="listen" class="leather" style="padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 56px)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 72px); align-items: flex-start">
-<div style="flex: 1 1 380px; min-width: 0">
+<div class="listen-intro" style="flex: 1 1 380px; min-width: 0">
 <h2 class="emb" style="margin: 0; font-family: Ultra, serif; font-weight: 400; font-size: clamp(52px, 7vw, 104px); line-height: .95">LISTEN</h2>
 <p style="margin: 16px 0 28px; font-size: 18px; line-height: 1.55; color: #141414; max-width: 440px">Three EPs, four tracks each. Choose a release below, then open it on your favorite platform.</p>
-<div role="tablist" aria-label="Choose a part" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px">
+<div role="tablist" aria-label="Choose an EP" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="font-family: 'Special Elite', monospace; font-size: 15px; letter-spacing: .08em; padding: 12px 18px; min-height: 46px; border: 2px solid #111; background: {{t.aBg}}; color: {{t.aFg}}; cursor: pointer">{{t.label}}</button></sc-for>
 </div>
-<img src="{{cur.cover}}" alt="Cover art for {{cur.title}}" style="width: 100%; max-width: 440px; aspect-ratio: 1; object-fit: cover; display: block; box-shadow: 0 18px 40px rgba(0,0,0,.35)">
+<img class="ep-cover" src="{{cur.cover}}" alt="Cover art for {{cur.title}}" style="width: 100%; max-width: 440px; aspect-ratio: 1; object-fit: cover; display: block; box-shadow: 0 18px 40px rgba(0,0,0,.35)">
 </div>
-<div style="flex: 999 1 520px; min-width: 0; background: rgba(245,245,245,.92); padding: clamp(20px, 3vw, 36px)">
-<p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 14px; letter-spacing: .14em; color: #333">{{cur.date}}</p>
+<div class="listen-panel" style="flex: 999 1 520px; min-width: 0; background: rgba(245,245,245,.92); padding: clamp(20px, 3vw, 36px)">
+<img class="mobile-cover" src="{{cur.cover}}" alt="Cover art for {{cur.title}}"><p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 14px; letter-spacing: .14em; color: #333">{{cur.date}}</p>
 <h3 style="margin: 6px 0 20px; font-family: Ultra, serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1">{{cur.title}}</h3>
 <ol style="list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid #bbb">
 <sc-for list="{{tracks}}" as="tr" hint-placeholder-count="4">

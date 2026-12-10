@@ -1,3 +1,112 @@
 *{box-sizing:border-box}body{margin:0}x-dc{display:block;min-width:0}img{max-width:100%}button,input,textarea{font:inherit;max-width:100%}button,a{touch-action:manipulation}button{cursor:pointer;min-height:44px}input,textarea{min-width:0}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #888;outline-offset:4px}[hidden]{display:none!important}#booking-form,#question-form{display:grid;gap:18px}#booking-form label,#question-form label{display:grid;gap:8px}#booking-form input:not([type=radio]):not([type=checkbox]),#question-form input,#question-form textarea{width:100%;padding:14px;border:1px solid #777;background:white;color:#111}#booking-form fieldset{display:flex;flex-wrap:wrap;gap:16px;padding:20px;border:1px solid #777}#booking-form fieldset label,#booking-form .terms{display:flex;align-items:center;gap:10px;min-height:44px}#booking-form button,#question-form button{background:#111;color:#fff;padding:16px 24px;border:0;font-weight:700}#payment-summary{padding:20px;background:#eee;line-height:1.7}#booking-status,#question-status{line-height:1.6}#booking-form input[type=checkbox],#booking-form input[type=radio]{width:20px;height:20px;flex-shrink:0}.preview-nav{display:flex;flex-wrap:wrap;gap:18px;background:#111;color:#fff;padding:8px 20px;font:13px Inter,sans-serif}.preview-nav a{display:inline-flex;align-items:center;min-height:44px;color:white}dialog{max-width:90vw;padding:32px;border:1px solid #555;font:16px/1.6 Inter,sans-serif}dialog button{padding:12px 24px}dialog::backdrop{background:#000b}
-@media(max-width:768px){[style*="minmax(340px"],[style*="minmax(360px"],[style*="minmax(260px"]{grid-template-columns:minmax(0,1fr)!important}.direction-b [role=tablist]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.direction-a [role=tablist]{flex-wrap:nowrap!important;overflow-x:auto}.direction-a [role=tablist] button{white-space:nowrap}#listen [style*="flex: 1 1"],#b-listen [style*="flex:"]{flex-basis:100%!important}#listen img,#b-listen img{max-height:320px;object-fit:cover}header nav{padding:18px!important}header h1{overflow-wrap:break-word}table{min-width:680px}#booking-form fieldset{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Responsive layouts shared by the hub, proposal and both design directions. */
+html { scroll-padding-top: 20px; }
+#dc-root, #dc-root section, #dc-root article, #dc-root figure { min-width: 0; }
+.menu-toggle, .mobile-cover { display: none; }
+.artist-nav > a { max-width: 100%; }
+.artist-links a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+.preview-nav { flex-wrap: nowrap; gap: 24px; overflow-x: auto; scrollbar-width: thin; padding-block: 0; }
+.preview-nav a { flex: none; white-space: nowrap; }
+#booking-form fieldset { min-width: 0; }
+#booking-form legend { padding-inline: 6px; }
+#payment-summary { overflow-wrap: anywhere; }
+@media (min-width: 769px) and (max-width: 1100px) {
+  .artist-hero { min-height: 760px !important; }
+  .direction-b .hero-copy h1 { font-size: clamp(100px, 15vw, 170px) !important; }
+  #record article { min-height: 540px !important; }
+  #b-story figure > img { height: 480px !important; }
+}
+@media (max-width: 768px) {
+  .artist-hero { min-height: calc(100svh - 44px) !important; }
+  .artist-nav { padding: 16px 20px !important; gap: 12px !important; }
+  .artist-nav > a { flex: 1; font-size: 16px !important; line-height: 1.35; }
+  .direction-a .artist-nav > a span { display: block; font-size: 12px !important; }
+  .direction-b .artist-nav > a { font-size: 24px !important; }
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 68px; min-height: 44px; padding: 10px 14px; border: 1px solid #fff; background: #111; color: #fff; font: 14px Inter,sans-serif; }
+  .direction-b .menu-toggle { border-radius: 999px; }
+  .artist-nav .artist-links { display: none !important; }
+  .artist-nav.menu-open .artist-links { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); flex-basis: 100%; gap: 8px !important; padding: 12px; background: #111; border: 1px solid #666; }
+  .artist-links a { justify-content: center; padding: 12px !important; font-size: 13px; letter-spacing: .04em; }
+  .hero-copy { padding: 80px 20px 32px !important; gap: 24px !important; }
+  .direction-a .hero-copy h1 { font-size: clamp(44px,11vw,78px) !important; line-height: 1.02 !important; }
+  .direction-b .hero-copy h1 { font-size: clamp(68px,18vw,130px) !important; line-height: .92 !important; }
+  .hero-copy > p { font-size: 16px !important; line-height: 1.6 !important; }
+  .hero-copy a { justify-content: center; text-align: center; }
+  .direction-b .hero-copy > div { max-width: none !important; width: 100%; }
+  #listen, #b-listen, #merch, #b-merch, #shows, #b-shows, #credits, #b-story, .grain-lt { padding: 44px 20px !important; }
+  #listen > div, #b-listen > div > div { gap: 20px !important; }
+  #listen h2, #b-listen h2, #merch h2, #b-merch h2, #shows h2, #b-shows h2, .grain-lt h2 { font-size: clamp(38px,10vw,64px) !important; }
+  .listen-intro > p, #b-listen > div > div > p { font-size: 16px !important; line-height: 1.6 !important; margin-block: 16px !important; }
+  .listen-intro > .ep-cover, .listen-art { display: none !important; }
+  .mobile-cover { display: block; width: 64px; height: 64px; object-fit: cover; float: right; margin: 0 0 16px 12px; }
+  .listen-panel { width: 100%; padding: 20px !important; }
+  .direction-b .listen-panel { padding: 0 !important; }
+  .listen-panel h3 { font-size: 24px !important; overflow-wrap: anywhere; }
+  .listen-panel ol { clear: both; }
+  .listen-panel > a { display: flex !important; width: 100%; justify-content: center; text-align: center; padding: 14px !important; }
+  .direction-a [role=tablist] { flex-wrap: nowrap !important; overflow-x: auto; margin-bottom: 0 !important; }
+  .direction-a [role=tablist] button { flex: none; padding: 12px !important; font-size: 13px !important; letter-spacing: 0 !important; }
+  .direction-b [role=tablist] { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important; margin-bottom: 20px !important; }
+  .direction-b [role=tablist] button { padding: 12px !important; min-height: 54px !important; font-size: 20px !important; border-radius: 14px !important; }
+  .direction-b [role=tablist] button:last-child { grid-column: 1 / -1; }
+  .listen-panel ol button { gap: 10px !important; }
+  .direction-a .listen-panel ol button { display: grid !important; grid-template-columns: 22px minmax(0,1fr); }
+  .direction-a .listen-panel ol button > span:last-child:not(:nth-child(2)) { grid-column: 2; justify-self: start; font-size: 10px !important; }
+  .direction-b .listen-panel ol { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important; }
+  .direction-b .listen-panel ol button { min-height: 108px !important; padding: 12px !important; }
+  .direction-b .listen-panel ol button > span:last-child { font-size: 15px !important; line-height: 1.4; overflow-wrap: anywhere; }
+  #record { grid-template-columns: minmax(0,1fr) !important; }
+  #record article { min-height: 400px !important; }
+  #record article > div:last-child { padding: 24px !important; }
+  #record h3 { font-size: 30px !important; }
+  #story { min-height: 0 !important; }
+  #story > div:last-child { padding: 200px 20px 40px !important; gap: 24px !important; }
+  #story h2 { font-size: 40px !important; }
+  #story p { font-size: 16px !important; }
+  #story figure { flex: 1 1 100% !important; max-width: 360px; }
+  #story figure img { aspect-ratio: 4 / 3 !important; }
+  #b-story figure { flex-basis: 100% !important; }
+  #b-story figure > img { height: auto !important; aspect-ratio: 4 / 3; }
+  #b-story figure figcaption { max-width: calc(100% - 28px); font-size: 11px !important; }
+  #b-story > div > div > img { height: auto !important; aspect-ratio: 4 / 3; }
+  #credits > div { gap: 28px !important; }
+  #credits dl { grid-template-columns: minmax(0,1fr) !important; gap: 6px !important; font-size: 16px !important; }
+  #credits dd { margin-bottom: 14px !important; }
+  #merch [style*="grid-template-columns"], #b-shows [style*="grid-template-columns"] { grid-template-columns: minmax(0,1fr) !important; }
+  #b-merch article > img { width: 100%; min-height: 0 !important; aspect-ratio: 4 / 3; }
+  #b-shows form { width: 100%; flex-basis: 100% !important; }
+  #b-shows form label, #b-shows form button { width: 100%; flex-basis: 100% !important; }
+  footer { padding: 32px 20px !important; }
+  footer nav { gap: 4px 18px !important; }
+  #questions, section:has(> #book-h) { padding: 20px !important; }
+  #booking-form fieldset { padding: 12px; gap: 8px; }
+  #booking-form fieldset label { align-items: flex-start; line-height: 1.5; }
+  #booking-form input[type=radio], #booking-form input[type=checkbox] { margin-top: 3px; }
+  #booking-form .terms { align-items: flex-start; line-height: 1.6; }
+}
+@media (max-width: 480px) {
+  .hero-copy > div:last-child > a, .direction-a .hero-copy > div > a { width: 100%; }
+  .direction-b .hero-copy > div > div { display: grid !important; grid-template-columns: 1fr; }
+  .direction-b .hero-copy a { width: 100%; }
+  #dc-root > div > main { padding: 32px 20px !important; }
+  #dc-root > div > header:not(.artist-hero) { padding: 40px 20px !important; }
+  #dc-root > div > header:not(.artist-hero) h1 { font-size: 36px !important; line-height: 1.12 !important; }
+  #dc-root > div > main [style*="minmax(220px"] { grid-template-columns: minmax(0,1fr) !important; }
+  #dc-root > div > main section a { justify-content: center; min-width: 0; }
+}
+@media(max-width:768px){#dc-root main [style*="minmax(340px"],#dc-root main [style*="minmax(260px"]{grid-template-columns:minmax(0,1fr)!important}}
+.preview-short, .mobile-release { display: none; }
+@media(max-width:768px) {
+  .preview-nav { justify-content: space-between; gap: 12px; }
+  .preview-short { display: inline; }
+  .preview-long { display: none; }
+  .preview-nav a:nth-child(2), .preview-nav a:nth-child(3) { justify-content: center; min-width: 32px; }
+  .artist-hero > .shade { background: linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.08) 32%,rgba(0,0,0,.65) 64%,rgba(0,0,0,.9)) !important; }
+  .listen-panel h3 { font-size: 21px !important; line-height: 1.2 !important; }
+  .mobile-release { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .mobile-release .mobile-cover { float: none; flex: none; margin: 0; }
+  .mobile-release p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .mobile-release span { font: 12px/1.5 'Space Mono',monospace; color: #ccc; }
+}

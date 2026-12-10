@@ -61,3 +61,11 @@ Side B: These Days; Climbing Out Of A Diamond; Stormy Monday Blues; Untitled #7.
 Keep Dealing: Devils Pie II; Keep Dealing; Don't Get Shot; Untitled #8.
 
 All 12 route/width checks passed after the correction. Both designs passed track selection, all three YouTube Music targets, platform retention, cart, size, RSVP, signup and demo checkout checks. Proposal UI regressions passed with payment and question requests intercepted. Seven focused release/payment tests and changed-file ESLint passed. Pricing and payment behavior are unchanged.
+
+## Responsive refinement — December 10, 2026
+
+Both directions now use viewport-height phone heroes, smaller mobile display type, full-width primary actions and a collapsible accessible artist menu. The preview navigation has compact phone labels while retaining full accessible direction names. Mobile menus close after choosing a section and on Escape, returning keyboard focus to the menu button.
+
+Large desktop listening artwork is replaced by compact release thumbnails on phones/tablets. Direction A retains horizontally scrolling EP tabs and readable selected-track badges; Direction B uses two-column track cards and release tabs. Long titles wrap. The EP panels, photo story, credits, merch, shows, email signup and booking form use smaller or stacked mobile layouts. Desktop presentation is retained.
+
+The responsive browser check covers all four routes at 320, 360, 390, 430, 768, 1024 and 1440 pixels (28 checks), asserting no horizontal page overflow or page errors. It exercises mobile menu opening/closing and long track selection, and bounds the distance to the player action. Phone hero and listening screenshots were reviewed. Existing interaction checks and seven release/payment tests also pass, as does targeted ESLint. Re-run with `scripts/michaelmillions-responsive.cjs` using the same Playwright/MOCKUP_BASE settings as the other browser checks.
