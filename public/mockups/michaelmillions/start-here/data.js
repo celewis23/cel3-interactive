@@ -62,3 +62,63 @@ window.MichaelAlbum = {
     ]
   }
 };
+
+/** @type {{id:string,name:string,image:string,kind:string,color:string}[]} */
+window.MichaelMerch = [
+  {
+    "id": "hoodie-01-cream-leather-patch",
+    "name": "Leather Patch",
+    "image": "/mockups/michaelmillions/start-here/images/merch/hoodie-01-cream-leather-patch.webp",
+    "kind": "Hoodie",
+    "color": "Cream acid wash"
+  },
+  {
+    "id": "hoodie-02-cream-keep-dealing",
+    "name": "Keep Dealing \u2014 Cream Ink",
+    "image": "/mockups/michaelmillions/start-here/images/merch/hoodie-02-cream-keep-dealing.webp",
+    "kind": "Hoodie",
+    "color": "Cream acid wash"
+  },
+  {
+    "id": "hoodie-03-black-contact-sheet",
+    "name": "Contact Sheet",
+    "image": "/mockups/michaelmillions/start-here/images/merch/hoodie-03-black-contact-sheet.webp",
+    "kind": "Hoodie",
+    "color": "Black acid wash"
+  },
+  {
+    "id": "hoodie-04-black-love-below",
+    "name": "Keep Dealing Patch / Love Below",
+    "image": "/mockups/michaelmillions/start-here/images/merch/hoodie-04-black-love-below.webp",
+    "kind": "Hoodie",
+    "color": "Black acid wash"
+  },
+  {
+    "id": "tee-01-cream-liner-notes",
+    "name": "Liner Notes",
+    "image": "/mockups/michaelmillions/start-here/images/merch/tee-01-cream-liner-notes.webp",
+    "kind": "Tee",
+    "color": "Cream acid wash"
+  },
+  {
+    "id": "tee-02-cream-cover-photo",
+    "name": "Cover Photo",
+    "image": "/mockups/michaelmillions/start-here/images/merch/tee-02-cream-cover-photo.webp",
+    "kind": "Tee",
+    "color": "Cream acid wash"
+  },
+  {
+    "id": "tee-03-black-keep-dealing",
+    "name": "Keep Dealing \u2014 Leather Fill",
+    "image": "/mockups/michaelmillions/start-here/images/merch/tee-03-black-keep-dealing.webp",
+    "kind": "Tee",
+    "color": "Black acid wash"
+  },
+  {
+    "id": "tee-04-black-film-strip",
+    "name": "Doing Just Fine \u2014 Film Strip",
+    "image": "/mockups/michaelmillions/start-here/images/merch/tee-04-black-film-strip.webp",
+    "kind": "Tee",
+    "color": "Black acid wash"
+  }
+];

@@ -113,20 +113,11 @@ a{color:inherit}a:hover{opacity:.85}
 <section id="b-merch" class="grain" style="padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px)">
 <div style="max-width: 1320px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 28px"><h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(56px, 7vw, 104px); line-height: .9; text-transform: uppercase">Merch</h2><span style="font-family: 'Space Mono', monospace; font-size: 14px; border: 1px solid #f2f2f2; border-radius: 999px; padding: 10px 16px">Bag · {{cartCount}} · demo</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<div class="merch-products" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px"><sc-for list="{{merch}}" as="item" hint-placeholder-count="8"><article class="merch-product" style="background: #1c1c1c; color: #f2f2f2; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="{{item.image}}" alt="{{item.name}} {{item.color}} {{item.kind}}" loading="lazy" width="768" height="768" style="width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: white"><div style="padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1"><h3 style="margin: 0; font-size: 26px">{{item.name}} {{item.kind}}</h3><p style="margin: 0">{{item.color}}</p><div role="group" aria-label="Sizes for {{item.name}} {{item.kind}}" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{item.sizes}}" as="s"><button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="min-width: 44px; min-height: 44px; border: 1px solid #f2f2f2; background: {{s.bBg}}; color: {{s.bFg}}; cursor: pointer">{{s.label}}</button></sc-for></div><p style="margin: 0; font-size: 14px">Price to be confirmed</p><button onClick="{{addToCart}}" style="margin-top: auto; min-height: 48px; border: 1px solid #f2f2f2; background: #f2f2f2; color: #1c1c1c; cursor: pointer">Add to bag</button></div></article></sc-for>
 <article style="flex: 2 1 520px; min-width: 0; display: flex; flex-wrap: wrap; background: #f2f2f2; color: #000; border-radius: 18px; overflow: hidden">
 <img src="/mockups/michaelmillions/start-here/images/keep-dealing-cover.jpg" alt="Leather-stamped Keep Dealing sleeve" style="flex: 1 1 260px; min-height: 340px; object-fit: cover; display: block">
 <div style="flex: 1 1 260px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 13px">LIMITED · [EDITION SIZE]</p><h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Leather Edition LP</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Hand-stamped sleeve. [FORMAT DETAILS]</p><div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"><strong style="font-size: 22px">[PRICE]</strong><button onClick="{{addToCart}}" style="min-height: 50px; padding: 0 24px; border-radius: 999px; border: 0; background: #000; color: #fff; font: 600 15px Inter, sans-serif; cursor: pointer">Add to bag</button></div></div>
-</article>
-<article style="flex: 1 1 300px; min-width: 0; background: #1c1c1c; border: 1px solid #444; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; background: #333; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 14px; color: #ddd">Tee photo</div>
-<h3 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 30px; text-transform: uppercase">Doing Just Fine Tee</h3>
-<div role="group" aria-label="Size" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{sizes}}" as="s" hint-placeholder-count="5"><button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="min-width: 48px; min-height: 44px; border-radius: 999px; border: 1px solid #f2f2f2; background: {{s.bBg}}; color: {{s.bFg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{s.label}}</button></sc-for></div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto"><strong style="font-size: 20px">[PRICE]</strong><button onClick="{{addToCart}}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #f2f2f2; color: #000; font: 600 15px Inter, sans-serif; cursor: pointer">Add to bag</button></div>
-</article>
-</div>
-</div>
-</section>
+</article></div></div></section>
 
 <!-- SHOWS + SIGNUP -->
 <section id="b-shows" style="background: #0b0b0b; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px)">
@@ -165,8 +156,12 @@ class Component extends DCLogic {
     const sty = (o) => ({ aBg: o?'#111':'transparent', aFg: o?'#fff':'#111', bBg: o?'#f2f2f2':'transparent', bFg: o?'#000':'#f2f2f2' });
     [tabs, platforms, sizes].forEach(l => l.forEach(x => Object.assign(x, sty(x.on))));
     shows.forEach(x => Object.assign(x, sty(x.going), { aBg: x.going?'#fff':'transparent', aFg: x.going?'#111':'#fff', btn: x.going ? "YOU'RE ON THE LIST" : 'RSVP' }));
+    const merch = window.MichaelMerch.map(item => Object.assign({}, item, { sizes: ['S','M','L','XL','2XL'].map(size => {
+      const selected = (this.state.merchSizes || {})[item.id] || 'M';
+      return Object.assign({label:size, on:selected===size, pick:()=>this.setState({merchSizes:Object.assign({}, this.state.merchSizes, {[item.id]:size})})}, sty(selected===size));
+    }) }));
     return {
-      tabs, tracks, platforms, active, cur, sizes, shows,
+      tabs, tracks, platforms, active, cur, sizes, shows, merch,
       nowTitle: cur.tracks[this.state.playing], nowNum: String(cur.start+this.state.playing).padStart(2,'0'),
       cartCount: this.state.cart, hasCart: this.state.cart>0,
       addToCart: () => this.setState({cart:this.state.cart+1}),

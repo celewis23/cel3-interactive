@@ -140,24 +140,15 @@ a{color:inherit}a:hover{opacity:.85}
 <section id="merch" class="leather" style="padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
 <div style="max-width: 1240px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px"><h2 class="emb" style="margin: 0; font-family: Ultra, serif; font-weight: 400; font-size: clamp(48px, 6vw, 92px); line-height: 1">MERCH</h2><p class="leather-copy" style="margin: 0; font-family: 'Special Elite', monospace; font-size: 15px; color: #111">Demo checkout · {{cartCount}} in cart</p></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px">
+<div class="merch-products" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px"><sc-for list="{{merch}}" as="item" hint-placeholder-count="8"><article class="merch-product" style="background: #f3f3f3; color: #111; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0"><img src="{{item.image}}" alt="{{item.name}} {{item.color}} {{item.kind}}" loading="lazy" width="768" height="768" style="width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: white"><div style="padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1"><h3 style="margin: 0; font-size: 26px">{{item.name}} {{item.kind}}</h3><p style="margin: 0">{{item.color}}</p><div role="group" aria-label="Sizes for {{item.name}} {{item.kind}}" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{item.sizes}}" as="s"><button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="min-width: 44px; min-height: 44px; border: 1px solid #111; background: {{s.aBg}}; color: {{s.aFg}}; cursor: pointer">{{s.label}}</button></sc-for></div><p style="margin: 0; font-size: 14px">Price to be confirmed</p><button onClick="{{addToCart}}" style="margin-top: auto; min-height: 48px; border: 1px solid #111; background: #111; color: #f3f3f3; cursor: pointer">Add to cart</button></div></article></sc-for>
 <article style="background: #f3f3f3; display: flex; flex-direction: column">
 <img src="/mockups/michaelmillions/start-here/images/keep-dealing-cover.jpg" alt="Leather-bound vinyl edition, stamped Keep Dealing" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block">
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1"><h3 style="margin: 0; font-family: Ultra, serif; font-weight: 400; font-size: 26px">Doing Just Fine — Leather Edition LP</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #333">Hand-stamped leather sleeve, [EDITION SIZE] copies. [FORMAT DETAILS]</p><div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 12px; flex-wrap: wrap"><span style="font-size: 20px; font-weight: 700">[PRICE]</span><button onClick="{{addToCart}}" style="background: #111; color: #fff; border: 0; padding: 14px 22px; min-height: 48px; font: 700 15px Inter, sans-serif; cursor: pointer">Add to cart</button></div></div>
 </article>
 <article style="background: #f3f3f3; display: flex; flex-direction: column">
-<div data-picture-slot="" style="width: 100%; aspect-ratio: 4/3; background: #d4d4d4; display: flex; align-items: center; justify-content: center; font-family: 'Special Elite', monospace; color: #333">Tee photo</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1"><h3 style="margin: 0; font-family: Ultra, serif; font-weight: 400; font-size: 26px">"Doing Just Fine" Tee</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #333">[FABRIC / COLOR]</p>
-<div role="group" aria-label="Size" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{sizes}}" as="s" hint-placeholder-count="5"><button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="min-width: 48px; min-height: 44px; border: 2px solid #111; background: {{s.aBg}}; color: {{s.aFg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{s.label}}</button></sc-for></div>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 12px; flex-wrap: wrap"><span style="font-size: 20px; font-weight: 700">[PRICE]</span><button onClick="{{addToCart}}" style="background: #111; color: #fff; border: 0; padding: 14px 22px; min-height: 48px; font: 700 15px Inter, sans-serif; cursor: pointer">Add to cart</button></div></div>
-</article>
-<article style="background: #f3f3f3; display: flex; flex-direction: column">
 <img src="/mockups/michaelmillions/start-here/images/side-a-back-cover.jpg" alt="Embossed liner-notes print" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block">
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1"><h3 style="margin: 0; font-family: Ultra, serif; font-weight: 400; font-size: 26px">Liner Notes Print</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #333">[SIZE] art print of the stamped back cover.</p><div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 12px; flex-wrap: wrap"><span style="font-size: 20px; font-weight: 700">[PRICE]</span><button onClick="{{addToCart}}" style="background: #111; color: #fff; border: 0; padding: 14px 22px; min-height: 48px; font: 700 15px Inter, sans-serif; cursor: pointer">Add to cart</button></div></div>
-</article>
-</div>
-</div>
-</section>
+</article></div></div></section>
 
 <!-- SHOWS + SIGNUP -->
 <section id="shows" style="background: #111; color: #fff; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
@@ -212,8 +203,12 @@ class Component extends DCLogic {
     const sty = (o) => ({ aBg: o?'#111':'transparent', aFg: o?'#fff':'#111', bBg: o?'#f2f2f2':'transparent', bFg: o?'#000':'#f2f2f2' });
     [tabs, platforms, sizes].forEach(l => l.forEach(x => Object.assign(x, sty(x.on))));
     shows.forEach(x => Object.assign(x, sty(x.going), { aBg: x.going?'#fff':'transparent', aFg: x.going?'#111':'#fff', btn: x.going ? "YOU'RE ON THE LIST" : 'RSVP' }));
+    const merch = window.MichaelMerch.map(item => Object.assign({}, item, { sizes: ['S','M','L','XL','2XL'].map(size => {
+      const selected = (this.state.merchSizes || {})[item.id] || 'M';
+      return Object.assign({label:size, on:selected===size, pick:()=>this.setState({merchSizes:Object.assign({}, this.state.merchSizes, {[item.id]:size})})}, sty(selected===size));
+    }) }));
     return {
-      tabs, tracks, platforms, active, cur, sizes, shows,
+      tabs, tracks, platforms, active, cur, sizes, shows, merch,
       nowTitle: cur.tracks[this.state.playing], nowNum: String(cur.start+this.state.playing).padStart(2,'0'),
       cartCount: this.state.cart, hasCart: this.state.cart>0,
       addToCart: () => this.setState({cart:this.state.cart+1}),
