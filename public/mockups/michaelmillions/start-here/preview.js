@@ -42,11 +42,33 @@ document.addEventListener('keydown', event => {
   let opener;
   let step = 'cart';
   let shipping = 6;
+  let toastTimer;
+  let lastAddedButton;
+  const toast = document.createElement('aside');
+  toast.className = 'demo-cart-toast';
+  toast.hidden = true;
+  toast.setAttribute('aria-label', 'Cart notification');
+  const toastMessage = document.createElement('p');
+  toastMessage.setAttribute('role', 'status');
+  toastMessage.setAttribute('aria-atomic', 'true');
+  toast.append(toastMessage);
+  document.body.append(toast);
+  const hideToast = () => { clearTimeout(toastTimer); toast.hidden = true; };
+  const scheduleToast = () => {
+    clearTimeout(toastTimer);
+    if (!toast.matches(':hover') && !toast.contains(document.activeElement)) toastTimer = setTimeout(hideToast, 6000);
+  };
+  toast.addEventListener('pointerenter', () => clearTimeout(toastTimer));
+  toast.addEventListener('pointerleave', scheduleToast);
+  toast.addEventListener('focusin', () => clearTimeout(toastTimer));
+  toast.addEventListener('focusout', scheduleToast);
   const money = value => '$' + value.toFixed(2);
   const count = () => lines.reduce((sum, line) => sum + line.quantity, 0);
   const sync = () => { if (window.MichaelCartCount) window.MichaelCartCount(count()); };
   const el = (tag, text, parent) => { const node = document.createElement(tag); if (text) node.textContent = text; if (parent) parent.append(node); return node; };
   const button = (text, action, parent) => { const node = el('button', text, parent); node.type = 'button'; node.onclick = action; return node; };
+  button('View cart', () => { hideToast(); lastAddedButton?.focus(); window.MichaelCart.open(); }, toast);
+  button('×', () => { hideToast(); lastAddedButton?.focus(); }, toast).setAttribute('aria-label', 'Dismiss cart notification');
   function render() {
     dialog.replaceChildren();
     const header = el('div', '', dialog); header.className = 'demo-cart-header';
@@ -105,11 +127,13 @@ document.addEventListener('keydown', event => {
       const existing = lines.find(line => line.name === name && line.size === size);
       if (existing) existing.quantity++; else lines.push({name, size, image, price, quantity:1});
       sync();
-      let notice = document.querySelector('#demo-cart-notice');
-      if (!notice) { notice = el('p', '', document.querySelector('#merch,#b-merch')); notice.id = 'demo-cart-notice'; notice.setAttribute('role','status'); notice.className = 'demo-cart-notice'; }
-      notice.textContent = name + (size ? ' · ' + size : '') + ' added. ' + count() + ' in your demo cart.';
+      lastAddedButton = target;
+      toast.hidden = false;
+      toastMessage.textContent = name + (size ? ' · Size ' + size : '') + ' added. ' + count() + ' in your demo cart.';
+      scheduleToast();
     },
     open() {
+      hideToast();
       opener = document.activeElement; step = 'cart';
       dialog = el('dialog', '', document.body); dialog.className = 'demo-cart'; dialog.setAttribute('aria-labelledby','demo-cart-title');
       dialog.addEventListener('close', () => { dialog.remove(); opener?.focus(); }); render(); dialog.showModal();
