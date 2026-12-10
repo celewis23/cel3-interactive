@@ -21,7 +21,7 @@ Proposal: full and split submissions intercepted in Chromium; question submissio
 
 ## Payment integration
 
-The server creates a one-time Stripe Checkout session using CEL3’s existing Stripe client, request validation, activity logging, Sanity booking persistence and idempotency pattern. Full = 240000 cents. Split = 120000 cents now, with 120000 cents recorded as an invoiced balance. No recurring price, subscription, automatic balance charge, or saved payment for a future charge. Direction and plan are metadata. The existing Stripe webhook dispatches to an idempotent fulfillment handler that creates a won pipeline contact and records the paid amount and balance. Monthly care is described at $35/month from launch and arranged separately.
+The server creates a one-time Stripe Checkout session using CEL3’s existing Stripe client, request validation, activity logging, Sanity booking persistence and idempotency pattern. Full = 120000 cents ($1,200). Split = 60000 cents ($600) now, with 60000 cents recorded as an invoiced balance. No recurring price, subscription, automatic balance charge, or saved payment for a future charge. Direction and plan are metadata. The existing Stripe webhook dispatches to an idempotent fulfillment handler that creates a won pipeline contact and records the paid amount and balance. Monthly care is described at $35/month from launch and arranged separately.
 
 Question submissions use the existing validated request and pipeline contact/activity pattern. Payment confirmation requires a paid session with the correct project, exact amount, USD currency and payment mode.
 
@@ -69,3 +69,7 @@ Both directions now use viewport-height phone heroes, smaller mobile display typ
 Large desktop listening artwork is replaced by compact release thumbnails on phones/tablets. Direction A retains horizontally scrolling EP tabs and readable selected-track badges; Direction B uses two-column track cards and release tabs. Long titles wrap. The EP panels, photo story, credits, merch, shows, email signup and booking form use smaller or stacked mobile layouts. Desktop presentation is retained.
 
 The responsive browser check covers all four routes at 320, 360, 390, 430, 768, 1024 and 1440 pixels (28 checks), asserting no horizontal page overflow or page errors. It exercises mobile menu opening/closing and long track selection, and bounds the distance to the player action. Phone hero and listening screenshots were reviewed. Existing interaction checks and seven release/payment tests also pass, as does targeted ESLint. Re-run with `scripts/michaelmillions-responsive.cjs` using the same Playwright/MOCKUP_BASE settings as the other browser checks.
+
+## Pricing update — December 10, 2026
+
+Build price reduced to $1,200. Split payment is $600 today and $600 invoiced at completion, never automatically charged. Care remains $35/month from launch. Standard-rate itemization remains $6,480 and the build discount is now $5,280. Hub, proposal, review summary, checkout pricing, confirmation and pipeline payment notes use the revised amounts. Checkout fingerprints include the pricing revision to prevent old purchase-attempt IDs from reusing an earlier-price Stripe session.

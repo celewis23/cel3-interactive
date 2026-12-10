@@ -10,7 +10,7 @@ export async function fulfillMichaelCheckout(session: Stripe.Checkout.Session) {
     '*[_type == "michaelProposalBooking" && _id == $id][0]', { id: bookingId });
   if (!booking || booking.direction !== session.metadata?.direction || (booking.paymentPlan ?? 'full') !== (session.metadata?.paymentPlan ?? 'full') || (booking.stripeCheckoutSessionId && booking.stripeCheckoutSessionId !== session.id)) throw new Error('Booking does not match payment');
   const plan = paymentPlan(booking.paymentPlan)!;
-  const paymentSummary = plan.balanceCents ? '$1,200 deposit paid; $1,200 balance due upon completion. Send the final $1,200 invoice from Billing when the redesign is complete; no automatic second charge.' : '$2,400 paid in full.';
+  const paymentSummary = plan.balanceCents ? '$600 deposit paid; $600 balance due upon completion. Send the final $600 invoice from Billing when the redesign is complete; no automatic second charge.' : '$1,200 paid in full.';
   const now = new Date().toISOString();
   const contactId = `michael-client-${bookingId.slice('michael-booking-'.length)}`;
   const direction = DIRECTIONS[booking.direction as keyof typeof DIRECTIONS];
@@ -18,7 +18,7 @@ export async function fulfillMichaelCheckout(session: Stripe.Checkout.Session) {
   await sanityWriteClient.transaction()
     .createIfNotExists({ _id: contactId, _type: 'pipelineContact', name: booking.name, email: booking.email,
       company: 'Michael Millions', source: 'Michael Millions redesign proposal', notes: `${paymentSummary} ${direction}. Collect track titles, merch details and show dates. Care plan: $35/month starting at launch, arranged separately; no subscription created at checkout.`,
-      owner: null, stage: 'won', stageEnteredAt: now, estimatedValue: 2400, closedAt: now,
+      owner: null, stage: 'won', stageEnteredAt: now, estimatedValue: 1200, closedAt: now,
       stripeCustomerId: typeof session.customer === 'string' ? session.customer : session.customer?.id ?? null })
     .createIfNotExists({ _id: `michael-paid-${session.id}`, _type: 'pipelineActivity', contactId,
       type: 'won', text: `Purchased album website build — ${direction}; ${paymentSummary}`,

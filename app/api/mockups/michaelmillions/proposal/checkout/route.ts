@@ -14,12 +14,12 @@ async function checkout(req: NextRequest) {
     try { input = validateBooking(body); } catch (error) { throw new ProposalInputError((error as Error).message); }
     const direction = DIRECTIONS[input.direction as keyof typeof DIRECTIONS];
     const plan = paymentPlan(input.paymentPlan)!;
-    const fingerprint = createHash('sha256').update(JSON.stringify(input)).digest('hex');
+    const fingerprint = createHash('sha256').update(JSON.stringify({ ...input, proposalVersion: '2026-12-10-1200' })).digest('hex');
     const bookingId = `michael-booking-${fingerprint}`;
     await sanityWriteClient.createIfNotExists({ _id: bookingId, _type: 'michaelProposalBooking',
       proposalSlug: PROPOSAL_SLUG, name: input.name, email: input.email, direction: input.direction,
       amountCents: plan.amountCents, totalCents: AMOUNT_CENTS, balanceCents: plan.balanceCents, paymentPlan: input.paymentPlan,
-      status: 'pending', agreedAt: new Date().toISOString(), proposalVersion: '2026-12-10' });
+      status: 'pending', agreedAt: new Date().toISOString(), proposalVersion: '2026-12-10-1200' });
     const origin = 'https://cel3interactive.com';
     const session = await stripe.checkout.sessions.create({
       mode: 'payment', customer_email: input.email, customer_creation: 'always',
