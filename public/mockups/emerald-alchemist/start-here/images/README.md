@@ -1,1 +1,1 @@
-Founder photos have not been supplied. Keep the labeled “Photo of Extasis” panels until approved images are provided. Future client images belong in this folder.
+User-supplied Extasis portraits, optimized as WebP for the website About sections, voice reply headers and admin profile. Originals remain in public/mockups/emeraldalchemist/exstasis.jpg and exstasisprofile.jpg.
