@@ -9,7 +9,7 @@
 <script src="/mockups/michaelmillions/start-here/b/website/vendor/react.js"></script>
 <script src="/mockups/michaelmillions/start-here/b/website/vendor/react-dom.js"></script>
 <script src="/mockups/michaelmillions/start-here/data.js"></script><script src="/mockups/michaelmillions/start-here/b/website/support.js"></script>
-<script src="/mockups/michaelmillions/start-here/preview.js" defer></script><meta name="description" content="Doing Just Fine — Direction B, Contact Sheet. A CEL3 Interactive client preview for Michael Millions and DJ Harrison."><meta property="og:title" content="Doing Just Fine — Direction B, Contact Sheet"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
+<script src="/mockups/michaelmillions/start-here/preview.js" defer></script><meta name="description" content="Doing Just Fine — Direction B, Contact Sheet. A CEL3 Interactive client preview for Michael Millions and DJ Harrison."><meta property="og:title" content="Doing Just Fine — Direction B, Contact Sheet"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><script src="/mockups/michaelmillions/start-here/music-player.js" defer></script></head>
 <body id="top" class="direction-b">
 <x-dc>
 <helmet>
@@ -54,7 +54,7 @@ a{color:inherit}a:hover{opacity:.85}
 <div style="max-width: 1320px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
 <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 120px); line-height: .9; text-transform: uppercase">The Playlist</h2>
-<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 15px; max-width: 380px; line-height: 1.6; color: #ddd">Pick an EP: Doing Just Fine (Side A), Doing Just Fine (Side B), or Keep Dealing. Four tracks on each release.</p>
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 15px; max-width: 380px; line-height: 1.6; color: #ddd">Three EPs. Four tracks each. Pick a track to preview it here.</p>
 </div>
 <div role="tablist" aria-label="Choose an EP" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 36px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="background: {{t.bBg}}; color: {{t.bFg}}; border: 1px solid #f2f2f2; border-radius: 18px; padding: 18px 20px; min-height: 72px; text-align: left; cursor: pointer; font-family: Anton, sans-serif; font-size: 26px; letter-spacing: .02em; text-transform: uppercase">{{t.label}}</button></sc-for>
@@ -70,10 +70,7 @@ a{color:inherit}a:hover{opacity:.85}
 <div class="mobile-release"><img class="mobile-cover" src="{{cur.cover}}" alt="Cover art for {{cur.title}}"><p>{{cur.title}}<br><span>{{cur.date}}</span></p></div><ol style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px">
 <sc-for list="{{tracks}}" as="tr" hint-placeholder-count="4"><li><button onClick="{{tr.pick}}" aria-pressed="{{tr.on}}" style="width: 100%; min-height: 84px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 14px 16px; border-radius: 14px; border: 1px solid #666; background: {{tr.bg}}; color: {{tr.fg}}; text-align: left; cursor: pointer"><span style="font-family: 'Space Mono', monospace; font-size: 13px">FR {{tr.n}}</span><span style="font: 600 17px Inter, sans-serif">{{tr.title}}</span></button></li></sc-for>
 </ol>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 999px; background: #1c1c1c; border: 1px solid #444; margin-bottom: 22px">
-<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #f2f2f2; display: inline-flex; align-items: center; justify-content: center"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#000"></path></svg></span>
-<span style="flex: 1; min-width: 180px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #bbb">NOW · FR {{nowNum}}</span><br><strong style="font-size: 17px">{{nowTitle}}</strong></span>
-</div>
+<section class="ep-listen-player" aria-label="On-page music player"><div class="ep-player-heading"><div><span>SELECTED · TRACK {{nowNum}}</span><strong>{{nowTitle}}</strong></div><button onClick="{{playSelected}}" class="ep-play-button">Play selected preview</button></div><div id="ep-player-host" hidden></div><p id="ep-player-status" role="status">Choose a track to hear a Spotify preview.</p><p class="ep-player-hint">Spotify previews. Full playback may require sign-in. Other services are available below.</p></section>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px" role="group" aria-label="Platform">
 <sc-for list="{{platforms}}" as="p" hint-placeholder-count="5"><button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #f2f2f2; background: {{p.bBg}}; color: {{p.bFg}}; font: 500 15px Inter, sans-serif; cursor: pointer">{{p.label}}</button></sc-for>
 </div>
@@ -145,13 +142,14 @@ class Component extends DCLogic {
   constructor(p){ super(p); this.state = { side:'A', platform:'ytm', playing:0, email:'', joined:false, size:'M', cart:0, rsvp:{} }; }
   renderVals() {
     window.MichaelCartCount = count => this.setState({cart:count});
+    window.MichaelPlaybackSelection = (index) => this.setState({playing:index});
     const S = window.MichaelAlbum;
     const cur = S[this.state.side];
     const P = [['ytm','YouTube Music'],['spotify','Spotify'],['apple','Apple Music'],['tidal','Tidal'],['youtube','YouTube'],['even','EVEN']];
     const platforms = P.filter(([k]) => cur[k]).map(([k,l]) => ({ key:k, label:l, url:cur[k], on:this.state.platform===k, pick:()=>this.setState({platform:k}) }));
     const active = platforms.find(p=>p.on) || platforms[0];
-    const tabs = ['A','B','K'].map(k => ({ label:S[k].label, on:this.state.side===k, pick:()=>this.setState({side:k, playing:0, platform: S[k][this.state.platform] ? this.state.platform : 'ytm'}) }));
-    const tracks = cur.tracks.map((t,i) => ({ n:String(cur.start+i).padStart(2,'0'), title:t, on:this.state.playing===i, bg:this.state.playing===i?'#f2f2f2':'transparent', fg:this.state.playing===i?'#000':'#f2f2f2', pick:()=>this.setState({playing:i}) }));
+    const tabs = ['A','B','K'].map(k => ({ label:S[k].label, on:this.state.side===k, pick:()=>{this.setState({side:k, playing:0, platform:S[k][this.state.platform] ? this.state.platform : 'ytm'});window.MichaelPlayback.select(k,0,false);} }));
+    const tracks = cur.tracks.map((t,i) => ({ n:String(cur.start+i).padStart(2,'0'), title:t, on:this.state.playing===i, bg:this.state.playing===i?'#f2f2f2':'transparent', fg:this.state.playing===i?'#000':'#f2f2f2', pick:()=>{this.setState({playing:i});window.MichaelPlayback.select(this.state.side,i,true);} }));
     const sizes = ['S','M','L','XL','2XL'].map(s => ({ label:s, on:this.state.size===s, pick:()=>this.setState({size:s}) }));
     const shows = [0,1,2].map(i => ({ going:!!this.state.rsvp[i], toggle:()=>this.setState({rsvp:Object.assign({}, this.state.rsvp, {[i]:!this.state.rsvp[i]})}) }));
     const sty = (o) => ({ aBg: o?'#111':'transparent', aFg: o?'#fff':'#111', bBg: o?'#f2f2f2':'transparent', bFg: o?'#000':'#f2f2f2' });
@@ -163,6 +161,7 @@ class Component extends DCLogic {
     }) }));
     return {
       tabs, tracks, platforms, active, cur, sizes, shows, merch,
+      playSelected:()=>window.MichaelPlayback.select(this.state.side,this.state.playing,true),
       nowTitle: cur.tracks[this.state.playing], nowNum: String(cur.start+this.state.playing).padStart(2,'0'),
       cartCount: this.state.cart, hasCart: this.state.cart>0,
       addToCart: (event) => window.MichaelCart.add(event.currentTarget),

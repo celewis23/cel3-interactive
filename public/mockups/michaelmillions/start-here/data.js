@@ -122,3 +122,25 @@ window.MichaelMerch = [
     "color": "Black acid wash"
   }
 ];
+
+/** @type {Record<string, string[]>} */
+window.MichaelTrackUris = {
+  "A": [
+    "spotify:track:3pBODONGUBeOYdbok55b0K",
+    "spotify:track:6Ivxk1FAWZxhYpjAuhkNMk",
+    "spotify:track:1NmiK2h5xmWdI3wwBSXov6",
+    "spotify:track:21oKCow2tLxh8x6AVAzOVK"
+  ],
+  "B": [
+    "spotify:track:0xsVH4yi8MB4RJX9GtzTRs",
+    "spotify:track:7DKuq8Bm55wHhjunoklel8",
+    "spotify:track:3tZtXmhXHo46R7jjs3cmGG",
+    "spotify:track:5OfC2FSfd67bb2COhGBb3y"
+  ],
+  "K": [
+    "spotify:track:0ecRi6K3RXup8QVj4dMeqQ",
+    "spotify:track:1ZJuDKzZ2PHa2p9DkvpHzT",
+    "spotify:track:27TLsn9m9RtyDEg24ePj2T",
+    "spotify:track:5i9Z9Nz0XLC0shWxULfnP3"
+  ]
+};
