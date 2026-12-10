@@ -33,4 +33,10 @@ Interaction checks pass for both website bookings, format/date/time controls, B'
 
 To rerun the browser suite, start Next.js and run `node scripts/emerald-browser.cjs http://localhost:3005`. Set `PLAYWRIGHT_MODULE` and `PLAYWRIGHT_CHROMIUM` if the browser tooling is installed outside this repository.
 
-The local whole-project TypeScript check reports a pre-existing generated type error for `app/admin/bookings/page.tsx` (`searchParams` includes a non-Promise branch). The clean deployment build is the release check.
+Production deployment `dpl_5gYubZgWnkr8rX46fX8hCz5ZuUD5` built commit `4c680e0` successfully, including TypeScript and all 244 static pages. The full browser matrix and all 12 interaction checks then passed on the live domain. Invalid requests to all three deployed proposal endpoints return 400, and the mockups directory remains protected.
+
+Live: https://www.cel3interactive.com/mockups/emerald-alchemist (the site's existing redirect leads to the apex domain).
+
+Deployment: https://cel3-interactive-mxv5ez463-cls-projects-d55444a4.vercel.app/mockups/emerald-alchemist
+
+Release branch: `mockups/emerald-alchemist`, based on current production commit `4ac002b` to preserve newer App Hub changes. It is pushed separately from the original working branch. The original uncommitted files were left in place. Production was deployed directly from this release branch; it has not been merged into `main`.

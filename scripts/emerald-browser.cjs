@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- This standalone CommonJS tool loads Playwright from an optional external installation. */
 const assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 (async()=>{
@@ -33,5 +34,11 @@ await page.locator('#booking-form input[name=email]').fill('qa@example.com');awa
 await page.locator('select[name=paymentPlan]').selectOption('split');await page.getByRole('button',{name:'Book now · Pay $600',exact:true}).click();await page.waitForTimeout(300);assert.equal(posted.paymentPlan,'split');assert.match(await page.locator('#booking-status').innerText(),/QA intercepted/);
 await page.locator('select[name=paymentPlan]').selectOption('full');await page.getByRole('button',{name:'Book now · Pay $1,200',exact:true}).click();await page.waitForTimeout(300);assert.equal(posted.paymentPlan,'full');checks.push('proposal full and split submission');
 await page.route('**/api/mockups/emerald-alchemist/proposal/ask',async r=>{posted=r.request().postDataJSON();await r.fulfill({status:201,json:{ok:true}})});await page.locator('#question-form input[name=email]').fill('qa@example.com');await page.locator('#question-form textarea').fill('Can we discuss the launch?');await page.getByRole('button',{name:'Send my question'}).click();await page.waitForTimeout(300);assert.match(await page.locator('#question-status').innerText(),/Question received/);assert.equal(posted.name,'Extasis Bouton');checks.push('question form submission');
+await page.route('**/api/mockups/emerald-alchemist/proposal/session?*',async r=>r.fulfill({status:200,json:{paid:true,balanceCents:60000,direction:'Direction B · Modern Emerald'}}));
+await page.goto(base+'/proposal?session_id=cs_test_1234567890');await page.waitForSelector('#paid-summary');
+assert.match(await page.locator('#booking-form').innerText(),/Thank you, Extasis/);
+assert.match(await page.locator('#paid-summary').innerText(),/\$600 deposit/);checks.push('verified deposit confirmation');
+await page.goto(base+'/proposal?canceled=1');await page.waitForSelector('#booking-status');await page.waitForTimeout(300);
+assert.match(await page.locator('#booking-status').innerText(),/Payment canceled/);checks.push('canceled checkout return');
 console.log(checks);await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
