@@ -6,7 +6,7 @@ Requested address: https://www.cel3interactive.com/mockups/emerald-alchemist
 
 ## Implementation
 
-The eight supplied ZIP exports under `public/mockups/emeraldalchemist` are the visual sources. The hosted client folder is `public/mockups/emerald-alchemist/start-here`, with each direction's website, app and admin beneath it. Founder photographs remain labeled placeholders; future images belong in `start-here/images`. Clean URLs use the existing static HTML rewrite pattern. The client is included in the existing gated mockups directory; individual previews remain public and carry noindex headers.
+The eight supplied ZIP exports under `public/mockups/emeraldalchemist` are the visual sources. The hosted client folder is `public/mockups/emerald-alchemist/start-here`, with each direction's website, app and admin beneath it. Both supplied founder portraits are optimized as WebP in `start-here/images` and appear in the two website About sections, both client voice reply headers and the Modern Emerald admin profile. Clean URLs use the existing static HTML rewrite pattern. The client is included in the existing gated mockups directory; individual previews remain public and carry noindex headers.
 
 The packaged React export runtimes supply the calendar, chips, app tabs, booking confirmations, record toggles, admin format filters and availability switches. The shared preview adapter adds demo checkout confirmation, Zoom preview, reply controls, client search, account dialogs and navigation. No demo screen calls Stripe or microphone APIs. No actual voice recordings were supplied, so the voice players show demo playback state without recorded audio.
 
@@ -40,3 +40,4 @@ Live: https://www.cel3interactive.com/mockups/emerald-alchemist (the site's exis
 Deployment: https://cel3-interactive-mxv5ez463-cls-projects-d55444a4.vercel.app/mockups/emerald-alchemist
 
 Release branch: `mockups/emerald-alchemist`, based on current production commit `4ac002b` to preserve newer App Hub changes. It is pushed separately from the original working branch. The original uncommitted files were left in place. Production was deployed directly from this release branch; it has not been merged into `main`.
+
