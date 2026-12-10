@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="/mockups/michaelmillions/start-here/preview.css"><link rel="stylesheet" href="/mockups/michaelmillions/start-here/admin/admin.css">
+<script src="/mockups/michaelmillions/start-here/data.js"></script><script src="/mockups/michaelmillions/start-here/preview.js" defer></script><script src="/mockups/michaelmillions/start-here/admin/admin.js" defer></script>
+<meta charset="utf-8">
+<title>Michael Millions — admin console</title>
+<link rel="stylesheet" href="/mockups/michaelmillions/start-here/admin/fonts/fonts.css">
+
+<script src="/mockups/michaelmillions/start-here/vendor/react.js"></script>
+<script src="/mockups/michaelmillions/start-here/vendor/react-dom.js"></script>
+<script src="/mockups/michaelmillions/start-here/admin/support.js"></script>
+</head>
+<body class="admin-preview admin-desktop">
+<x-dc>
+<helmet>
+
+<style>
+body{margin:0;background:#f4f4f2}
+.leather{background:#3b3b3b url(/mockups/michaelmillions/start-here/admin/images/567f684e9ca7f0c36a274c522c114967.webp) center/900px repeat}
+th,td{padding:12px 14px;border-bottom:1px solid #e1e1de;text-align:left;font-size:14px;vertical-align:middle}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#444;background:#fafaf8;font-weight:600}
+input,textarea{font:15px Inter,sans-serif;border:1px solid #bdbdb8;padding:10px 12px;background:#fff;color:#111;box-sizing:border-box;width:100%}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#222}
+a{color:#111}
+@media (max-width:760px){.adm-aside{flex:1 1 100%!important;padding:14px 12px!important;gap:10px!important}.adm-nav{flex-direction:row!important;overflow-x:auto;gap:6px!important}.adm-nav button{flex:none;border:1px solid #777!important}.adm-live{display:none!important}.adm-main{padding:18px 14px 40px!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #111; width: 100%; min-height: 1240px; display: flex; flex-wrap: wrap; background: #f4f4f2">
+
+<aside class="leather adm-aside" style="flex: 1 1 240px; max-width: 100%; color: #eee; padding: 22px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="padding: 4px 8px"><div style="font-family: Ultra, serif; font-size: 20px; color: #ececec; text-shadow: -1px -1px 0 rgba(0,0,0,.8)">MICHAEL MILLIONS</div><div style="font-family: 'Special Elite', monospace; font-size: 12px; letter-spacing: .14em; color: #d0d0d0">ADMIN · DOING JUST FINE</div></div>
+<nav aria-label="Admin" class="adm-nav" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="9"><button onClick="{{n.go}}" aria-current="{{n.on}}" style="text-align: left; min-height: 44px; padding: 0 14px; border: 0; background: {{n.bg}}; color: #f0f0f0; font: 500 15px Inter, sans-serif; cursor: pointer">{{n.label}}</button></sc-for>
+</nav>
+<a href="/mockups/michaelmillions/a/website" class="adm-live" style="margin-top: auto; color: #e8e8e8; font-size: 14px; padding: 12px 14px; border: 1px solid #777; text-decoration: none">View website preview →</a>
+</aside>
+
+<main class="adm-main" style="flex: 999 1 640px; min-width: 0; padding: 28px clamp(16px, 3vw, 40px) 48px; box-sizing: border-box">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">{{pageTitle}}</h1>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #333"><span>Sample data</span><span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #111; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">MM</span></div>
+</header>
+
+<!-- DASHBOARD -->
+<sc-if value="{{isDash}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 14px; margin-bottom: 22px">
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 18px"><div style="font-size: 13px; color: #444">Listen clicks · 30 days</div><div style="font-size: 30px; font-weight: 700; margin-top: 6px">4,812</div><div style="font-size: 13px; color: #1d4d1d">+22% vs prior 30</div></div>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 18px"><div style="font-size: 13px; color: #444">Merch revenue · 30 days</div><div style="font-size: 30px; font-weight: 700; margin-top: 6px">$1,684</div><div style="font-size: 13px; color: #444">37 orders</div></div>
+<button onClick="{{goOrders}}" style="text-align: left; background: #fff; border: 1px solid #e1e1de; padding: 18px; cursor: pointer; font: inherit; color: inherit"><div style="font-size: 13px; color: #444">Orders to ship</div><div style="font-size: 30px; font-weight: 700; margin-top: 6px">{{openCount}}</div><div style="font-size: 13px; text-decoration: underline">Open orders →</div></button>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 18px"><div style="font-size: 13px; color: #444">Email subscribers</div><div style="font-size: 30px; font-weight: 700; margin-top: 6px">612</div><div style="font-size: 13px; color: #1d4d1d">+48 this week</div></div>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 18px"><div style="font-size: 13px; color: #444">Show RSVPs</div><div style="font-size: 30px; font-weight: 700; margin-top: 6px">88</div><div style="font-size: 13px; color: #444">across 3 dates</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<section style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 17px">Where fans listen</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div><div style="display: flex; justify-content: space-between"><span>YouTube Music</span><strong>38%</strong></div><div style="height: 8px; background: #ececea; margin-top: 4px"><div style="width: 38%; height: 8px; background: #111"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Spotify</span><strong>31%</strong></div><div style="height: 8px; background: #ececea; margin-top: 4px"><div style="width: 31%; height: 8px; background: #111"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Apple Music</span><strong>17%</strong></div><div style="height: 8px; background: #ececea; margin-top: 4px"><div style="width: 17%; height: 8px; background: #111"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>EVEN</span><strong>8%</strong></div><div style="height: 8px; background: #ececea; margin-top: 4px"><div style="width: 8%; height: 8px; background: #111"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Tidal</span><strong>6%</strong></div><div style="height: 8px; background: #ececea; margin-top: 4px"><div style="width: 6%; height: 8px; background: #111"></div></div></div>
+</div>
+</section>
+<section style="flex: 2 1 300px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 20px">
+<h2 style="margin: 0 0 10px; font-size: 17px">Recent orders</h2>
+<div style="overflow-x: auto"><table style="border-collapse: collapse; width: 100%; min-width: 460px"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Status</th></tr></thead><tbody>
+<sc-for list="{{recent}}" as="o" hint-placeholder-count="4"><tr><td>{{o.id}}</td><td>{{o.cust}}</td><td>{{o.items}}</td><td><span style="padding: 3px 8px; background: {{o.sBg}}; color: {{o.sFg}}; font-size: 12px; font-weight: 600">{{o.status}}</span></td></tr></sc-for>
+</tbody></table></div>
+</section>
+<section style="flex: 1 1 100%; background: #fff; border: 1px solid #e1e1de; padding: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
+<div><h2 style="margin: 0 0 4px; font-size: 17px">To-do before launch</h2><p style="margin: 0; font-size: 14px; color: #333">Three EPs · all 12 track titles and streaming links ready to review</p></div>
+<button onClick="{{goMusic}}" style="min-height: 44px; padding: 0 18px; background: #111; color: #fff; border: 0; font: 600 14px Inter, sans-serif; cursor: pointer">Review music</button>
+</section>
+</div>
+</sc-if>
+
+<!-- MUSIC -->
+<sc-if value="{{isMusic}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<section style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{releases}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="text-align: left; padding: 14px 16px; border: 2px solid {{r.bd}}; background: #fff; cursor: pointer; font: inherit; color: #111; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 15px">{{r.title}}</strong><span style="font-size: 13px; color: #444">{{r.date}} · {{r.count}} · {{r.linkInfo}}</span><span style="align-self: flex-start; font-size: 12px; font-weight: 600; padding: 2px 8px; background: {{r.missBg}}; color: {{r.missFg}}">{{r.missing}}</span></button></sc-for>
+<button style="min-height: 44px; border: 2px dashed #999; background: none; font: 600 14px Inter, sans-serif; cursor: pointer">+ Add release</button>
+</section>
+<section style="flex: 3 1 300px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><label style="flex: 2 1 200px">Release title<input type="text" key="t-{{cr.title}}" defaultValue="{{cr.title}}"></label><label style="flex: 1 1 160px">Release date<input type="text" key="d-{{cr.title}}" defaultValue="{{cr.date}}"></label></div>
+<div><h2 style="margin: 0 0 8px; font-size: 16px">Tracks · playlist order</h2>
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #e1e1de">
+<sc-for list="{{tracks}}" as="t" hint-placeholder-count="4"><li style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e1e1de"><span aria-hidden="true" style="color: #777; font-size: 18px; width: 18px; text-align: center">⋮⋮</span><span style="font-family: 'Special Elite', monospace; width: 26px">{{t.n}}</span><input type="text" key="{{cr.title}}-{{t.n}}" defaultValue="{{t.title}}" aria-label="Track {{t.n}} title" style="flex: 1"></li></sc-for>
+</ol></div>
+<div><h2 style="margin: 0 0 8px; font-size: 16px">Listen links</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6"><label><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{l.dot}}"></span>{{l.label}}</span><input type="text" key="{{cr.title}}-{{l.label}}" defaultValue="{{l.url}}"></label></sc-for>
+</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button onClick="{{save}}" style="min-height: 46px; padding: 0 22px; background: #111; color: #fff; border: 0; font: 600 15px Inter, sans-serif; cursor: pointer">Simulate publish</button><sc-if value="{{saved}}" hint-placeholder-val="{{false}}"><span style="align-self: center; font-size: 14px; color: #1d4d1d; font-weight: 600">Saved in this demo. The public website is unchanged.</span></sc-if></div>
+</section>
+</div>
+</sc-if>
+
+<!-- MERCH -->
+<sc-if value="{{isMerch}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: flex-end; margin-bottom: 12px"><button style="min-height: 44px; padding: 0 18px; background: #111; color: #fff; border: 0; font: 600 14px Inter, sans-serif; cursor: pointer">+ New product</button></div>
+<div style="overflow-x: auto; background: #fff; border: 1px solid #e1e1de"><table style="border-collapse: collapse; width: 100%; min-width: 720px"><thead><tr><th>Product</th><th>Type</th><th>Price</th><th>Stock</th><th>On site</th></tr></thead><tbody>
+<sc-for list="{{products}}" as="p" hint-placeholder-count="6"><tr><td><strong>{{p.name}}</strong></td><td>{{p.type}}</td><td>{{p.price}}</td><td style="color: {{p.stockFg}}">{{p.stock}}</td><td><button onClick="{{p.toggle}}" aria-pressed="{{p.vis}}" style="min-height: 38px; min-width: 96px; border: 2px solid #111; background: {{p.visBg}}; color: {{p.visFg}}; font: 600 13px Inter, sans-serif; cursor: pointer">{{p.visLabel}}</button></td></tr></sc-for>
+</tbody></table></div>
+<p style="margin: 12px 0 0; font-size: 14px; color: #333">Sizes, variants and photos open per product. Checkout runs through Stripe.</p>
+</sc-if>
+
+<!-- ORDERS -->
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{false}}">
+<div role="group" aria-label="Filter" style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap">
+<sc-for list="{{ofilters}}" as="f" hint-placeholder-count="3"><button onClick="{{f.pick}}" style="min-height: 40px; padding: 0 16px; border: 2px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{f.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<div style="flex: 2 1 300px; min-width: 0; overflow-x: auto; background: #fff; border: 1px solid #e1e1de; align-self: flex-start"><table style="border-collapse: collapse; width: 100%; min-width: 560px"><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Status</th></tr></thead><tbody>
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="6"><tr style="background: {{o.rowBg}}"><td><button onClick="{{o.pick}}" style="background: none; border: 0; padding: 8px 0; font: 600 14px Inter, sans-serif; text-decoration: underline; cursor: pointer; color: #111">{{o.id}}</button></td><td>{{o.date}}</td><td>{{o.cust}}</td><td>{{o.items}}</td><td><span style="padding: 3px 8px; background: {{o.sBg}}; color: {{o.sFg}}; font-size: 12px; font-weight: 600">{{o.status}}</span></td></tr></sc-for>
+</tbody></table></div>
+<aside style="flex: 1 1 280px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 20px; display: flex; flex-direction: column; gap: 10px; align-self: flex-start">
+<h2 style="margin: 0; font-size: 18px">Order {{so.id}}</h2>
+<p style="margin: 0; font-size: 14px; color: #333">{{so.date}} · {{so.cust}}</p>
+<p style="margin: 0; font-size: 15px">{{so.items}}</p>
+<p style="margin: 0; font-size: 14px">Total: <strong>{{so.total}}</strong></p>
+<p style="margin: 0; font-size: 14px; color: #333">Ship to: [ADDRESS]</p>
+<sc-if value="{{soOpen}}" hint-placeholder-val="{{true}}"><button onClick="{{ship}}" style="min-height: 46px; background: #111; color: #fff; border: 0; font: 600 15px Inter, sans-serif; cursor: pointer">Mark shipped (demo)</button></sc-if>
+<sc-if value="{{soShipped}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 10px; background: #dcefdc; color: #1d4d1d; font-weight: 600; font-size: 14px">Shipped. Tracking email sent.</p></sc-if>
+</aside>
+</div>
+</sc-if>
+
+<!-- SHOWS -->
+<sc-if value="{{isShows}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<div style="flex: 2 1 300px; min-width: 0; overflow-x: auto; background: #fff; border: 1px solid #e1e1de; align-self: flex-start"><table style="border-collapse: collapse; width: 100%; min-width: 560px"><thead><tr><th>Date</th><th>Venue</th><th>City</th><th>RSVPs</th><th>RSVP</th></tr></thead><tbody>
+<sc-for list="{{shows}}" as="s" hint-placeholder-count="3"><tr><td>{{s.date}}</td><td><strong>{{s.venue}}</strong></td><td>{{s.city}}</td><td>{{s.rsvps}} <span style="color: #444">({{s.pct}})</span></td><td><button onClick="{{s.toggle}}" aria-pressed="{{s.open}}" style="min-height: 38px; min-width: 116px; border: 2px solid #111; background: {{s.oBg}}; color: {{s.oFg}}; font: 600 13px Inter, sans-serif; cursor: pointer">{{s.openLabel}}</button></td></tr></sc-for>
+</tbody></table></div>
+<form style="flex: 1 1 280px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 20px; display: flex; flex-direction: column; gap: 12px; align-self: flex-start">
+<h2 style="margin: 0; font-size: 17px">Add a show</h2>
+<label>Date<input type="text" placeholder="Jan 18, 2027"></label>
+<label>Venue<input type="text" placeholder="Venue name"></label>
+<label>City<input type="text" placeholder="Richmond, VA"></label>
+<label>Capacity<input type="text" placeholder="100"></label>
+<button type="button" style="min-height: 46px; background: #111; color: #fff; border: 0; font: 600 15px Inter, sans-serif; cursor: pointer">Add show</button>
+</form>
+</div>
+</sc-if>
+
+<!-- EMAIL -->
+<sc-if value="{{isEmail}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<section style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 20px; align-self: flex-start">
+<h2 style="margin: 0 0 4px; font-size: 17px">Subscribers · 612</h2><p style="margin: 0 0 10px; font-size: 14px; color: #333">Export CSV anytime. Synced to [EMAIL TOOL].</p>
+<div style="overflow-x: auto"><table style="border-collapse: collapse; width: 100%; min-width: 360px"><thead><tr><th>Email</th><th>Source</th><th>Joined</th></tr></thead><tbody>
+<sc-for list="{{subs}}" as="u" hint-placeholder-count="5"><tr><td>{{u.email}}</td><td>{{u.source}}</td><td>{{u.date}}</td></tr></sc-for>
+</tbody></table></div>
+</section>
+<section style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">New email</h2>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+<label>Subject<input type="text" defaultValue="Keep Dealing is out — and a show in Richmond"></label>
+<label>Message<textarea rows="7">Thank you for being here. Doing Just Fine (Side A), Doing Just Fine (Side B) and Keep Dealing are out everywhere. Leather-edition LPs are up in the shop, and we're doing a listening session at [VENUE] on [DATE]. RSVP on the site. There's love below.</textarea></label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button onClick="{{send}}" style="min-height: 46px; padding: 0 22px; background: #111; color: #fff; border: 0; font: 600 15px Inter, sans-serif; cursor: pointer">Simulate email send</button><button style="min-height: 46px; padding: 0 18px; background: #fff; border: 2px solid #111; font: 600 15px Inter, sans-serif; cursor: pointer">Send test to me</button></div>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 14px; background: #dcefdc; color: #1d4d1d; font-weight: 600">Simulated send to 612 sample subscribers. No email was sent.</p></sc-if>
+</section>
+</div>
+</sc-if>
+
+<!-- CONTENT -->
+<sc-if value="{{isContent}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<section style="flex: 2 1 300px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px">Homepage hero</h2>
+<label>Kicker<input type="text" defaultValue="THREE EPs · OUT NOW"></label>
+<label>Headline<input type="text" defaultValue="Doing Just Fine"></label>
+<label>Subline<textarea rows="3">Michael Millions &amp; DJ Harrison. Twelve songs in three parts — Doing Just Fine (Side A), Doing Just Fine (Side B) and Keep Dealing.</textarea></label>
+<h2 style="margin: 8px 0 0; font-size: 17px">Behind the record</h2>
+<label>Story text<textarea rows="4">The cover type was set in metal and heat-stamped into leather in the studio — heat gun, type blocks, a mallet and a lot of test sheets. Every letter you see on the art was pressed, not typed.</textarea></label>
+<h2 style="margin: 8px 0 0; font-size: 17px">Credits</h2>
+<label>Credits (one per line)<textarea rows="6">Recorded by Ben Kane @ Electric Garden Studios
+Produced by DJ Harrison
+Mixed &amp; mastered by Michael Millions
+Art direction by Tyler Blankinship
+Photography by Mister Fili
+℗ 2026 EastHaus Recordings &amp; Jellowstone Records</textarea></label>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><button onClick="{{save}}" style="min-height: 46px; padding: 0 22px; background: #111; color: #fff; border: 0; font: 600 15px Inter, sans-serif; cursor: pointer">Simulate publish</button><sc-if value="{{saved}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; color: #1d4d1d; font-weight: 600">Saved in this demo.</span></sc-if></div>
+</section>
+<aside style="flex: 1 1 300px; min-width: 0; align-self: flex-start; background: #fff; border: 1px solid #e1e1de; padding: 16px">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #333">Preview</p>
+<div style="position: relative; height: 300px; overflow: hidden; background: #000"><img src="/mockups/michaelmillions/start-here/admin/images/faa8e5c7e5f82936b0cd734aee61672e.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; opacity: .75"><div style="position: absolute; left: 16px; bottom: 16px; color: #fff"><div style="font-family: 'Special Elite', monospace; font-size: 10px; letter-spacing: .16em">THREE EPs · OUT NOW</div><div style="font-family: Ultra, serif; font-size: 34px; line-height: 1">Doing Just Fine</div></div></div>
+<p style="margin: 12px 0 0; font-size: 13px; color: #333">Footer line, social links and SEO share card are under Settings.</p>
+</aside>
+</div>
+</sc-if>
+
+<!-- MEDIA -->
+<sc-if value="{{isMedia}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px"><p style="margin: 0; font-size: 14px; color: #333">Drag photos here, or upload. Alt text is required so the site stays accessible.</p><button style="min-height: 44px; padding: 0 18px; background: #111; color: #fff; border: 0; font: 600 14px Inter, sans-serif; cursor: pointer">Upload</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{media}}" as="m" hint-placeholder-count="8"><figure style="margin: 0; background: #fff; border: 1px solid #e1e1de"><img src="{{m.url}}" alt="{{m.name}}" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block"><figcaption style="padding: 10px 12px; font-size: 13px; font-weight: 600">{{m.name}}</figcaption></figure></sc-for>
+</div>
+</sc-if>
+
+<!-- SETTINGS -->
+<sc-if value="{{isSettings}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<section style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #e1e1de; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">Site</h2>
+<label>Domain<input type="text" defaultValue="[DOMAIN]"></label>
+<label>Footer line<input type="text" defaultValue="Thank you for being here. There's love below."></label>
+<h2 style="margin: 8px 0 0; font-size: 17px">Social links</h2>
+<label>Instagram<input type="text" placeholder="instagram.com/…"></label>
+<label>YouTube<input type="text" placeholder="youtube.com/@…"></label>
+<label>X / Threads / Facebook / SoundCloud<input type="text" placeholder="One per line in the full build"></label>
+</section>
+<section style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><div><strong>Stripe</strong><div style="font-size: 14px; color: #333">Merch payments and payouts</div></div><span style="padding: 4px 10px; background: #dcefdc; color: #1d4d1d; font-size: 13px; font-weight: 600">Demo connection</span></div>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><div><strong>Email tool</strong><div style="font-size: 14px; color: #333">[EMAIL TOOL] — signups sync here</div></div><button style="min-height: 40px; padding: 0 14px; border: 2px solid #111; background: #fff; font: 600 13px Inter, sans-serif; cursor: pointer">Connect</button></div>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><div><strong>Team</strong><div style="font-size: 14px; color: #333">Michael Millions (owner) · [MANAGER] (orders only)</div></div><button style="min-height: 40px; padding: 0 14px; border: 2px solid #111; background: #fff; font: 600 13px Inter, sans-serif; cursor: pointer">Invite</button></div>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 18px"><strong>Support</strong><div style="font-size: 14px; color: #333">Care plan through CEL3 Interactive · small updates included</div></div>
+</section>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { page:'dash', rel:'A', ofilter:'all', order:'1042', shipped:{}, hidden:{}, rsvpClosed:{}, sent:false, saved:false, platform:'ytm' }; }
+  renderVals() {
+    const st = this.state;
+    const on = (b) => ({ bg: b ? '#111' : 'transparent', fg: b ? '#fff' : '#222', bd: b ? '#111' : '#cfcfcf' });
+    const NAV = [['dash','Dashboard'],['music','Music & playlist'],['merch','Merch'],['orders','Orders'],['shows','Shows & RSVPs'],['email','Email list'],['content','Site content'],['media','Media'],['settings','Settings']];
+    const nav = NAV.map(([k,l]) => Object.assign({ label:l, on:st.page===k, go:()=>this.setState({page:k, saved:false, sent:false}) }, on(st.page===k)));
+    const R = Object.fromEntries(Object.entries(window.MichaelAlbum).map(([key, release]) => [key, Object.assign({}, release, {links:Object.fromEntries(['ytm','spotify','apple','tidal','youtube','even'].map(platform => [platform,release[platform]]))})]));
+    const releases = ['A','B','K'].map(k => { const r=R[k]; const n=Object.values(r.links).filter(Boolean).length; const miss=r.tracks.filter(t=>t.indexOf('[')===0).length;
+      return Object.assign({ title:r.title, date:r.date, count:r.tracks.length+' tracks', linkInfo:n+'/6 platforms', missing: miss ? miss+' titles missing' : 'Complete', missBg: miss ? '#fde9c8' : '#dcefdc', missFg: miss ? '#6b4200' : '#1d4d1d', on:st.rel===k, pick:()=>this.setState({rel:k}) }, on(st.rel===k)); });
+    const cr = R[st.rel];
+    const tracks = cr.tracks.map((t,i)=>({ n:String(cr.start+i).padStart(2,'0'), title:t, placeholder: t.indexOf('[')===0 }));
+    const PL = [['ytm','YouTube Music'],['spotify','Spotify'],['apple','Apple Music'],['tidal','Tidal'],['youtube','YouTube'],['even','EVEN']];
+    const links = PL.map(([k,l]) => ({ label:l, url: cr.links[k] || 'Not set', set: !!cr.links[k], dot: cr.links[k] ? '#2e7d32' : '#b26a00' }));
+    const P = window.MichaelMerch.map(item => [item.id,item.name+' '+item.kind+' · '+item.color,'To be confirmed',24,item.kind]).concat([['lp','Doing Just Fine — Leather Edition LP','To be confirmed',24,'LP'],['print','Liner Notes Print','To be confirmed',24,'Print']]);
+    const products = P.map(([k,n,p,s,t]) => { const vis=!st.hidden[k]; return { name:n, price:p, stock: s ? s+' in stock' : 'Sold out', stockFg: s ? '#222' : '#a12a1f', type:t, vis, visLabel: vis ? 'Visible' : 'Hidden', visBg: vis ? '#111' : '#fff', visFg: vis ? '#fff' : '#111', toggle:()=>this.setState({hidden:Object.assign({}, st.hidden, {[k]:vis})}) }; });
+    const O = [['1042','Jordan P.','Liner Notes Tee · Cream (L)','$[TOTAL]','Dec 10'],['1041','Aaliyah R.','Leather Edition LP','$[TOTAL]','Dec 10'],['1040','Marcus T.','Leather Patch Hoodie · Cream (XL)','$[TOTAL]','Dec 9'],['1039','Dana W.','Keep Dealing Tee · Black (M)','$[TOTAL]','Dec 9'],['1038','Chris B.','Love Below Hoodie · Black (L)','$[TOTAL]','Dec 8'],['1037','Nia S.','Leather Edition LP','$[TOTAL]','Dec 8']];
+    const baseShipped = {'1039':1,'1038':1,'1037':1};
+    const isShip = (id) => !!(baseShipped[id] || st.shipped[id]);
+    const ordersAll = O.map(([id,c,it,tot,d]) => { const s=isShip(id); return { id:'#'+id, cust:c, items:it, total:tot, date:d, status: s?'Shipped':'Unfulfilled', sBg: s?'#dcefdc':'#fde9c8', sFg: s?'#1d4d1d':'#6b4200', sel: st.order===id, rowBg: st.order===id ? '#f1f1ee' : '#fff', pick:()=>this.setState({order:id}) }; });
+    const orders = ordersAll.filter(o => st.ofilter==='all' || (st.ofilter==='open' ? o.status==='Unfulfilled' : o.status==='Shipped'));
+    const ofilters = [['all','All'],['open','Unfulfilled'],['shipped','Shipped']].map(([k,l]) => Object.assign({ label:l, pick:()=>this.setState({ofilter:k}) }, on(st.ofilter===k)));
+    const so = ordersAll.find(o => o.id==='#'+st.order) || ordersAll[0];
+    const S = [['s1','[DATE]','[VENUE]','[CITY]',42,120],['s2','[DATE]','[VENUE]','[CITY]',31,80],['s3','[DATE]','[VENUE]','[CITY]',15,60]];
+    const shows = S.map(([k,d,v,c,r,cap]) => { const open=!st.rsvpClosed[k]; return { date:d, venue:v, city:c, rsvps:r+' / '+cap, pct: Math.round(r/cap*100)+'%', open, openLabel: open?'RSVP open':'RSVP closed', oBg: open?'#111':'#fff', oFg: open?'#fff':'#111', toggle:()=>this.setState({rsvpClosed:Object.assign({}, st.rsvpClosed, {[k]:open})}) }; });
+    const subs = [['jordan@…','Website footer','Dec 10'],['aaliyah@…','Checkout','Dec 10'],['marcus@…','Show RSVP','Dec 9'],['dana@…','Website footer','Dec 9'],['chris@…','Instagram link','Dec 8']].map(([e,s,d])=>({email:e, source:s, date:d}));
+    const media = [['Doing Just Fine cover','/mockups/michaelmillions/start-here/admin/images/faa8e5c7e5f82936b0cd734aee61672e.webp'],['Side A back cover','/mockups/michaelmillions/start-here/admin/images/e1f9b626ae90380a47db5863a4e5d005.webp'],['Keep Dealing cover','/mockups/michaelmillions/start-here/admin/images/b37c527c09ee4d962a53c2275587a6ba.webp'],['Studio — stamping','/mockups/michaelmillions/start-here/admin/images/44af2bbf415f12e8d39866797615f304.webp'],['Studio — film','/mockups/michaelmillions/start-here/admin/images/20b19b21c1729c052280a0b1fd438956.webp'],['Leather texture','/mockups/michaelmillions/start-here/admin/images/3ef42fc1cfd7e54ffbff80ab0e7233c9.webp'],['Tee · cream','/mockups/michaelmillions/start-here/admin/images/d168d682f50b03599e60986b22ec5f52.webp'],['Hoodie · black','/mockups/michaelmillions/start-here/admin/images/0b2d664a9b48460c3204c2f485cc2888.webp']].map(([n,u])=>({name:n, url:u}));
+    const pg = st.page;
+    const titles = {dash:'Dashboard',music:'Music & playlist',merch:'Merch',orders:'Orders',shows:'Shows & RSVPs',email:'Email list',content:'Site content',media:'Media',settings:'Settings'};
+    const openCount = ordersAll.filter(o=>o.status==='Unfulfilled').length;
+    return {
+      nav, pageTitle: titles[pg],
+      isDash:pg==='dash', isMusic:pg==='music', isMerch:pg==='merch', isOrders:pg==='orders', isShows:pg==='shows', isEmail:pg==='email', isContent:pg==='content', isMedia:pg==='media', isSettings:pg==='settings',
+      releases, cr, tracks, links, products, orders, ofilters, so, soShipped: so.status==='Shipped', soOpen: so.status!=='Shipped',
+      ship: () => this.setState({shipped:Object.assign({}, st.shipped, {[st.order]:1})}),
+      openCount: String(openCount), recent: ordersAll.slice(0,4), shows, subs, media,
+      sent: st.sent, notSent: !st.sent, send: () => this.setState({sent:true}),
+      saved: st.saved, notSaved: !st.saved, save: () => this.setState({saved:true}),
+      goOrders: () => this.setState({page:'orders', ofilter:'open'}), goMusic: () => this.setState({page:'music'}),
+      mTab: ['dash','orders','shows','email'].map((k,i)=>Object.assign({ label:['Home','Orders','Shows','Email'][i], go:()=>this.setState({page:k}) }, { fg: pg===k ? '#111' : '#666', bar: pg===k ? '#111' : 'transparent' }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="/mockups/michaelmillions/start-here/preview.css"><link rel="stylesheet" href="/mockups/michaelmillions/start-here/admin/admin.css">
+<script src="/mockups/michaelmillions/start-here/data.js"></script><script src="/mockups/michaelmillions/start-here/preview.js" defer></script><script src="/mockups/michaelmillions/start-here/admin/admin.js" defer></script>
+<meta charset="utf-8">
+<title>Michael Millions — admin on a phone</title>
+<link rel="stylesheet" href="/mockups/michaelmillions/start-here/admin/fonts/fonts.css">
+
+<script src="/mockups/michaelmillions/start-here/vendor/react.js"></script>
+<script src="/mockups/michaelmillions/start-here/vendor/react-dom.js"></script>
+<script src="/mockups/michaelmillions/start-here/admin/support.js"></script>
+</head>
+<body class="admin-preview admin-phone">
+<x-dc>
+<helmet>
+
+<style>
+body{margin:0}
+.leather{background:#3b3b3b url(/mockups/michaelmillions/start-here/admin/images/567f684e9ca7f0c36a274c522c114967.webp) center/600px repeat}
+</style>
+</helmet>
+<div class="admin-phone-shell" style="width: 100%; max-width: 480px; height: calc(100svh - 150px); min-height: 480px; display: flex; flex-direction: column; background: #f4f4f2; font-family: Inter, sans-serif; color: #111; overflow: hidden">
+<header class="leather" style="flex: none; padding: 18px 18px 14px; color: #eee"><div style="font-family: Ultra, serif; font-size: 17px">MICHAEL MILLIONS</div><div style="font-size: 22px; font-weight: 700; margin-top: 6px">{{pageTitle}}</div></header>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+
+<sc-if value="{{isDash}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 14px"><div style="font-size: 12px; color: #444">Listen clicks</div><div style="font-size: 24px; font-weight: 700">4,812</div></div>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 14px"><div style="font-size: 12px; color: #444">Revenue · 30d</div><div style="font-size: 24px; font-weight: 700">$1,684</div></div>
+<button onClick="{{goOrders}}" style="text-align: left; background: #111; color: #fff; border: 0; padding: 14px; font: inherit; cursor: pointer"><div style="font-size: 12px; color: #ddd">To ship</div><div style="font-size: 24px; font-weight: 700">{{openCount}} →</div></button>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 14px"><div style="font-size: 12px; color: #444">Subscribers</div><div style="font-size: 24px; font-weight: 700">612</div></div>
+</div>
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 14px"><strong style="font-size: 15px">Next show</strong><div style="font-size: 14px; color: #333; margin-top: 4px">[DATE] · [VENUE] · 42 / 120 RSVPs</div></div>
+<div style="background: #fde9c8; color: #6b4200; padding: 14px; font-size: 14px; font-weight: 600">Three EPs · 12 tracks ready to review</div>
+</sc-if>
+
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="4"><button onClick="{{o.pick}}" style="text-align: left; background: #fff; border: 1px solid #e1e1de; padding: 12px 14px; font: inherit; color: #111; cursor: pointer; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; justify-content: space-between; width: 100%"><strong>{{o.id}} · {{o.cust}}</strong><span style="font-size: 12px; font-weight: 600; padding: 2px 6px; background: {{o.sBg}}; color: {{o.sFg}}">{{o.status}}</span></span><span style="font-size: 13px; color: #333">{{o.items}}</span></button></sc-for>
+<div style="background: #fff; border: 2px solid #111; padding: 14px; display: flex; flex-direction: column; gap: 8px"><strong>Order {{so.id}}</strong><span style="font-size: 14px">{{so.items}}</span>
+<sc-if value="{{soOpen}}" hint-placeholder-val="{{true}}"><button onClick="{{ship}}" style="min-height: 46px; background: #111; color: #fff; border: 0; font: 600 15px Inter, sans-serif">Mark shipped</button></sc-if>
+<sc-if value="{{soShipped}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; font-weight: 600; color: #1d4d1d">Shipped (demo) · no email sent</span></sc-if></div>
+</sc-if>
+
+<sc-if value="{{isShows}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{shows}}" as="s" hint-placeholder-count="3"><div style="background: #fff; border: 1px solid #e1e1de; padding: 14px; display: flex; flex-direction: column; gap: 8px"><strong>{{s.date}} · {{s.venue}}</strong><span style="font-size: 14px; color: #333">{{s.city}} · {{s.rsvps}} RSVPs</span><button onClick="{{s.toggle}}" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 2px solid #111; background: {{s.oBg}}; color: {{s.oFg}}; font: 600 14px Inter, sans-serif">{{s.openLabel}}</button></div></sc-for>
+</sc-if>
+
+<sc-if value="{{isEmail}}" hint-placeholder-val="{{false}}">
+<div style="background: #fff; border: 1px solid #e1e1de; padding: 14px"><div style="font-size: 12px; color: #444">Subscribers</div><div style="font-size: 26px; font-weight: 700">612</div><div style="font-size: 13px; color: #1d4d1d">+48 this week</div></div>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}"><button onClick="{{send}}" style="min-height: 50px; background: #111; color: #fff; border: 0; font: 600 15px Inter, sans-serif">Simulate announcement</button></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 12px; background: #dcefdc; color: #1d4d1d; font-weight: 600">Simulated send. No email was sent.</p></sc-if>
+<sc-for list="{{subs}}" as="u" hint-placeholder-count="5"><div style="background: #fff; border: 1px solid #e1e1de; padding: 10px 14px; font-size: 14px; display: flex; justify-content: space-between"><span>{{u.email}}</span><span style="color: #444">{{u.date}}</span></div></sc-for>
+</sc-if>
+</div>
+<nav aria-label="Admin" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border-top: 1px solid #ddd; padding-bottom: 14px">
+<sc-for list="{{mTab}}" as="t" hint-placeholder-count="4"><button onClick="{{t.go}}" style="min-height: 56px; background: none; border: 0; border-top: 3px solid {{t.bar}}; color: {{t.fg}}; font: 600 13px Inter, sans-serif; cursor: pointer">{{t.label}}</button></sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { page:'dash', rel:'A', ofilter:'all', order:'1042', shipped:{}, hidden:{}, rsvpClosed:{}, sent:false, saved:false, platform:'ytm' }; }
+  renderVals() {
+    const st = this.state;
+    const on = (b) => ({ bg: b ? '#111' : 'transparent', fg: b ? '#fff' : '#222', bd: b ? '#111' : '#cfcfcf' });
+    const NAV = [['dash','Dashboard'],['music','Music & playlist'],['merch','Merch'],['orders','Orders'],['shows','Shows & RSVPs'],['email','Email list'],['content','Site content'],['media','Media'],['settings','Settings']];
+    const nav = NAV.map(([k,l]) => Object.assign({ label:l, on:st.page===k, go:()=>this.setState({page:k, saved:false, sent:false}) }, on(st.page===k)));
+    const R = Object.fromEntries(Object.entries(window.MichaelAlbum).map(([key, release]) => [key, Object.assign({}, release, {links:Object.fromEntries(['ytm','spotify','apple','tidal','youtube','even'].map(platform => [platform,release[platform]]))})]));
+    const releases = ['A','B','K'].map(k => { const r=R[k]; const n=Object.values(r.links).filter(Boolean).length; const miss=r.tracks.filter(t=>t.indexOf('[')===0).length;
+      return Object.assign({ title:r.title, date:r.date, count:r.tracks.length+' tracks', linkInfo:n+'/6 platforms', missing: miss ? miss+' titles missing' : 'Complete', missBg: miss ? '#fde9c8' : '#dcefdc', missFg: miss ? '#6b4200' : '#1d4d1d', on:st.rel===k, pick:()=>this.setState({rel:k}) }, on(st.rel===k)); });
+    const cr = R[st.rel];
+    const tracks = cr.tracks.map((t,i)=>({ n:String(cr.start+i).padStart(2,'0'), title:t, placeholder: t.indexOf('[')===0 }));
+    const PL = [['ytm','YouTube Music'],['spotify','Spotify'],['apple','Apple Music'],['tidal','Tidal'],['youtube','YouTube'],['even','EVEN']];
+    const links = PL.map(([k,l]) => ({ label:l, url: cr.links[k] || 'Not set', set: !!cr.links[k], dot: cr.links[k] ? '#2e7d32' : '#b26a00' }));
+    const P = window.MichaelMerch.map(item => [item.id,item.name+' '+item.kind+' · '+item.color,'To be confirmed',24,item.kind]).concat([['lp','Doing Just Fine — Leather Edition LP','To be confirmed',24,'LP'],['print','Liner Notes Print','To be confirmed',24,'Print']]);
+    const products = P.map(([k,n,p,s,t]) => { const vis=!st.hidden[k]; return { name:n, price:p, stock: s ? s+' in stock' : 'Sold out', stockFg: s ? '#222' : '#a12a1f', type:t, vis, visLabel: vis ? 'Visible' : 'Hidden', visBg: vis ? '#111' : '#fff', visFg: vis ? '#fff' : '#111', toggle:()=>this.setState({hidden:Object.assign({}, st.hidden, {[k]:vis})}) }; });
+    const O = [['1042','Jordan P.','Liner Notes Tee · Cream (L)','$[TOTAL]','Dec 10'],['1041','Aaliyah R.','Leather Edition LP','$[TOTAL]','Dec 10'],['1040','Marcus T.','Leather Patch Hoodie · Cream (XL)','$[TOTAL]','Dec 9'],['1039','Dana W.','Keep Dealing Tee · Black (M)','$[TOTAL]','Dec 9'],['1038','Chris B.','Love Below Hoodie · Black (L)','$[TOTAL]','Dec 8'],['1037','Nia S.','Leather Edition LP','$[TOTAL]','Dec 8']];
+    const baseShipped = {'1039':1,'1038':1,'1037':1};
+    const isShip = (id) => !!(baseShipped[id] || st.shipped[id]);
+    const ordersAll = O.map(([id,c,it,tot,d]) => { const s=isShip(id); return { id:'#'+id, cust:c, items:it, total:tot, date:d, status: s?'Shipped':'Unfulfilled', sBg: s?'#dcefdc':'#fde9c8', sFg: s?'#1d4d1d':'#6b4200', sel: st.order===id, rowBg: st.order===id ? '#f1f1ee' : '#fff', pick:()=>this.setState({order:id}) }; });
+    const orders = ordersAll.filter(o => st.ofilter==='all' || (st.ofilter==='open' ? o.status==='Unfulfilled' : o.status==='Shipped'));
+    const ofilters = [['all','All'],['open','Unfulfilled'],['shipped','Shipped']].map(([k,l]) => Object.assign({ label:l, pick:()=>this.setState({ofilter:k}) }, on(st.ofilter===k)));
+    const so = ordersAll.find(o => o.id==='#'+st.order) || ordersAll[0];
+    const S = [['s1','[DATE]','[VENUE]','[CITY]',42,120],['s2','[DATE]','[VENUE]','[CITY]',31,80],['s3','[DATE]','[VENUE]','[CITY]',15,60]];
+    const shows = S.map(([k,d,v,c,r,cap]) => { const open=!st.rsvpClosed[k]; return { date:d, venue:v, city:c, rsvps:r+' / '+cap, pct: Math.round(r/cap*100)+'%', open, openLabel: open?'RSVP open':'RSVP closed', oBg: open?'#111':'#fff', oFg: open?'#fff':'#111', toggle:()=>this.setState({rsvpClosed:Object.assign({}, st.rsvpClosed, {[k]:open})}) }; });
+    const subs = [['jordan@…','Website footer','Dec 10'],['aaliyah@…','Checkout','Dec 10'],['marcus@…','Show RSVP','Dec 9'],['dana@…','Website footer','Dec 9'],['chris@…','Instagram link','Dec 8']].map(([e,s,d])=>({email:e, source:s, date:d}));
+    const media = [['Doing Just Fine cover','/mockups/michaelmillions/start-here/admin/images/faa8e5c7e5f82936b0cd734aee61672e.webp'],['Side A back cover','/mockups/michaelmillions/start-here/admin/images/e1f9b626ae90380a47db5863a4e5d005.webp'],['Keep Dealing cover','/mockups/michaelmillions/start-here/admin/images/b37c527c09ee4d962a53c2275587a6ba.webp'],['Studio — stamping','/mockups/michaelmillions/start-here/admin/images/44af2bbf415f12e8d39866797615f304.webp'],['Studio — film','/mockups/michaelmillions/start-here/admin/images/20b19b21c1729c052280a0b1fd438956.webp'],['Leather texture','/mockups/michaelmillions/start-here/admin/images/3ef42fc1cfd7e54ffbff80ab0e7233c9.webp'],['Tee · cream','/mockups/michaelmillions/start-here/admin/images/d168d682f50b03599e60986b22ec5f52.webp'],['Hoodie · black','/mockups/michaelmillions/start-here/admin/images/0b2d664a9b48460c3204c2f485cc2888.webp']].map(([n,u])=>({name:n, url:u}));
+    const pg = st.page;
+    const titles = {dash:'Dashboard',music:'Music & playlist',merch:'Merch',orders:'Orders',shows:'Shows & RSVPs',email:'Email list',content:'Site content',media:'Media',settings:'Settings'};
+    const openCount = ordersAll.filter(o=>o.status==='Unfulfilled').length;
+    return {
+      nav, pageTitle: titles[pg],
+      isDash:pg==='dash', isMusic:pg==='music', isMerch:pg==='merch', isOrders:pg==='orders', isShows:pg==='shows', isEmail:pg==='email', isContent:pg==='content', isMedia:pg==='media', isSettings:pg==='settings',
+      releases, cr, tracks, links, products, orders, ofilters, so, soShipped: so.status==='Shipped', soOpen: so.status!=='Shipped',
+      ship: () => this.setState({shipped:Object.assign({}, st.shipped, {[st.order]:1})}),
+      openCount: String(openCount), recent: ordersAll.slice(0,4), shows, subs, media,
+      sent: st.sent, notSent: !st.sent, send: () => this.setState({sent:true}),
+      saved: st.saved, notSaved: !st.saved, save: () => this.setState({saved:true}),
+      goOrders: () => this.setState({page:'orders', ofilter:'open'}), goMusic: () => this.setState({page:'music'}),
+      mTab: ['dash','orders','shows','email'].map((k,i)=>Object.assign({ label:['Home','Orders','Shows','Email'][i], go:()=>this.setState({page:k}) }, { fg: pg===k ? '#111' : '#666', bar: pg===k ? '#111' : 'transparent' }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

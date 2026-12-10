@@ -73,3 +73,8 @@ The responsive browser check covers all four routes at 320, 360, 390, 430, 768, 
 ## Pricing update — December 10, 2026
 
 Build price reduced to $1,200. Split payment is $600 today and $600 invoiced at completion, never automatically charged. Care remains $35/month from launch. Standard-rate itemization remains $6,480 and the build discount is now $5,280. Hub, proposal, review summary, checkout pricing, confirmation and pipeline payment notes use the revised amounts. Checkout fingerprints include the pricing revision to prevent old purchase-attempt IDs from reusing an earlier-price Stripe session.
+
+
+## Admin console and care plan update
+
+Added supplied desktop and phone admin previews with shared EP and merch data, sample-only shipping/email/publish controls, responsive navigation and links from the hub and proposal. Added 16 hours / $1,920 for the owner console to the itemization: 70 hours / $8,400 standard value, $7,200 discount, $1,200 offered build price. Merch scope now lists eight apparel designs plus LP and print. Monthly care is now $50/month from launch ($49/month below the $99 standard rate), arranged separately. The payment summary and fulfillment notes use $50. Full payment remains $1,200; deposit and completion balance remain $600 each. No recurring checkout charge is created.

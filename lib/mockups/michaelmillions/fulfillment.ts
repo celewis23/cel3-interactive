@@ -17,7 +17,7 @@ export async function fulfillMichaelCheckout(session: Stripe.Checkout.Session) {
   // Atomic deterministic records make webhook retries safe.
   await sanityWriteClient.transaction()
     .createIfNotExists({ _id: contactId, _type: 'pipelineContact', name: booking.name, email: booking.email,
-      company: 'Michael Millions', source: 'Michael Millions redesign proposal', notes: `${paymentSummary} ${direction}. Collect track titles, merch details and show dates. Care plan: $35/month starting at launch, arranged separately; no subscription created at checkout.`,
+      company: 'Michael Millions', source: 'Michael Millions redesign proposal', notes: `${paymentSummary} ${direction}. Collect track titles, merch details and show dates. Care plan: $50/month starting at launch, arranged separately; no subscription created at checkout.`,
       owner: null, stage: 'won', stageEnteredAt: now, estimatedValue: 1200, closedAt: now,
       stripeCustomerId: typeof session.customer === 'string' ? session.customer : session.customer?.id ?? null })
     .createIfNotExists({ _id: `michael-paid-${session.id}`, _type: 'pipelineActivity', contactId,
