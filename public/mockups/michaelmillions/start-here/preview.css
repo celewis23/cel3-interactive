@@ -110,3 +110,6 @@ html { scroll-padding-top: 20px; }
   .mobile-release p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
   .mobile-release span { font: 12px/1.5 'Space Mono',monospace; color: #ccc; }
 }
+
+/* White body copy stays legible over the stamped leather texture. */
+.leather-copy { color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
