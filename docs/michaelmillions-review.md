@@ -1,0 +1,46 @@
+# Michael Millions — Doing Just Fine
+
+Client pitch mockup, following the existing static export + Next.js rewrite pattern used by Hoops, SaysWhatSheWants, Magdalena’s Botanica and Emerald Alchemist.
+
+## Routes checked in Chromium
+
+| Route | 1440 | 768 | 390 |
+| --- | --- | --- | --- |
+| `/mockups/michaelmillions` | Pass | Pass | Pass |
+| `/mockups/michaelmillions/a/website` | Pass | Pass | Pass |
+| `/mockups/michaelmillions/b/website` | Pass | Pass | Pass |
+| `/mockups/michaelmillions/proposal` | Pass | Pass | Pass |
+
+No horizontal overflow, broken images, design runtime errors or page errors in this matrix. `?view=mobile` opens the same responsive website in a 390px iframe on desktop. All album data is shared through the JSDoc-typed `start-here/data.js`; supplied listening URLs were preserved when the project name changed.
+
+## Interactive checks
+
+Both directions: full album has 12 tracks; track and platform selection; platform retained across parts; YouTube falls back to YouTube Music for full album; tee size; cart count; RSVP; email signup success; demo checkout dialog. Merch and signup are demo state only.
+
+Proposal: full and split submissions intercepted in Chromium; question submission intercepted; verified deposit confirmation checked with a mocked paid session; four server payment validation tests pass. No real payment was made and no production lead was submitted during QA.
+
+## Payment integration
+
+The server creates a one-time Stripe Checkout session using CEL3’s existing Stripe client, request validation, activity logging, Sanity booking persistence and idempotency pattern. Full = 240000 cents. Split = 120000 cents now, with 120000 cents recorded as an invoiced balance. No recurring price, subscription, automatic balance charge, or saved payment for a future charge. Direction and plan are metadata. The existing Stripe webhook dispatches to an idempotent fulfillment handler that creates a won pipeline contact and records the paid amount and balance. Monthly care is described at $35/month from launch and arranged separately.
+
+Question submissions use the existing validated request and pipeline contact/activity pattern. Payment confirmation requires a paid session with the correct project, exact amount, USD currency and payment mode.
+
+## Re-run
+
+- `node --test scripts/michaelmillions-proposal.test.mjs`
+- `PLAYWRIGHT_MODULE` and optional `PLAYWRIGHT_CHROMIUM` configure the existing external Playwright installation for `scripts/michaelmillions-browser.cjs` and `scripts/michaelmillions-interactions.cjs`.
+- `MOCKUP_BASE` selects the preview origin (default `http://localhost:3005`).
+
+Vercel authentication completed. The release is staged from the currently deployed commit d3667442c188215de3b9fbbfbc6cded5953ed25a plus this mockup, so unrelated workspace changes are excluded. Live payment/webhook delivery has not been exercised.
+
+TypeScript typecheck and targeted ESLint pass. The existing admin bookings page needed its searchParams type narrowed to the promise required by installed Next.js. Repository-wide ESLint reports 111 existing errors and 48 warnings outside this mockup. The default Turbopack production build remained in compilation and was stopped; The Webpack fallback fails on the existing node:crypto client import through lib/documents/store.mjs → lib/sanityServer.ts → lib/admin/permissions.ts → components/admin/staff/RoleEditor.tsx. Production uses the default Turbopack build.
+
+## Production build
+
+Vercel production build passed using Next.js 16.5.1 Turbopack: compilation 5.5s, TypeScript 26.5s, 244 static pages generated. Deployment `dpl_EJNKgXuCFuKax4fre5ynsX5SWZNr`, URL `https://cel3-interactive-t9tne7p48-cls-projects-d55444a4.vercel.app`. Built from the previous production source plus only the mockup integration. Existing mockup directory and choice-handler tests plus payment tests: 20/20 pass.
+
+## Release verification and promotion
+
+The built Vercel release passed all 12 route/width checks with no overflow, broken images or page errors. Both designs passed playlist/platform/fallback, size/cart, RSVP, signup and demo checkout checks. Full/split proposal and question submissions were intercepted, and the verified deposit confirmation passed with a mocked paid session. No real payment or production lead was created.
+
+User explicitly approved production promotion. Deployment dpl_EJNKgXuCFuKax4fre5ynsX5SWZNr was promoted successfully to https://www.cel3interactive.com. All 12 route/width checks and the interaction checks passed again on the public live domain. The homepage and existing Emerald Alchemist mockup still return HTTP 200. The Michael Millions routes retain the noindex header. Proposal submissions remained intercepted during QA; no real charge or lead was created.

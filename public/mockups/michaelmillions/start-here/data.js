@@ -1,0 +1,16 @@
+/** @typedef {{key:string,label:string,title:string,date:string,start:number,cover:string,tracks:string[],ytm:string,spotify:string,apple:string,tidal:string,youtube:string,even:string}} AlbumPart */
+/** @type {Record<string, AlbumPart>} */
+window.MichaelAlbum = {
+      A:{ key:'A', label:'Side A', title:'Doing Just Fine (Side A)', date:'Out Nov 17, 2026', start:1, ytm:'https://music.youtube.com/playlist?list=OLAK5uy_k8Go5RqJsAukYOPtQ6G2mI4tmKJ_oiK3Q',
+        spotify:'https://open.spotify.com/album/6xP5JV8s8ErBFrOFxNT725', apple:'https://music.apple.com/us/album/doing-just-fine-side-a-ep/6830921971', tidal:'https://tidal.com/album/576107458/u', youtube:'https://youtube.com/playlist?list=OLAK5uy_k8Go5RqJsAukYOPtQ6G2mI4tmKJ_oiK3Q', even:'https://even.biz/r/michael-millions-dj-harrison-doing-just-fine-side-a',
+        cover:'/mockups/michaelmillions/start-here/images/doing-just-fine-cover.jpg', tracks:['The Revelation','…Of A Wise Man','Belongs To The World','Whatevas Better'] },
+      B:{ key:'B', label:'Side B', title:'Doing Just Fine (Side B)', date:'Out Nov 18, 2026', start:5, ytm:'https://music.youtube.com/playlist?list=OLAK5uy_l_JVaRHMrGJEgJVMEf7WunDrgCNtakmMw',
+        spotify:'https://open.spotify.com/album/2Xnj5t2bgAH1lIu0Hjf0uX', apple:'https://music.apple.com/us/album/doing-just-fine-side-b-ep/6830922086', tidal:'https://tidal.com/album/576107453/u', youtube:'https://www.youtube.com/watch?v=CZz7LaqdiAA&list=OLAK5uy_l_JVaRHMrGJEgJVMEf7WunDrgCNtakmMw', even:'https://even.biz/r/michael-millions-dj-harrison-doing-just-fine-side-b',
+        cover:'/mockups/michaelmillions/start-here/images/side-a-back-cover.jpg', tracks:['[Track title]','[Track title]','[Track title]','Untitled 7'] },
+      K:{ key:'K', label:'Keep Dealing', title:'Keep Dealing (EP)', date:'Out Nov 19, 2026', start:9, ytm:'https://music.youtube.com/watch?v=AaLA2TT9UUk',
+        spotify:'https://open.spotify.com/album/7vvR9uBVoqkSKftvz95ZvA', apple:'https://music.apple.com/us/album/keep-dealing-ep/6830922531', tidal:'https://tidal.com/album/576107448/u', youtube:'https://youtu.be/AaLA2TT9UUk', even:'https://even.biz/r/michael-millons-dj-harrison-keep-dealing-extended-play',
+        cover:'/mockups/michaelmillions/start-here/images/keep-dealing-cover.jpg', tracks:['[Track title]','[Track title]','[Track title]','Untitled 8'] },
+      F:{ key:'F', label:'Full album', title:'Doing Just Fine (Album)', date:'Out now · Nov 20, 2026', start:1, ytm:'https://music.youtube.com/search?q=Michael%20Millions%20DJ%20Harrison%20Find%20Your%20Way',
+        spotify:'https://open.spotify.com/album/5ay9U9zEqzHnQ5ylVESbh6', apple:'https://music.apple.com/us/album/find-your-way/6830922872', tidal:'https://tidal.com/album/576107435/u', youtube:'', even:'https://even.biz/r/michael-millions-dj-harrison-find-your-way-album', cover:'/mockups/michaelmillions/start-here/images/doing-just-fine-cover.jpg', tracks:[] }
+    };
+    window.MichaelAlbum.F.tracks = [].concat(window.MichaelAlbum.A.tracks, window.MichaelAlbum.B.tracks, window.MichaelAlbum.K.tracks);

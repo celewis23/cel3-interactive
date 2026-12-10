@@ -22,9 +22,9 @@ type Booking = {
 export default async function AdminBookingsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ key?: string }> | { key?: string };
+  searchParams: Promise<{ key?: string }>;
 }) {
-  const sp = await Promise.resolve(searchParams);
+  const sp = await searchParams;
   const key = sp?.key || "";
   const adminKey = process.env.ADMIN_VIEW_KEY || "";
 

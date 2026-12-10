@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [
+      ...["", "/a/website", "/b/website", "/proposal"].map(page => ({ source: `/mockups/michaelmillions${page}`, destination: `/mockups/michaelmillions/start-here${page}/index.html` })),
       // The Emerald Alchemist — exported clickable designs + CEL3 proposal.
       { source: "/mockups/emerald-alchemist", destination: "/mockups/emerald-alchemist/start-here/index.html" },
       { source: "/mockups/emerald-alchemist/a/website", destination: "/mockups/emerald-alchemist/start-here/a/website/index.html" },
@@ -173,6 +174,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/mockups/michaelmillions/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/mockups/emerald-alchemist/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       {
         source: "/mockups/magdalenas-redesign/:path*",

@@ -1,3 +1,4 @@
+import { fulfillMichaelCheckout } from "@/lib/mockups/michaelmillions/fulfillment";
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { sendPaidInvoiceReceipt } from "@/lib/billing/receipts";
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
     if (event.type === "checkout.session.completed") {
       await fulfillMagdalenaCheckout(event.data.object);
       await fulfillEmeraldCheckout(event.data.object);
+      await fulfillMichaelCheckout(event.data.object);
     }
     return NextResponse.json({ received: true });
   } catch (error) {
