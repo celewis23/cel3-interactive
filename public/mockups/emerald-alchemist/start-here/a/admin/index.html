@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>The Emerald Alchemist — Admin console, Direction A</title>
+<link rel="stylesheet" href="/mockups/emerald-alchemist/start-here/a/admin/vendor/google-fonts/fonts.css">
+
+<script src="/mockups/emerald-alchemist/start-here/a/admin/vendor/react.js"></script>
+<script src="/mockups/emerald-alchemist/start-here/a/admin/vendor/react-dom.js"></script>
+<script src="/mockups/emerald-alchemist/start-here/a/admin/support.js"></script>
+<link rel="stylesheet" href="/mockups/emerald-alchemist/start-here/preview.css"></head>
+<body class="screen"><nav class="preview-bar" aria-label="Preview navigation"><a href="/mockups/emerald-alchemist">Start here</a><a href="/mockups/emerald-alchemist/a/website">Direction A</a><a href="/mockups/emerald-alchemist/b/website">Direction B</a><a href="/mockups/emerald-alchemist/proposal">Proposal</a></nav>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F9F7}
+a{color:#0B5D45;text-decoration:none}
+.h{font-family:'Marcellus',serif;font-weight:400}
+button{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5A5A5A;padding:10px 12px;border-bottom:1px solid #DCE7E1;font-weight:700}
+.t td{padding:12px;border-bottom:1px solid #EDF2EF}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family:'Karla',sans-serif;color:#121212;background:#F5F9F7;display:flex;flex-wrap:wrap;min-width:0">
+
+<aside style="flex:1 1 220px;max-width:100%;background:#121212;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+<p class="h" style="margin:0 8px 22px;font-size:21px">The Emerald <span style="color:#3FB98A">Alchemist</span></p>
+<nav aria-label="Admin" style="display:flex;flex-direction:column;gap:2px;font-size:15px">
+<a href="#" style="color:#121212;background:#C9A227;padding:11px 12px;font-weight:700">Dashboard</a>
+<a href="#" style="color:#E6E6E6;padding:11px 12px">Calendar</a>
+<a href="#" style="color:#E6E6E6;padding:11px 12px">Bookings</a>
+<a href="#" style="color:#E6E6E6;padding:11px 12px;display:flex;justify-content:space-between">Voice messages<span style="background:#3FB98A;color:#121212;font-size:12px;font-weight:700;padding:1px 8px">2</span></a>
+<a href="#" style="color:#E6E6E6;padding:11px 12px">Clients</a>
+<a href="#" style="color:#E6E6E6;padding:11px 12px">Services &amp; pricing</a>
+<a href="#" style="color:#E6E6E6;padding:11px 12px">Availability</a>
+<a href="#" style="color:#E6E6E6;padding:11px 12px">Payments · Stripe</a>
+<a href="#" style="color:#E6E6E6;padding:11px 12px">Settings</a>
+</nav>
+<p style="margin:auto 8px 0;padding-top:24px;font-size:13px;color:#9E9E9E">Signed in as Extasis</p>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px clamp(16px,3vw,36px);box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:22px">
+<div><p style="margin:0 0 4px;font-size:14px;color:#5A5A5A">Wednesday, January 13, 2027</p><h1 class="h" style="margin:0;font-size:34px">Good afternoon, Extasis</h1></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" style="min-height:44px;padding:0 18px;background:#fff;border:1px solid #C9D8D0;font-weight:600">Block time off</button><button type="button" style="min-height:44px;padding:0 18px;background:#0B5D45;color:#fff;border:0;font-weight:700">+ New booking</button></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px">
+<div style="background:#fff;border:1px solid #DCE7E1;padding:16px"><p style="margin:0 0 6px;font-size:13px;color:#5A5A5A">Sessions today</p><p class="h" style="margin:0;font-size:32px">4</p></div>
+<div style="background:#fff;border:1px solid #DCE7E1;padding:16px"><p style="margin:0 0 6px;font-size:13px;color:#5A5A5A">This week</p><p class="h" style="margin:0;font-size:32px">11</p></div>
+<div style="background:#fff;border:1px solid #DCE7E1;padding:16px"><p style="margin:0 0 6px;font-size:13px;color:#5A5A5A">Voice replies due</p><p class="h" style="margin:0;font-size:32px;color:#0B5D45">2</p></div>
+<div style="background:#fff;border:1px solid #DCE7E1;padding:16px"><p style="margin:0 0 6px;font-size:13px;color:#5A5A5A">Paid this week (Stripe)</p><p class="h" style="margin:0;font-size:32px">$1,900</p></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px">
+<section style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #DCE7E1;padding:20px">
+<h2 class="h" style="margin:0 0 14px;font-size:22px">Today</h2>
+<div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #EDF2EF"><span style="width:64px;flex:none;font-weight:700;font-size:14px">11:00</span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Monique R.</p><p style="margin:2px 0 0;font-size:13px;color:#5A5A5A">Spiritual Consultation · In person</p></div></div>
+<div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #EDF2EF;background:#F2F7F4;margin:0 -20px;padding-left:20px;padding-right:20px"><span style="width:64px;flex:none;font-weight:700;font-size:14px;color:#0B5D45">2:00</span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Jasmine T. <span style="font-size:11px;background:#C9A227;padding:2px 6px;margin-left:4px">NEXT</span></p><p style="margin:2px 0 0;font-size:13px;color:#5A5A5A">Call Back My Power · Zoom</p></div><button type="button" style="align-self:center;min-height:40px;padding:0 14px;background:#0B5D45;color:#fff;border:0;font-weight:700;font-size:13px">Start Zoom</button></div>
+<div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #EDF2EF"><span style="width:64px;flex:none;font-weight:700;font-size:14px">3:30</span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Dana W.</p><p style="margin:2px 0 0;font-size:13px;color:#5A5A5A">Spiritual Consultation · Zoom</p></div></div>
+<div style="display:flex;gap:14px;padding:12px 0"><span style="width:64px;flex:none;font-weight:700;font-size:14px">6:30</span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Keisha L.</p><p style="margin:2px 0 0;font-size:13px;color:#5A5A5A">Call Back My Power · In person</p></div></div>
+</section>
+<section style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #DCE7E1;padding:20px">
+<h2 class="h" style="margin:0 0 14px;font-size:22px">Voice messages awaiting reply</h2>
+<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EDF2EF"><button type="button" aria-label="Play message from Tanya" style="width:44px;height:44px;flex:none;border-radius:50%;background:#121212;border:0;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Tanya B. · 2:04</p><p style="margin:2px 0 0;font-size:13px;color:#5A5A5A">Received yesterday · reply due Fri</p></div><button type="button" style="min-height:40px;padding:0 12px;border:1px solid #0B5D45;background:#fff;color:#0B5D45;font-weight:700;font-size:13px">Record reply</button></div>
+<div style="display:flex;gap:12px;align-items:center;padding:12px 0"><button type="button" aria-label="Play message from Andrea" style="width:44px;height:44px;flex:none;border-radius:50%;background:#121212;border:0;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Andrea M. · 4:37</p><p style="margin:2px 0 0;font-size:13px;color:#5A5A5A">Received today · reply due Sat</p></div><button type="button" style="min-height:40px;padding:0 12px;border:1px solid #0B5D45;background:#fff;color:#0B5D45;font-weight:700;font-size:13px">Record reply</button></div>
+</section>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<section style="flex:2 1 460px;min-width:0;background:#fff;border:1px solid #DCE7E1;padding:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px"><h2 class="h" style="margin:0;font-size:22px">Upcoming bookings</h2><a href="#" style="font-weight:700;font-size:14px">View all →</a></div>
+<div style="overflow-x:auto">
+<table class="t" style="min-width:560px">
+<thead><tr><th scope="col" style="width:22%">Client</th><th scope="col" style="width:28%">Service</th><th scope="col" style="width:16%">Format</th><th scope="col" style="width:20%">When</th><th scope="col" style="width:14%">Payment</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;padding:12px;font-weight:700;border-bottom:1px solid #EDF2EF">Jasmine T.</th><td>Call Back My Power</td><td>Zoom</td><td>Jan 13 · 2:00 PM</td><td><span style="background:#E3F1EA;color:#0B5D45;font-weight:700;font-size:12px;padding:3px 8px">Paid $250</span></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px;font-weight:700;border-bottom:1px solid #EDF2EF">Dana W.</th><td>Spiritual Consultation</td><td>Zoom</td><td>Jan 13 · 3:30 PM</td><td><span style="background:#E3F1EA;color:#0B5D45;font-weight:700;font-size:12px;padding:3px 8px">Paid $150</span></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px;font-weight:700;border-bottom:1px solid #EDF2EF">Rochelle P.</th><td>Spiritual Consultation</td><td>In person</td><td>Jan 14 · 12:30 PM</td><td><span style="background:#E3F1EA;color:#0B5D45;font-weight:700;font-size:12px;padding:3px 8px">Paid $150</span></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px;font-weight:700">Andrea M.</th><td>Voice Message Guidance</td><td>Voice</td><td>Reply by Jan 16</td><td><span style="background:#FBF1D3;color:#6B5300;font-weight:700;font-size:12px;padding:3px 8px">Paid · reply due</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #DCE7E1;padding:20px">
+<h2 class="h" style="margin:0 0 6px;font-size:22px">Weekly availability</h2>
+<p style="margin:0 0 12px;font-size:13px;color:#5A5A5A">Clients can only book the days switched on.</p>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #EDF2EF;gap:10px">
+<span style="font-weight:700;width:44px">{{ d.name }}</span><span style="flex:1;font-size:13px;color:#5A5A5A">{{ d.hours }}</span>
+<button type="button" role="switch" aria-checked="{{ d.on }}" aria-label="{{ d.aria }}" onClick="{{ d.toggle }}" style="{{ d.track }}"><span style="{{ d.knob }}"></span></button>
+</div>
+</sc-for>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { on:{Sun:false,Mon:false,Tue:false,Wed:true,Thu:true,Fri:true,Sat:true} }; }
+renderVals() {
+const on=this.state.on;
+const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+return { days: names.map(n=>({ name:n, on:on[n]?'true':'false', aria:n+' availability',
+hours: on[n]?'11:00 AM – 7:00 PM':'Closed',
+track:'width:48px;height:28px;border-radius:14px;border:0;padding:3px;cursor:pointer;display:flex;justify-content:'+(on[n]?'flex-end':'flex-start')+';background:'+(on[n]?'#0B5D45':'#C9D2CD'),
+knob:'width:22px;height:22px;border-radius:50%;background:'+(on[n]?'#C9A227':'#fff'),
+toggle:()=>this.setState({on:Object.assign({},on,{[n]:!on[n]})}) })) };
+}
+}
+</script>
+<script src="/mockups/emerald-alchemist/start-here/demo.js" defer></script></body>
+</html>

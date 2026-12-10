@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>The Emerald Alchemist — Admin console, Direction B</title>
+<link rel="stylesheet" href="/mockups/emerald-alchemist/start-here/b/admin/vendor/google-fonts/fonts.css">
+
+<script src="/mockups/emerald-alchemist/start-here/b/admin/vendor/react.js"></script>
+<script src="/mockups/emerald-alchemist/start-here/b/admin/vendor/react-dom.js"></script>
+<script src="/mockups/emerald-alchemist/start-here/b/admin/support.js"></script>
+<link rel="stylesheet" href="/mockups/emerald-alchemist/start-here/preview.css"></head>
+<body class="screen"><nav class="preview-bar" aria-label="Preview navigation"><a href="/mockups/emerald-alchemist">Start here</a><a href="/mockups/emerald-alchemist/a/website">Direction A</a><a href="/mockups/emerald-alchemist/b/website">Direction B</a><a href="/mockups/emerald-alchemist/proposal">Proposal</a></nav>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7F5}
+a{color:#0A6B4F;text-decoration:none}
+.h{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-0.02em}
+button{font-family:inherit}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th{text-align:left;font-size:13px;color:#4A4A4A;padding:10px 14px;border-bottom:1.5px solid #E2ECE7;font-weight:600}
+.t td{padding:13px 14px;border-bottom:1px solid #EEF2F0}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family:'Instrument Sans',sans-serif;color:#0F0F0F;background:#F4F7F5;min-width:0">
+
+<header style="background:#fff;border-bottom:1px solid #E2ECE7;padding:12px clamp(16px,3vw,32px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+<span style="display:flex;align-items:center;gap:10px"><span style="width:32px;height:32px;border-radius:50%;background:#0A6B4F;display:flex;align-items:center;justify-content:center"><span style="width:11px;height:11px;background:#E3B23C;transform:rotate(45deg)"></span></span><span class="h" style="font-size:19px">Emerald Alchemist <span style="font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:600;color:#4A4A4A;letter-spacing:0">Admin</span></span></span>
+<nav aria-label="Admin" style="display:flex;gap:4px;flex-wrap:wrap;background:#F4F7F5;border-radius:999px;padding:4px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{ t.pick }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</nav>
+<span style="width:40px;height:40px;border-radius:50%;background:#E3B23C;display:flex;align-items:center;justify-content:center;font-weight:700">EB</span>
+</header>
+
+<main style="max-width:1400px;margin:0 auto;padding:24px clamp(16px,3vw,32px)">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+<h1 class="h" style="margin:0;font-size:34px">Week of Jan 13</h1>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+<button type="button" style="min-height:44px;padding:0 20px;border-radius:999px;background:#0A6B4F;color:#fff;border:0;font-weight:700">+ Booking</button>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section aria-label="Week calendar" style="flex:3 1 600px;min-width:0;background:#fff;border-radius:22px;padding:18px;overflow-x:auto">
+<div style="display:grid;grid-template-columns:72px repeat(4,minmax(130px,1fr));gap:6px;min-width:600px">
+<span></span>
+<sc-for list="{{ heads }}" as="d" hint-placeholder-count="4"><p style="{{ d.style }}"><span style="display:block;font-size:12px;font-weight:600">{{ d.dow }}</span><span class="h" style="display:block;font-size:22px">{{ d.num }}</span></p></sc-for>
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="25"><div style="{{ c.style }}"><span style="display:block;font-weight:700">{{ c.top }}</span><span style="display:block;font-size:12px;opacity:0.85">{{ c.sub }}</span></div></sc-for>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:600">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:4px;background:#0A6B4F"></span>Zoom</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:4px;background:#E3B23C"></span>In person</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:4px;background:#0F0F0F"></span>Voice reply due</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:4px;border:1.5px dashed #B9CFC5"></span>Open</span>
+</div>
+</section>
+
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#0A6B4F;color:#fff;border-radius:22px;padding:20px">
+<p style="margin:0 0 4px;font-size:13px;color:#CFE7DD">Stripe · paid this week</p>
+<p class="h" style="margin:0 0 14px;font-size:40px">$1,900</p>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-top:1px solid #2E8C6D"><span>Next payout</span><span style="font-weight:700">Fri, Jan 15</span></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-top:1px solid #2E8C6D"><span>Account</span><span style="font-weight:700">Magdalena’s Botanica</span></div>
+<a href="#" style="display:block;text-align:center;margin-top:8px;background:#E3B23C;color:#0F0F0F;border-radius:999px;padding:12px;font-weight:700">Open Stripe dashboard ↗</a>
+</section>
+<section style="background:#fff;border-radius:22px;padding:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 class="h" style="margin:0;font-size:21px">Voice inbox</h2><span style="background:#0F0F0F;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px">2 due</span></div>
+<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #EEF2F0"><button type="button" aria-label="Play message from Tanya" style="width:44px;height:44px;flex:none;border-radius:50%;background:#EEF6F2;border:0;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="#0A6B4F" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Tanya B.</p><p style="margin:0;font-size:13px;color:#4A4A4A">2:04 · due Fri</p></div><button type="button" style="min-height:40px;padding:0 14px;border-radius:999px;background:#0F0F0F;color:#fff;border:0;font-weight:700;font-size:13px">Reply</button></div>
+<div style="display:flex;gap:10px;align-items:center;padding:10px 0"><button type="button" aria-label="Play message from Andrea" style="width:44px;height:44px;flex:none;border-radius:50%;background:#EEF6F2;border:0;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="#0A6B4F" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">Andrea M.</p><p style="margin:0;font-size:13px;color:#4A4A4A">4:37 · due Sat</p></div><button type="button" style="min-height:40px;padding:0 14px;border-radius:999px;background:#0F0F0F;color:#fff;border:0;font-weight:700;font-size:13px">Reply</button></div>
+</section>
+</div>
+</div>
+
+<section style="background:#fff;border-radius:22px;padding:20px;margin-top:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><h2 class="h" style="margin:0;font-size:21px">Clients</h2><label style="display:flex;align-items:center;gap:8px;font-size:14px">Search<input type="search" placeholder="Name or email" style="min-height:42px;border-radius:999px;border:1.5px solid #E2ECE7;padding:0 16px;font:inherit;font-size:14px"></label></div>
+<div style="overflow-x:auto">
+<table class="t" style="min-width:640px">
+<thead><tr><th scope="col" style="width:22%">Client</th><th scope="col" style="width:26%">Last service</th><th scope="col" style="width:16%">Sessions</th><th scope="col" style="width:18%">Next booking</th><th scope="col" style="width:18%">Lifetime (Stripe)</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;padding:13px 14px;font-weight:700;border-bottom:1px solid #EEF2F0">Jasmine T.</th><td>Call Back My Power</td><td>4</td><td><span style="background:#EEF6F2;color:#0A6B4F;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px">Today 2:00</span></td><td>$800</td></tr>
+<tr><th scope="row" style="text-align:left;padding:13px 14px;font-weight:700;border-bottom:1px solid #EEF2F0">Dana W.</th><td>Spiritual Consultation</td><td>1</td><td><span style="background:#EEF6F2;color:#0A6B4F;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px">Today 3:30</span></td><td>$150</td></tr>
+<tr><th scope="row" style="text-align:left;padding:13px 14px;font-weight:700;border-bottom:1px solid #EEF2F0">Andrea M.</th><td>Voice Message Guidance</td><td>2</td><td><span style="background:#0F0F0F;color:#fff;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px">Reply due Sat</span></td><td>[PRICE] × 2</td></tr>
+<tr><th scope="row" style="text-align:left;padding:13px 14px;font-weight:700">Rochelle P.</th><td>Spiritual Consultation</td><td>3</td><td>Jan 14 · 12:30</td><td>$450</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { tab:'cal', show:'all' }; }
+renderVals() {
+const s=this.state;
+const TB=[{id:'today',label:'Today'},{id:'cal',label:'Calendar'},{id:'clients',label:'Clients'},{id:'voice',label:'Voice'},{id:'pay',label:'Payments'},{id:'set',label:'Settings'}];
+const FL=[{id:'all',label:'All'},{id:'zoom',label:'Zoom'},{id:'person',label:'In person'},{id:'voice',label:'Voice'}];
+const D=[{n:13,d:'Wed'},{n:14,d:'Thu'},{n:15,d:'Fri'},{n:16,d:'Sat'}];
+const T=['11:00','12:30','2:00','3:30','5:00'];
+const B={'13-11:00':['Monique R.','Consultation','person'],'13-2:00':['Jasmine T.','Call Back My Power','zoom'],'13-3:30':['Dana W.','Consultation','zoom'],
+'14-12:30':['Rochelle P.','Consultation','person'],'14-3:30':['Tanya B.','Voice reply due','voice'],'15-11:00':['Keisha L.','Call Back My Power','person'],
+'15-5:00':['Lena S.','Consultation','zoom'],'16-12:30':['Andrea M.','Voice reply due','voice'],'16-2:00':['Monique R.','Call Back My Power','zoom']};
+const col={zoom:['#0A6B4F','#fff'],person:['#E3B23C','#0F0F0F'],voice:['#0F0F0F','#fff']};
+const cells=[];
+T.forEach(t=>{cells.push({top:t,sub:'',style:'font-size:13px;color:#4A4A4A;padding-top:10px'});
+D.forEach(d=>{const b=B[d.n+'-'+t];
+if(b){const vis=s.show==='all'||s.show===b[2];const c=col[b[2]];
+cells.push({top:b[0],sub:b[1],style:'min-height:64px;border-radius:12px;padding:10px;font-size:14px;background:'+c[0]+';color:'+c[1]+';opacity:'+(vis?1:0.18)});}
+else cells.push({top:'',sub:'',style:'min-height:64px;border-radius:12px;border:1.5px dashed #D5E3DC'});});});
+return {
+tabs:TB.map(t=>({label:t.label,cur:s.tab===t.id?'page':'false',style:'min-height:40px;padding:0 16px;border-radius:999px;border:0;font-size:14px;font-weight:700;cursor:pointer;'+(s.tab===t.id?'background:#0F0F0F;color:#fff':'background:transparent;color:#0F0F0F'),pick:()=>this.setState({tab:t.id})})),
+filters:FL.map(f=>({label:f.label,on:s.show===f.id?'true':'false',style:'min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;'+(s.show===f.id?'background:#E3B23C;color:#0F0F0F;border:1.5px solid #E3B23C':'background:#fff;color:#0F0F0F;border:1.5px solid #E2ECE7'),pick:()=>this.setState({show:f.id})})),
+heads:D.map(d=>({dow:d.d,num:d.n,style:'margin:0;text-align:center;padding:6px 0;border-radius:12px;'+(d.n===13?'background:#EEF6F2;color:#0A6B4F':'')})),
+cells
+};
+}
+}
+</script>
+<script src="/mockups/emerald-alchemist/start-here/demo.js" defer></script></body>
+</html>

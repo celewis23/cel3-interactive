@@ -30,6 +30,16 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [
+      // The Emerald Alchemist — exported clickable designs + CEL3 proposal.
+      { source: "/mockups/emerald-alchemist", destination: "/mockups/emerald-alchemist/start-here/index.html" },
+      { source: "/mockups/emerald-alchemist/a/website", destination: "/mockups/emerald-alchemist/start-here/a/website/index.html" },
+      { source: "/mockups/emerald-alchemist/a/app", destination: "/mockups/emerald-alchemist/start-here/a/app/index.html" },
+      { source: "/mockups/emerald-alchemist/a/admin", destination: "/mockups/emerald-alchemist/start-here/a/admin/index.html" },
+      { source: "/mockups/emerald-alchemist/b/website", destination: "/mockups/emerald-alchemist/start-here/b/website/index.html" },
+      { source: "/mockups/emerald-alchemist/b/app", destination: "/mockups/emerald-alchemist/start-here/b/app/index.html" },
+      { source: "/mockups/emerald-alchemist/b/admin", destination: "/mockups/emerald-alchemist/start-here/b/admin/index.html" },
+      { source: "/mockups/emerald-alchemist/proposal", destination: "/mockups/emerald-alchemist/start-here/proposal.html" },
+
       // SaysWhatSheWants — compiled exports, matching the static Hoops hub routing.
       { source: "/mockups/sayswhatshewants", destination: "/mockups/sayswhatshewants/start-here/index.html" },
       ...["a", "b"].flatMap(option => ["", "/services", "/about", "/book", "/workshops", "/app", "/app/overview", "/admin"].map(page => ({
@@ -163,6 +173,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/mockups/emerald-alchemist/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       {
         source: "/mockups/magdalenas-redesign/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],

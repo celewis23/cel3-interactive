@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>The Emerald Alchemist — Client app, Direction B</title>
+<link rel="stylesheet" href="/mockups/emerald-alchemist/start-here/b/app/vendor/google-fonts/fonts.css">
+
+<script src="/mockups/emerald-alchemist/start-here/b/app/vendor/react.js"></script>
+<script src="/mockups/emerald-alchemist/start-here/b/app/vendor/react-dom.js"></script>
+<script src="/mockups/emerald-alchemist/start-here/b/app/support.js"></script>
+<link rel="stylesheet" href="/mockups/emerald-alchemist/start-here/preview.css"></head>
+<body class="phone">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.h{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-0.02em}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:100%;max-width:430px;height:100dvh;min-height:560px;margin:0 auto;font-family:'Instrument Sans',sans-serif;color:#0F0F0F;background:#F4F7F5;display:flex;flex-direction:column;overflow:hidden;position:relative">
+
+<main style="flex:1;overflow-y:auto;padding-bottom:96px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="background:#0A6B4F;color:#fff;padding:22px 20px 70px;border-radius:0 0 28px 28px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><span style="display:flex;align-items:center;gap:8px;font-weight:700"><span style="width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;background:#E3B23C;transform:rotate(45deg)"></span></span>Emerald Alchemist</span><span style="width:40px;height:40px;border-radius:50%;background:#E3B23C;color:#0F0F0F;display:flex;align-items:center;justify-content:center;font-weight:700">JT</span></div>
+<h1 class="h" style="margin:0;font-size:32px;line-height:1.05">Hi Jasmine,<br>your session is today.</h1>
+</div>
+<div style="margin:-50px 16px 0;background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(10,107,79,0.12)">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div><p class="h" style="margin:0 0 4px;font-size:21px">Call Back My Power</p><p style="margin:0;font-size:14px;color:#4A4A4A">Today · 2:00–2:30 PM ET</p></div><span style="background:#EEF6F2;color:#0A6B4F;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px">Zoom</span></div>
+<div style="display:flex;justify-content:space-between;background:#0F0F0F;color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px"><span style="font-size:13px;color:#BDBDBD">Starts in</span><span class="h" style="font-size:20px;color:#E3B23C">1h 24m</span></div>
+<div style="display:flex;gap:8px"><button type="button" style="flex:1;min-height:48px;border-radius:999px;background:#0A6B4F;color:#fff;border:0;font-weight:700;font-size:15px">Join Zoom</button><button type="button" style="flex:1;min-height:48px;border-radius:999px;background:#fff;color:#0F0F0F;border:1.5px solid #D5E3DC;font-weight:700;font-size:15px">Reschedule</button></div>
+</div>
+<div style="padding:22px 16px 0">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px">
+<button type="button" onClick="{{ goBook }}" style="min-height:92px;border-radius:18px;border:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px"><span style="width:38px;height:38px;border-radius:50%;background:#EEF6F2;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B4F" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>Book</button>
+<button type="button" onClick="{{ goMsg }}" style="min-height:92px;border-radius:18px;border:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px"><span style="width:38px;height:38px;border-radius:50%;background:#EEF6F2;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B4F" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span>Voice note</button>
+<button type="button" style="min-height:92px;border-radius:18px;border:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px"><span style="width:38px;height:38px;border-radius:50%;background:#EEF6F2;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B4F" stroke-width="2" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3"></path></svg></span>Shop</button>
+</div>
+<p class="h" style="margin:0 0 10px;font-size:19px">New voice reply</p>
+<div style="background:#fff;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center">
+<button type="button" aria-label="Play voice reply" style="width:46px;height:46px;flex:none;border-radius:50%;background:#E3B23C;border:0;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="#0F0F0F" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button>
+<div style="flex:1;display:flex;gap:3px;align-items:center;height:28px"><span style="width:3px;height:12px;border-radius:2px;background:#0A6B4F"></span><span style="width:3px;height:22px;border-radius:2px;background:#0A6B4F"></span><span style="width:3px;height:16px;border-radius:2px;background:#0A6B4F"></span><span style="width:3px;height:26px;border-radius:2px;background:#0A6B4F"></span><span style="width:3px;height:10px;border-radius:2px;background:#0A6B4F"></span><span style="width:3px;height:20px;border-radius:2px;background:#0A6B4F"></span><span style="width:3px;height:14px;border-radius:2px;background:#B9CFC5"></span><span style="width:3px;height:24px;border-radius:2px;background:#B9CFC5"></span><span style="width:3px;height:12px;border-radius:2px;background:#B9CFC5"></span><span style="width:3px;height:18px;border-radius:2px;background:#B9CFC5"></span><span style="width:3px;height:8px;border-radius:2px;background:#B9CFC5"></span><span style="width:3px;height:16px;border-radius:2px;background:#B9CFC5"></span></div>
+<span style="font-size:13px;font-weight:600;color:#4A4A4A">3:12</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ false }}">
+<div style="padding:22px 16px 0">
+<sc-if value="{{ notPaid }}" hint-placeholder-val="{{ true }}">
+<h1 class="h" style="margin:0 0 16px;font-size:30px">Book a session</h1>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"><sc-for list="{{ services }}" as="s" hint-placeholder-count="3"><button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="{{ s.style }}"><span>{{ s.name }}</span><span>{{ s.price }}</span></button></sc-for></div>
+<div style="display:flex;background:#E3ECE8;border-radius:999px;padding:4px;margin-bottom:16px"><sc-for list="{{ formats }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px"><sc-for list="{{ week }}" as="d" hint-placeholder-count="5"><button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="{{ d.style }}"><span style="display:block;font-size:11px;font-weight:600">{{ d.dow }}</span><span class="h" style="display:block;font-size:20px">{{ d.num }}</span></button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px"><sc-for list="{{ times }}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div>
+<button type="button" onClick="{{ pay }}" style="width:100%;min-height:54px;border-radius:999px;background:#E3B23C;color:#0F0F0F;border:0;font-size:16px;font-weight:700">Pay {{ price }} with Stripe</button>
+</sc-if>
+<sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}">
+<div style="background:#0A6B4F;color:#fff;border-radius:24px;padding:32px 22px;text-align:center;margin-top:40px">
+<div style="width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#E3B23C;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h1 class="h" style="margin:0 0 8px;font-size:28px">Booked!</h1>
+<p style="margin:0 0 20px;font-size:15px;color:#D8EEE5">{{ summary }}</p>
+<button type="button" onClick="{{ goHome }}" style="min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:#0F0F0F;border:0;font-weight:700">Done</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMsg }}" hint-placeholder-val="{{ false }}">
+<div style="padding:22px 16px 0">
+<h1 class="h" style="margin:0 0 16px;font-size:30px">Voice notes</h1>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="align-self:flex-end;background:#0A6B4F;color:#fff;border-radius:18px 18px 4px 18px;padding:12px 14px;min-width:200px"><p style="margin:0 0 6px;font-size:12px;color:#CFE7DD">You · Mon · 1:48</p><div style="height:20px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px);opacity:0.8;border-radius:2px"></div></div>
+<div style="align-self:flex-start;background:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;min-width:220px"><p style="margin:0 0 6px;font-size:12px;color:#4A4A4A">Extasis · Today · 3:12</p><div style="height:20px;background:repeating-linear-gradient(90deg,#E3B23C 0 3px,transparent 3px 7px);border-radius:2px"></div></div>
+</div>
+<div style="margin-top:36px;text-align:center">
+<button type="button" onClick="{{ toggleRec }}" aria-pressed="{{ recOn }}" aria-label="Record a voice note" style="{{ recStyle }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="1.9" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+<p class="h" style="margin:12px 0 0;font-size:18px">{{ recLabel }}</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPast }}" hint-placeholder-val="{{ false }}">
+<div style="padding:22px 16px 0">
+<h1 class="h" style="margin:0 0 16px;font-size:30px">Sessions</h1>
+<div style="background:#fff;border-radius:18px;padding:4px 16px">
+<div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #EEF2F0"><span style="font-weight:600">Call Back My Power</span><span style="color:#0A6B4F;font-weight:700">Today</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #EEF2F0"><span style="font-weight:600">Spiritual Consultation</span><span style="color:#4A4A4A">Dec 2</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0"><span style="font-weight:600">Voice Message Guidance</span><span style="color:#4A4A4A">Nov 18</span></div>
+</div>
+<p style="margin:16px 4px 0;font-size:14px;color:#4A4A4A">Receipts are emailed by Stripe and saved under each session.</p>
+</div>
+</sc-if>
+</main>
+
+<nav aria-label="App" style="position:absolute;left:16px;right:16px;bottom:16px;background:#0F0F0F;border-radius:999px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.pick }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { tab:'home', svc:'p', fmt:'zoom', day:13, time:'2:00 PM', paid:false, rec:false }; }
+renderVals() {
+const s=this.state, G='#0A6B4F';
+const card=(on)=>'min-height:44px;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;'+(on?'background:'+G+';color:#fff;border:1.5px solid '+G:'background:#fff;color:#0F0F0F;border:1.5px solid #fff');
+const SV=[{id:'c',name:'Spiritual Consultation',price:'$150'},{id:'p',name:'Call Back My Power',price:'$250'},{id:'v',name:'Voice Message Guidance',price:'[PRICE]'}];
+const FM=[{id:'person',label:'In person'},{id:'zoom',label:'Zoom'},{id:'voice',label:'Voice'}];
+const WK=[{n:13,d:'Wed'},{n:14,d:'Thu'},{n:15,d:'Fri'},{n:16,d:'Sat'},{n:20,d:'Wed'}];
+const TM=['11:00 AM','12:30 PM','2:00 PM','3:30 PM','5:00 PM','6:30 PM'];
+const sv=SV.find(x=>x.id===s.svc), fm=FM.find(x=>x.id===s.fmt);
+const TB=[{id:'home',label:'Home'},{id:'book',label:'Book'},{id:'msg',label:'Voice'},{id:'past',label:'Sessions'}];
+return {
+isHome:s.tab==='home',isBook:s.tab==='book',isMsg:s.tab==='msg',isPast:s.tab==='past',
+notPaid:!s.paid,paid:s.paid,
+goBook:()=>this.setState({tab:'book',paid:false}),goMsg:()=>this.setState({tab:'msg'}),goHome:()=>this.setState({tab:'home',paid:false}),
+pay:()=>this.setState({paid:true}),price:sv.price,
+summary:sv.name+' · '+fm.label+' · Jan '+s.day+', '+s.time+' ET',
+services:SV.map(x=>({name:x.name,price:x.price,on:s.svc===x.id?'true':'false',style:card(s.svc===x.id)+';display:flex;justify-content:space-between;align-items:center;padding:14px 16px;text-align:left',pick:()=>this.setState({svc:x.id})})),
+formats:FM.map(x=>({label:x.label,on:s.fmt===x.id?'true':'false',style:'flex:1;min-height:44px;border-radius:999px;border:0;font-size:14px;font-weight:700;cursor:pointer;'+(s.fmt===x.id?'background:#0F0F0F;color:#fff':'background:transparent;color:#0F0F0F'),pick:()=>this.setState({fmt:x.id})})),
+week:WK.map(x=>({num:x.n,dow:x.d,on:s.day===x.n?'true':'false',style:card(s.day===x.n)+';padding:10px 0',pick:()=>this.setState({day:x.n})})),
+times:TM.map(t=>({label:t,on:s.time===t?'true':'false',style:card(s.time===t)+';font-size:13px',pick:()=>this.setState({time:t})})),
+toggleRec:()=>this.setState({rec:!s.rec}),recOn:s.rec?'true':'false',
+recStyle:'width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:'+(s.rec?'#F28B82':'#E3B23C')+';box-shadow:0 0 0 10px '+(s.rec?'#FBE3E1':'#F7E9C4'),
+recLabel:s.rec?'Recording… tap to send':'Tap to record',
+tabs:TB.map(t=>({label:t.label,cur:s.tab===t.id?'page':'false',style:'min-height:48px;border-radius:999px;border:0;font-size:13px;font-weight:700;cursor:pointer;'+(s.tab===t.id?'background:#E3B23C;color:#0F0F0F':'background:transparent;color:#fff'),pick:()=>this.setState({tab:t.id})}))
+};
+}
+}
+</script>
+<script src="/mockups/emerald-alchemist/start-here/demo.js" defer></script></body>
+</html>

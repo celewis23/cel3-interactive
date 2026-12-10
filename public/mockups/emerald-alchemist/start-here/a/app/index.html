@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>The Emerald Alchemist — Client app, Direction A</title>
+<link rel="stylesheet" href="/mockups/emerald-alchemist/start-here/a/app/vendor/google-fonts/fonts.css">
+
+<script src="/mockups/emerald-alchemist/start-here/a/app/vendor/react.js"></script>
+<script src="/mockups/emerald-alchemist/start-here/a/app/vendor/react-dom.js"></script>
+<script src="/mockups/emerald-alchemist/start-here/a/app/support.js"></script>
+<link rel="stylesheet" href="/mockups/emerald-alchemist/start-here/preview.css"></head>
+<body class="phone">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Karla:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.h{font-family:'Marcellus',serif;font-weight:400}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:100%;max-width:430px;height:100dvh;min-height:560px;margin:0 auto;font-family:'Karla',sans-serif;color:#121212;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+
+<header style="padding:18px 20px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E4ECE8">
+<span class="h" style="font-size:20px">The Emerald <span style="color:#0B5D45">Alchemist</span></span>
+<button type="button" aria-label="Notifications" style="width:44px;height:44px;border:0;background:none;position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.6" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:#C9A227"></span></button>
+</header>
+
+<main style="flex:1;overflow-y:auto;padding:18px 20px 24px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0 0 4px;font-size:14px;color:#5A5A5A">Welcome back,</p>
+<h1 class="h" style="margin:0 0 18px;font-size:30px">Jasmine</h1>
+<div style="background:#0B5D45;color:#fff;padding:20px">
+<p style="margin:0 0 8px;color:#E9C75A;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase">Next session · Zoom</p>
+<p class="h" style="margin:0 0 4px;font-size:23px">Call Back My Power</p>
+<p style="margin:0 0 16px;font-size:15px;color:#D6E8E0">Wed, Jan 13 · 2:00–2:30 PM ET</p>
+<div style="display:flex;gap:8px">
+<button type="button" style="flex:1;min-height:46px;background:#C9A227;color:#121212;border:0;font-weight:700;font-size:15px">Join Zoom</button>
+<button type="button" style="flex:1;min-height:46px;background:transparent;color:#fff;border:1px solid #6FA88F;font-weight:600;font-size:15px">Reschedule</button>
+</div>
+<p style="margin:12px 0 0;font-size:12px;color:#BFD9CD">Join button opens 10 minutes before start</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 22px">
+<button type="button" onClick="{{ goBook }}" style="min-height:84px;border:1px solid #DCE7E1;background:#fff;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5D45" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span style="font-weight:700;font-size:15px">Book a session</span></button>
+<button type="button" onClick="{{ goMsg }}" style="min-height:84px;border:1px solid #DCE7E1;background:#fff;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5D45" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span style="font-weight:700;font-size:15px">Send a voice note</span></button>
+</div>
+<p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#0B5D45">New from Extasis</p>
+<div style="border:1px solid #DCE7E1;padding:14px;display:flex;gap:12px;align-items:center">
+<button type="button" aria-label="Play voice reply" style="width:44px;height:44px;flex:none;border-radius:50%;background:#121212;border:0;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg></button>
+<div style="flex:1;min-width:0"><p style="margin:0 0 6px;font-weight:700;font-size:14px">Voice reply · 3:12</p><div style="height:4px;background:#E4ECE8"><div style="width:0%;height:4px;background:#C9A227"></div></div></div>
+<span style="font-size:12px;color:#5A5A5A">Today</span>
+</div>
+<p style="margin:22px 0 10px;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#0B5D45">Past sessions</p>
+<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #E4ECE8;font-size:15px"><span>Spiritual Consultation</span><span style="color:#5A5A5A">Dec 2</span></div>
+<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #E4ECE8;font-size:15px"><span>Voice Message Guidance</span><span style="color:#5A5A5A">Nov 18</span></div>
+</sc-if>
+
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ notPaid }}" hint-placeholder-val="{{ true }}">
+<h1 class="h" style="margin:0 0 14px;font-size:28px">Book a session</h1>
+<p style="margin:0 0 8px;font-size:13px;font-weight:700">Service</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"><sc-for list="{{ services }}" as="s" hint-placeholder-count="3"><button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="{{ s.style }}"><span>{{ s.name }}</span><span>{{ s.price }}</span></button></sc-for></div>
+<p style="margin:0 0 8px;font-size:13px;font-weight:700">How we’ll meet</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px"><sc-for list="{{ formats }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.label }}</button></sc-for></div>
+<p style="margin:0 0 8px;font-size:13px;font-weight:700">January 2027</p>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px"><sc-for list="{{ week }}" as="d" hint-placeholder-count="5"><button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="{{ d.style }}"><span style="display:block;font-size:11px;font-weight:600">{{ d.dow }}</span><span style="display:block;font-size:18px;font-weight:700">{{ d.num }}</span></button></sc-for></div>
+<p style="margin:0 0 8px;font-size:13px;font-weight:700">Time (ET)</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px"><sc-for list="{{ times }}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div>
+<button type="button" onClick="{{ pay }}" style="width:100%;min-height:52px;background:#0B5D45;color:#fff;border:0;font-size:16px;font-weight:700">Pay {{ price }} · Stripe</button>
+</sc-if>
+<sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}">
+<div style="text-align:center;padding-top:60px">
+<div style="width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:#0B5D45;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E9C75A" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h1 class="h" style="margin:0 0 8px;font-size:28px">You’re booked</h1>
+<p style="margin:0 0 6px;font-size:16px">{{ summary }}</p>
+<p style="margin:0 0 24px;font-size:14px;color:#5A5A5A">Receipt and details sent to your email.</p>
+<button type="button" onClick="{{ goHome }}" style="min-height:48px;padding:0 26px;background:#121212;color:#fff;border:0;font-weight:700">Back to home</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isMsg }}" hint-placeholder-val="{{ false }}">
+<h1 class="h" style="margin:0 0 4px;font-size:28px">Voice messages</h1>
+<p style="margin:0 0 18px;font-size:14px;color:#5A5A5A">Private between you and Extasis</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="align-self:flex-end;max-width:80%;background:#F2F7F4;border:1px solid #DCE7E1;padding:12px 14px"><p style="margin:0 0 6px;font-size:12px;color:#5A5A5A">You · Mon 9:14 AM · 1:48</p><div style="display:flex;gap:3px;align-items:center;height:24px"><span style="width:3px;height:10px;background:#0B5D45"></span><span style="width:3px;height:18px;background:#0B5D45"></span><span style="width:3px;height:24px;background:#0B5D45"></span><span style="width:3px;height:14px;background:#0B5D45"></span><span style="width:3px;height:20px;background:#0B5D45"></span><span style="width:3px;height:8px;background:#0B5D45"></span><span style="width:3px;height:16px;background:#0B5D45"></span><span style="width:3px;height:22px;background:#0B5D45"></span><span style="width:3px;height:12px;background:#0B5D45"></span><span style="width:3px;height:18px;background:#0B5D45"></span></div></div>
+<div style="align-self:flex-start;max-width:80%;background:#121212;color:#fff;padding:12px 14px"><p style="margin:0 0 6px;font-size:12px;color:#BDBDBD">Extasis · Today 11:02 AM · 3:12</p><div style="display:flex;gap:3px;align-items:center;height:24px"><span style="width:3px;height:14px;background:#C9A227"></span><span style="width:3px;height:22px;background:#C9A227"></span><span style="width:3px;height:10px;background:#C9A227"></span><span style="width:3px;height:24px;background:#C9A227"></span><span style="width:3px;height:16px;background:#C9A227"></span><span style="width:3px;height:20px;background:#C9A227"></span><span style="width:3px;height:12px;background:#C9A227"></span><span style="width:3px;height:18px;background:#C9A227"></span><span style="width:3px;height:9px;background:#C9A227"></span><span style="width:3px;height:22px;background:#C9A227"></span><span style="width:3px;height:14px;background:#C9A227"></span></div></div>
+</div>
+<div style="margin-top:28px;text-align:center">
+<button type="button" onClick="{{ toggleRec }}" aria-pressed="{{ recOn }}" aria-label="Record a voice message" style="{{ recStyle }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+<p style="margin:10px 0 0;font-size:14px;font-weight:600">{{ recLabel }}</p>
+<p style="margin:4px 0 0;font-size:12px;color:#5A5A5A">Voice notes are included with Voice Message Guidance sessions</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMe }}" hint-placeholder-val="{{ false }}">
+<h1 class="h" style="margin:0 0 18px;font-size:28px">Account</h1>
+<div style="display:flex;flex-direction:column">
+<a href="#" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #E4ECE8;color:#121212;text-decoration:none">Profile &amp; contact<span>›</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #E4ECE8;color:#121212;text-decoration:none">Payment methods<span style="color:#5A5A5A">Visa •• 4242 ›</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #E4ECE8;color:#121212;text-decoration:none">Receipts<span>›</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #E4ECE8;color:#121212;text-decoration:none">Notifications<span>›</span></a>
+<a href="#" style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #E4ECE8;color:#121212;text-decoration:none">Shop Magdalena’s Botanica<span>↗</span></a>
+</div>
+</sc-if>
+</main>
+
+<nav aria-label="App" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E4ECE8;background:#fff;padding:4px 0 14px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.pick }}" aria-current="{{ t.cur }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { tab:'home', svc:'p', fmt:'zoom', day:13, time:'2:00 PM', paid:false, rec:false }; }
+renderVals() {
+const s=this.state, G='#0B5D45';
+const sel=(on)=>'min-height:44px;font-size:14px;font-weight:600;cursor:pointer;'+(on?'background:'+G+';color:#fff;border:1px solid '+G:'background:#fff;color:#121212;border:1px solid #C9D8D0');
+const SV=[{id:'c',name:'Spiritual Consultation',price:'$150'},{id:'p',name:'Call Back My Power',price:'$250'},{id:'v',name:'Voice Message Guidance',price:'[PRICE]'}];
+const FM=[{id:'person',label:'In person'},{id:'zoom',label:'Zoom'},{id:'voice',label:'Voice'}];
+const WK=[{n:13,d:'Wed'},{n:14,d:'Thu'},{n:15,d:'Fri'},{n:16,d:'Sat'},{n:20,d:'Wed'}];
+const TM=['11:00 AM','12:30 PM','2:00 PM','3:30 PM','5:00 PM','6:30 PM'];
+const sv=SV.find(x=>x.id===s.svc), fm=FM.find(x=>x.id===s.fmt);
+const TB=[{id:'home',label:'Home'},{id:'book',label:'Book'},{id:'msg',label:'Messages'},{id:'me',label:'Account'}];
+return {
+isHome:s.tab==='home',isBook:s.tab==='book',isMsg:s.tab==='msg',isMe:s.tab==='me',
+notPaid:!s.paid,paid:s.paid,
+goBook:()=>this.setState({tab:'book',paid:false}),goMsg:()=>this.setState({tab:'msg'}),goHome:()=>this.setState({tab:'home',paid:false}),
+pay:()=>this.setState({paid:true}),price:sv.price,
+summary:sv.name+' · '+fm.label+' · Jan '+s.day+', '+s.time,
+services:SV.map(x=>({name:x.name,price:x.price,on:s.svc===x.id?'true':'false',style:sel(s.svc===x.id)+';display:flex;justify-content:space-between;align-items:center;padding:0 14px;text-align:left',pick:()=>this.setState({svc:x.id})})),
+formats:FM.map(x=>({label:x.label,on:s.fmt===x.id?'true':'false',style:sel(s.fmt===x.id),pick:()=>this.setState({fmt:x.id})})),
+week:WK.map(x=>({num:x.n,dow:x.d,on:s.day===x.n?'true':'false',style:sel(s.day===x.n)+';padding:8px 0',pick:()=>this.setState({day:x.n})})),
+times:TM.map(t=>({label:t,on:s.time===t?'true':'false',style:sel(s.time===t)+';font-size:13px',pick:()=>this.setState({time:t})})),
+toggleRec:()=>this.setState({rec:!s.rec}),recOn:s.rec?'true':'false',
+recStyle:'width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:'+(s.rec?'#B3261E':G)+';box-shadow:0 0 0 6px '+(s.rec?'#F4D7D5':'#E3EFE9'),
+recLabel:s.rec?'Recording… tap to send':'Tap to record',
+tabs:TB.map(t=>({label:t.label,cur:s.tab===t.id?'page':'false',style:'min-height:48px;border:0;background:none;font-size:13px;cursor:pointer;font-weight:'+(s.tab===t.id?'700':'500')+';color:'+(s.tab===t.id?G:'#5A5A5A')+';border-top:2px solid '+(s.tab===t.id?'#C9A227':'transparent'),pick:()=>this.setState({tab:t.id})}))
+};
+}
+}
+</script>
+<script src="/mockups/emerald-alchemist/start-here/demo.js" defer></script></body>
+</html>

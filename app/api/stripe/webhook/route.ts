@@ -3,6 +3,8 @@ import { stripe } from "@/lib/stripe";
 import { sendPaidInvoiceReceipt } from "@/lib/billing/receipts";
 import { fulfillMagdalenaCheckout } from "@/lib/mockups/magdalenas-redesign/fulfillment";
 
+import { fulfillEmeraldCheckout } from "@/lib/mockups/emerald-alchemist/fulfillment";
+
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
@@ -26,6 +28,7 @@ export async function POST(request: Request) {
     }
     if (event.type === "checkout.session.completed") {
       await fulfillMagdalenaCheckout(event.data.object);
+      await fulfillEmeraldCheckout(event.data.object);
     }
     return NextResponse.json({ received: true });
   } catch (error) {
