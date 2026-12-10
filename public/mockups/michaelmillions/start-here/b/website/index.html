@@ -39,9 +39,9 @@ a{color:inherit}a:hover{opacity:.85}
 <div style="position: relative; margin-top: auto; padding: 0 clamp(20px, 4vw, 48px) 56px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(88px, 15vw, 230px); line-height: .84; text-transform: uppercase; letter-spacing: -.01em">Doing<br>Just Fine</h1>
 <div style="max-width: 380px; padding-bottom: 12px">
-<p style="margin: 0 0 18px; font-family: 'Space Mono', monospace; font-size: 15px; line-height: 1.6">MICHAEL MILLIONS &amp; DJ HARRISON<br>12 SONGS · 3 PARTS · OUT NOW</p>
+<p style="margin: 0 0 18px; font-family: 'Space Mono', monospace; font-size: 15px; line-height: 1.6">MICHAEL MILLIONS &amp; DJ HARRISON<br>12 SONGS · 3 EPs · OUT NOW</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a target="_blank" rel="noopener" href="https://music.youtube.com/search?q=Michael%20Millions%20DJ%20Harrison%20Find%20Your%20Way" style="background: #f2f2f2; color: #000; text-decoration: none; font-weight: 600; padding: 0 24px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">▶ YouTube Music</a>
+<a target="_blank" rel="noopener" href="https://music.youtube.com/playlist?list=OLAK5uy_nQy4gVq7Yp-SZxzD9S2ToR1yp0_9DtOkI" style="background: #f2f2f2; color: #000; text-decoration: none; font-weight: 600; padding: 0 24px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px">▶ YouTube Music</a>
 <a href="#b-listen" style="border: 1px solid #f2f2f2; text-decoration: none; padding: 0 22px; min-height: 52px; border-radius: 999px; display: inline-flex; align-items: center">Every platform</a>
 </div>
 </div>
@@ -54,10 +54,10 @@ a{color:inherit}a:hover{opacity:.85}
 <div style="max-width: 1320px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
 <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(56px, 8vw, 120px); line-height: .9; text-transform: uppercase">The Playlist</h2>
-<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 15px; max-width: 380px; line-height: 1.6; color: #ddd">Pick a frame. The full album runs Side A → Side B → Keep Dealing.</p>
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 15px; max-width: 380px; line-height: 1.6; color: #ddd">Pick an EP: Doing Just Fine (Side A), Doing Just Fine (Side B), or Keep Dealing. Four tracks on each release.</p>
 </div>
 <div role="tablist" aria-label="Choose a part" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 36px">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="background: {{t.bBg}}; color: {{t.bFg}}; border: 1px solid #f2f2f2; border-radius: 18px; padding: 18px 20px; min-height: 72px; text-align: left; cursor: pointer; font-family: Anton, sans-serif; font-size: 26px; letter-spacing: .02em; text-transform: uppercase">{{t.label}}</button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="background: {{t.bBg}}; color: {{t.bFg}}; border: 1px solid #f2f2f2; border-radius: 18px; padding: 18px 20px; min-height: 72px; text-align: left; cursor: pointer; font-family: Anton, sans-serif; font-size: 26px; letter-spacing: .02em; text-transform: uppercase">{{t.label}}</button></sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px)">
 <div style="flex: 1 1 360px; min-width: 0; max-width: 520px">
@@ -158,7 +158,7 @@ class Component extends DCLogic {
     const P = [['ytm','YouTube Music'],['spotify','Spotify'],['apple','Apple Music'],['tidal','Tidal'],['youtube','YouTube'],['even','EVEN']];
     const platforms = P.filter(([k]) => cur[k]).map(([k,l]) => ({ key:k, label:l, url:cur[k], on:this.state.platform===k, pick:()=>this.setState({platform:k}) }));
     const active = platforms.find(p=>p.on) || platforms[0];
-    const tabs = ['A','B','K','F'].map(k => ({ label:S[k].label, on:this.state.side===k, pick:()=>this.setState({side:k, playing:0, platform: S[k][this.state.platform] ? this.state.platform : 'ytm'}) }));
+    const tabs = ['A','B','K'].map(k => ({ label:S[k].label, on:this.state.side===k, pick:()=>this.setState({side:k, playing:0, platform: S[k][this.state.platform] ? this.state.platform : 'ytm'}) }));
     const tracks = cur.tracks.map((t,i) => ({ n:String(cur.start+i).padStart(2,'0'), title:t, on:this.state.playing===i, bg:this.state.playing===i?'#f2f2f2':'transparent', fg:this.state.playing===i?'#000':'#f2f2f2', pick:()=>this.setState({playing:i}) }));
     const sizes = ['S','M','L','XL','2XL'].map(s => ({ label:s, on:this.state.size===s, pick:()=>this.setState({size:s}) }));
     const shows = [0,1,2].map(i => ({ going:!!this.state.rsvp[i], toggle:()=>this.setState({rsvp:Object.assign({}, this.state.rsvp, {[i]:!this.state.rsvp[i]})}) }));
@@ -173,7 +173,7 @@ class Component extends DCLogic {
       joined: this.state.joined, notJoined: !this.state.joined,
       email: this.state.email, onEmail: (e) => this.setState({email:e.target.value}),
       join: (e) => { e && e.preventDefault && e.preventDefault(); this.setState({joined:true}); },
-      sideA:S.A, sideB:S.B, sideK:S.K, album:S.F
+      sideA:S.A, sideB:S.B, sideK:S.K
     };
   }
 }

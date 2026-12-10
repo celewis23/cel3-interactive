@@ -44,3 +44,20 @@ Vercel production build passed using Next.js 16.5.1 Turbopack: compilation 5.5s,
 The built Vercel release passed all 12 route/width checks with no overflow, broken images or page errors. Both designs passed playlist/platform/fallback, size/cart, RSVP, signup and demo checkout checks. Full/split proposal and question submissions were intercepted, and the verified deposit confirmation passed with a mocked paid session. No real payment or production lead was created.
 
 User explicitly approved production promotion. Deployment dpl_EJNKgXuCFuKax4fre5ynsX5SWZNr was promoted successfully to https://www.cel3interactive.com. All 12 route/width checks and the interaction checks passed again on the public live domain. The homepage and existing Emerald Alchemist mockup still return HTTP 200. The Michael Millions routes retain the noindex header. Proposal submissions remained intercepted during QA; no real charge or lead was created.
+
+## EP correction — December 10, 2026
+
+The current site promotes three distinct EPs, not a single album or a renamed Find Your Way. Both directions now offer Side A EP, Side B EP and Keep Dealing EP tabs, each numbered 01–04. The unrelated Full album tab and Find Your Way links were removed. Hero and release-card buttons open the correct EP, including the whole Keep Dealing playlist rather than its title track.
+
+Track titles and ordering were verified directly on YouTube Music, with Apple Music and Tidal corroboration. Spotify album titles were verified through Spotify oEmbed; all three Apple Music, Tidal and EVEN release pages were checked. EVEN’s published Keep Dealing URL really contains `michael-millons`; retain that working slug.
+
+Canonical YouTube Music sources:
+- Side A: https://music.youtube.com/playlist?list=OLAK5uy_nQy4gVq7Yp-SZxzD9S2ToR1yp0_9DtOkI
+- Side B: https://music.youtube.com/playlist?list=OLAK5uy_l82TSNxaZzA09f1Rn11vLdDQK87EjLnSc
+- Keep Dealing: https://music.youtube.com/playlist?list=OLAK5uy_kGpgaS3T6WGblv5l5VngYPNiuiDvBwntY
+
+Side A: The Revelation; ...Of a Wise Man; Belongs To The World; Whateva's Better.
+Side B: These Days; Climbing Out Of A Diamond; Stormy Monday Blues; Untitled #7.
+Keep Dealing: Devils Pie II; Keep Dealing; Don't Get Shot; Untitled #8.
+
+All 12 route/width checks passed after the correction. Both designs passed track selection, all three YouTube Music targets, platform retention, cart, size, RSVP, signup and demo checkout checks. Proposal UI regressions passed with payment and question requests intercepted. Seven focused release/payment tests and changed-file ESLint passed. Pricing and payment behavior are unchanged.

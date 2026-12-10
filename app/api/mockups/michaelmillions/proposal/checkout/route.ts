@@ -25,7 +25,7 @@ async function checkout(req: NextRequest) {
       mode: 'payment', customer_email: input.email, customer_creation: 'always',
       billing_address_collection: 'required', payment_method_types: ['card'],
       line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: plan.amountCents,
-        product_data: { name: input.paymentPlan === 'split' ? 'Michael Millions — Doing Just Fine album website deposit (50%)' : 'Michael Millions — Doing Just Fine album website', description: `${direction}. ${plan.description}` } } }],
+        product_data: { name: input.paymentPlan === 'split' ? 'Michael Millions — Doing Just Fine & Keep Dealing EP website deposit (50%)' : 'Michael Millions — Doing Just Fine & Keep Dealing EP website', description: `${direction}. ${plan.description}` } } }],
       metadata: { proposalSlug: PROPOSAL_SLUG, bookingId, direction: input.direction, paymentPlan: input.paymentPlan, amountCents: String(plan.amountCents), balanceCents: String(plan.balanceCents), totalCents: String(AMOUNT_CENTS) },
       payment_intent_data: { receipt_email: input.email, metadata: { proposalSlug: PROPOSAL_SLUG, bookingId, direction: input.direction, paymentPlan: input.paymentPlan } },
       success_url: `${origin}/mockups/michaelmillions/proposal?session_id={CHECKOUT_SESSION_ID}`,
