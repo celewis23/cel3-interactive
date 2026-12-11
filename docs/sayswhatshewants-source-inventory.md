@@ -46,7 +46,6 @@ Each supplied ZIP was extracted into its own folder before implementation. Sourc
 
 - char.jpg
 - index.html
-- Also included: support.js, vendor/open-from-disk.js, vendor/react.js, vendor/react-dom.js, and vendor/google-fonts (fonts.css, WOFF2 files, LICENSES.txt).
 
 ## Start here — for Char-html
 

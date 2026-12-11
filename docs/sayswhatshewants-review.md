@@ -55,6 +55,14 @@ The implementation follows Hoops’ static hub and clean Next.js rewrite convent
 
 ## Rebuilding and verification
 
+Verification results:
+
+- Vercel successfully ran `npm run build` for commit `7e23382`, including TypeScript and generation of all 244 static pages. Build logs: `https://vercel.com/cls-projects-d55444a4/cel3-interactive/3DYrjMucvvi9mUWk5SBAUWkZhYsL`.
+- The same commit was rebuilt with production environment variables and deployed successfully: `https://vercel.com/cls-projects-d55444a4/cel3-interactive/BioJ5WPnNBKdzfCrg3e4QuX83rbT`. The requested `https://www.cel3interactive.com/mockups/sayswhatshewants` returns HTTP 200 after the site's existing redirect to the apex domain.
+- The browser sweep passed all 54 route/width combinations both through local Next.js and again on the live production domain, with 18 successful internal link destinations and no broken images, JavaScript errors or horizontal page overflow. Seven existing mockup-directory access tests also passed.
+- ESLint passes for the new mockup, its compiler/test scripts, and the changed configuration. Full `npm run lint` reports **111 errors and 48 warnings in existing code**, outside this client mockup. Its local output is `.tmp/sayswhatshewants-lint.txt`. Generated caches, local worktrees and third-party export runtimes are excluded from linting.
+- Local Windows Turbopack compilation stalled. A webpack diagnostic exposed three existing CSS-module global selectors; these were scoped to their existing `.page` classes. The subsequent webpack diagnostic reached an existing browser import of `node:crypto` through `components/admin/staff/RoleEditor.tsx`. The standard Turbopack production build on Vercel passed, so no unrelated admin refactor was made.
+
 Sources are extracted individually into `.tmp/sayswhatshewants-sources/`; see `docs/sayswhatshewants-source-inventory.md`. The build-time converter removes template loops/conditions and compiles bindings into ordinary DOM creation and explicit state functions. No `.dc.html`, template syntax, React export bundle or DCLogic runtime ships. Input ZIPs are deliberately excluded from this change.
 
 Recompile with `node scripts/build-sayswhatshewants.mjs`. Fonts already copied are reused; remove the relevant generated font folder if replacing a font export.
@@ -63,4 +71,4 @@ Browser verification: install Playwright in your tooling environment, start the 
 
 The mockups directory remains behind its existing access gate and now includes a Char Curry card. All 18 pages have `noindex, nofollow`; Start Here and proposal include Open Graph and Twitter metadata.
 
-The PR is intended for review without merging. The production URL becomes available when this branch is deployed through the existing deployment process; a local passing route does not establish that production is deployed.
+Live: **https://www.cel3interactive.com/mockups/sayswhatshewants**. The committed branch was deployed directly through the existing Vercel project, with production environment variables. **PR #2 remains open and unmerged:** https://github.com/celewis23/cel3-interactive/pull/2.
