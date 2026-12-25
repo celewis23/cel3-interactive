@@ -25,7 +25,9 @@
     "test:annual-statements": "node --test scripts/annual-statements.test.mjs",
     "test:admin-auth": "node --test scripts/admin-password.test.mjs",
     "test:meterwise": "node --test scripts/meterwise-widget.test.mjs",
-    "build:meterwise-android": "node scripts/build-meterwise-android.mjs"
+    "build:meterwise-android": "node scripts/build-meterwise-android.mjs",
+    "build:cel3-android": "node scripts/build-cel3-android.mjs",
+    "test:mobile": "node --test scripts/mobile-device.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",

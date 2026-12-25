@@ -17,12 +17,15 @@ import {
   signManifest,
 } from "./core.mjs";
 import { json, errorResponse, body, headers } from "./admin-api";
+import { ownerDownloadAllowed, ownerDeviceReader } from "./owner-download";
+import { installerMime, isOwnerApplication } from './windows.mjs';
 
 export async function reader(
   req: NextRequest,
   app: HubApp,
   channel = "stable",
 ) {
+  if (isOwnerApplication(app.slug) && app.visibility === "public" && ["available", "beta"].includes(app.status) && channel === "stable" && await ownerDeviceReader(req)) return;
   if (
     app.visibility === "public" &&
     ["available", "beta"].includes(app.status) &&
@@ -132,6 +135,7 @@ export async function publicApi(req: NextRequest, path: string[]) {
     if (!r) throw new HubError("Release not found", 404);
     const app = await findApp(r.application_id);
     if (!app) throw new HubError("Application not found", 404);
+    if (isOwnerApplication(app.slug) && !await ownerDownloadAllowed(req)) throw new HubError("An owner console download access code is required", 403, "download_code_required");
     await reader(req, app, r.channel);
     if (["archived", "discontinued"].includes(app.status))
       throw new HubError("Application unavailable", 404);
@@ -157,7 +161,7 @@ export async function publicApi(req: NextRequest, path: string[]) {
     return new Response(blob.stream, {
       headers: {
         ...headers,
-        "Content-Type": "application/vnd.android.package-archive",
+        "Content-Type": installerMime(app.platform),
         "Content-Disposition": `attachment; filename="${a.filename}"`,
         "Content-Length": String(a.size_bytes),
         "X-Package-SHA256": a.sha256,
@@ -226,6 +230,7 @@ export async function publicApi(req: NextRequest, path: string[]) {
     });
   }
   if (path[2] === "updates" && req.method === "GET") {
+    if (app.platform === 'windows') return windowsUpdates(req, app, channel);
     const q = req.nextUrl.searchParams;
     const query = {
       platform: choice(q.get("platform"), ["android"], "platform"),
@@ -307,6 +312,32 @@ export async function publicApi(req: NextRequest, path: string[]) {
     return json({ accepted: true }, 202);
   }
   throw new HubError("Endpoint not found", 404);
+}
+async function windowsUpdates(req: NextRequest, app: HubApp, channel: string) {
+  const q = req.nextUrl.searchParams;
+  choice(q.get('platform'), ['windows'], 'platform');
+  const version = integer(q.get('versionCode'), 'version code', 1);
+  const build = integer(q.get('osBuild'), 'Windows build', 10240, 1000000);
+  const architecture = choice(q.get('architecture'), ['x64'], 'architecture');
+  const [release] = await sql.query<HubRelease>("SELECT r.*,c.channel FROM hub_releases r JOIN hub_release_channels c ON c.release_id=r.id WHERE r.application_id=$1 AND r.platform='windows' AND r.status='published' AND c.channel=$2 AND r.version_code>$3 AND r.minimum_app_version<=$3 AND r.minimum_windows_build<=$4 AND r.architectures ? $5 ORDER BY r.version_code DESC LIMIT 1", [app.id, channel, version, build, architecture]);
+  if (!release) return json({ schemaVersion: 2, appId: app.slug, platform: 'windows', updateAvailable: false });
+  const [artifact] = await sql.query<Artifact>('SELECT * FROM hub_artifacts WHERE release_id=$1 AND validated=true', [release.id]);
+  if (!artifact || artifact.validation_metadata?.platform !== 'windows') throw new HubError('Validated Windows installer unavailable', 503);
+  const origin = process.env.HUB_PUBLIC_ORIGIN ?? new URL(req.url).origin;
+  if (new URL(origin).protocol !== 'https:') throw new HubError('HTTPS Hub origin required', 503);
+  const payload = {
+    schemaVersion: 2, appId: app.slug, applicationId: app.id, platform: 'windows',
+    issuedAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 900000).toISOString(),
+    release: {
+      id: release.id, versionName: release.version_name, versionCode: Number(release.version_code), packageName: app.package_name,
+      channel, minimumWindowsBuild: release.minimum_windows_build, architectures: release.architectures,
+      releaseNotes: release.release_notes, required: release.required,
+      artifact: { downloadUrl: `${origin}/api/v1/releases/${release.id}/download?channel=${channel}`, sizeBytes: Number(artifact.size_bytes), sha256: artifact.sha256,
+        installerFormat: 'msi', authenticodeStatus: artifact.validation_metadata.authenticodeStatus, signingCertificateSha256: artifact.signing_sha256 },
+    },
+  };
+  return json({ schemaVersion: 2, appId: app.slug, platform: 'windows', updateAvailable: true,
+    signedManifest: signManifest(payload, process.env.HUB_MANIFEST_PRIVATE_KEY, process.env.HUB_MANIFEST_KEY_ID) });
 }
 export async function handlePublic(
   req: NextRequest,

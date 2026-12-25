@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-23T18:07:10.325Z",
+  "checks": [
+    {
+      "slug": "cel3-console",
+      "releaseId": "4e9cd09b-5eb3-4b7e-a220-75e009880c19",
+      "signedDiscovery": "verified",
+      "publicDownloadHash": true,
+      "noNewerCorrect": true,
+      "catalog200": true
+    },
+    {
+      "slug": "cel3-client-portal",
+      "releaseId": "adee63e5-d0f2-4e29-aa55-08952e450b31",
+      "signedDiscovery": "initial version 1; no older compatible build exists",
+      "publicDownloadHash": true,
+      "noNewerCorrect": true,
+      "catalog200": true
+    }
+  ]
+}

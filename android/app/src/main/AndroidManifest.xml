@@ -1,12 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <queries>
         <intent><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="https" /></intent>
     </queries>
     <application android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="false"
-        android:label="CEL3 Backoffice" android:icon="@drawable/ic_console" android:theme="@android:style/Theme.Material.NoActionBar">
+        android:label="${appLabel}" android:icon="@drawable/ic_console" android:theme="@android:style/Theme.Material.NoActionBar">
         <activity android:name=".ConsoleActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -14,11 +15,9 @@
             </intent-filter>
         </activity>
         <activity android:name=".UpdateActivity" android:exported="false" android:configChanges="orientation|screenSize" />
+        <receiver android:name=".UpdateLaterReceiver" android:exported="false" />
         <activity android:name=".OpenBackofficeActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" />
-        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.updates" android:exported="false" android:grantUriPermissions="true">
-            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_paths" />
-        </provider>
-        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize" android:windowSoftInputMode="adjustResize">
+        <activity android:name=".MainActivity" android:enabled="${widgetEnabled}" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -26,7 +25,7 @@
                 <data android:scheme="meterwise" android:host="connect" />
             </intent-filter>
         </activity>
-        <receiver android:name=".MeterwiseWidget" android:exported="false" android:label="Meterwise">
+        <receiver android:name=".MeterwiseWidget" android:enabled="${widgetEnabled}" android:exported="false" android:label="Meterwise">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />

@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-25T02:11:36.765Z",
+  "origin": "https://cel3interactive.com",
+  "ownerRawDownload403": true,
+  "ownerGatePreservesWindows": true,
+  "wrongCodeRejected": true,
+  "correctCodeDownloadVerified": true,
+  "results": [
+    {
+      "slug": "cel3-console-windows",
+      "releaseId": "e8be7e14-d84c-4225-b622-f9e25a557bc5",
+      "sizeBytes": 49160192,
+      "sha256": "d72f71c5f08a37268bc918b9d6e754e7ba71cf09df8084cbdeadc948418fd285",
+      "downloadVerified": true,
+      "currentVersionNoUpdate": true,
+      "screenshots": 0
+    },
+    {
+      "slug": "cel3-client-portal-windows",
+      "releaseId": "64096357-3838-47af-af03-aaa8e4f7fb18",
+      "sizeBytes": 49160192,
+      "sha256": "ae750a87d3c3eeea146d0d8b75cb749f6d98224947e2bc25af2b3cbb846d6f9d",
+      "downloadVerified": true,
+      "currentVersionNoUpdate": true,
+      "screenshots": 3
+    }
+  ]
+}

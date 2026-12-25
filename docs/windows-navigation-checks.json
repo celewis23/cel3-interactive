@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-25T02:25:43.430Z",
+  "origin": "https://cel3interactive.com",
+  "results": [
+    {
+      "width": 390,
+      "windowsNavigation": true,
+      "platformSelector": true,
+      "newReleasesPreservesWindows": true,
+      "recentlyUpdatedPreservesWindows": true,
+      "formSortPreservesWindows": true,
+      "windowsOnlyListings": 2,
+      "noOverflow": true,
+      "themeLogoVisible": true
+    },
+    {
+      "width": 1440,
+      "windowsNavigation": true,
+      "platformSelector": true,
+      "newReleasesPreservesWindows": true,
+      "recentlyUpdatedPreservesWindows": true,
+      "formSortPreservesWindows": true,
+      "windowsOnlyListings": 2,
+      "noOverflow": true,
+      "themeLogoVisible": true
+    }
+  ]
+}

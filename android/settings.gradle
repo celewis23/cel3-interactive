@@ -2,3 +2,7 @@ pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal()
 dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
 rootProject.name = 'Meterwise'
 include ':app'
+include ':client'
+project(':client').projectDir = file('client')
+include ':cel3-updates'
+project(':cel3-updates').projectDir = file('../packages/cel3-update-sdk/library')

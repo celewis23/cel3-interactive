@@ -6,6 +6,7 @@ import { randomBytes, generateKeyPairSync } from "node:crypto";
 import ts from "typescript";
 import { PGlite } from "@electric-sql/pglite";
 import * as core from "../lib/app-hub/core.mjs";
+import * as windows from "../lib/app-hub/windows.mjs";
 import { parseApkMetadata } from "./app-hub/apk-validation.mjs";
 const require = createRequire(import.meta.url);
 const { NextRequest } = require("next/server");
@@ -19,7 +20,7 @@ function load(file, deps = {}) {
   }).outputText;
   const m = { exports: {} };
   new Function("require", "module", "exports", source)(
-    (name) => (Object.hasOwn(deps, name) ? deps[name] : require(name)),
+    (name) => name === './windows.mjs' ? windows : (Object.hasOwn(deps, name) ? deps[name] : require(name)),
     m,
     m.exports,
   );
@@ -117,6 +118,7 @@ test("package validation rejects untrusted identity, checksum, size, version and
 test("actual PostgreSQL schema and HTTP lifecycle (test-only storage and validator report)", async (t) => {
   const db = new PGlite();
   await db.exec(readFileSync("db/migrations/023_app_hub.sql", "utf8"));
+  await db.exec(readFileSync("db/migrations/024_app_hub_windows.sql", "utf8"));
   await db.exec(
     'CREATE TABLE app_documents(id text PRIMARY KEY,document jsonb NOT NULL); INSERT INTO app_documents VALUES(\'other-staff\',\'{"_type":"staffMember","status":"active"}\'),(\'developer-staff\',\'{"_type":"staffMember","status":"active"}\')',
   );
@@ -178,6 +180,10 @@ test("actual PostgreSQL schema and HTTP lifecycle (test-only storage and validat
     "@vercel/blob": blobs,
   });
   const pub = load("lib/app-hub/public-api.ts", {
+    "./owner-download": load("lib/app-hub/owner-download.ts", {
+      "./core.mjs": core, "./db": adapter,
+      "@/lib/mobile/devices": { restoreDevice: async () => null },
+    }),
     "./core.mjs": core,
     "./db": adapter,
     "./auth": auth,
@@ -890,5 +896,39 @@ test("actual PostgreSQL schema and HTTP lifecycle (test-only storage and validat
       );
     },
   );
+  await t.test('Windows MSI lifecycle uses an independent platform claim and signed schema 2', async () => {
+    const created = await call('apps','POST',{slug:'windows-test',name:'Windows test',platform:'windows',package_name:'com.cel3.portal.windows',visibility:'internal',status:'draft'});
+    assert.equal(created.status,201); const win = await created.json();
+    const reserved = await call(`apps/${win.id}/releases`,'POST',{version_name:'2.0.0',version_code:2,channel:'internal',release_notes:['Windows fixture']});
+    assert.equal(reserved.status,201); const release = await reserved.json();
+    assert.equal(release.platform,'windows');
+    assert.equal((await call(`releases/${release.id}/upload`,'POST',{filename:'wrong.apk',size_bytes:10})).status,400);
+    const upload = await call(`releases/${release.id}/upload`,'POST',{filename:'portal.msi',size_bytes:10});
+    assert.equal(upload.status,201);
+    assert.equal((await call(`releases/${release.id}/finalize`,'POST',{})).status,200);
+    assert.equal((await (await call('worker/claim','POST',{},worker)).json()).job,null);
+    const claim = (await (await call('worker/claim','POST',{platforms:['windows']},worker)).json()).job;
+    assert.equal(claim.application.platform,'windows');
+    const report = {platform:'windows',installerFormat:'msi',publisherProtection:'hub_manifest',payloadVerified:true,buildConfiguration:'Release',packageName:win.package_name,versionName:'2.0.0',versionCode:2,sizeBytes:10,sha256:'d'.repeat(64),architectures:['x64'],minimumWindowsBuild:19041,authenticodeStatus:'unsigned',signatureVerified:false,signingCertificateSha256:null,upgradeCode:'{72816373-DC23-4B6C-AB72-612033C6B637}'};
+    const expected={package_name:win.package_name,version_name:'2.0.0',version_code:2,size_bytes:10,signers:[]};
+    for(const patch of [{platform:'android'},{payloadVerified:false},{architectures:['arm64']},{authenticodeStatus:'invalid'},{signatureVerified:true},{packageName:'other'},{versionCode:3}]) assert.throws(()=>windows.assertWindowsValidation({...report,...patch},expected));
+    assert.throws(()=>windows.assertWindowsValidation(report,{...expected,signers:['a'.repeat(64)]}));
+    const result=await call(`worker/${claim.id}/result`,'POST',report,worker,{'x-hub-claim':claim.claimToken});
+    assert.equal(result.status,200); assert.equal((await result.json()).passed,true);
+    assert.equal((await call(`releases/${release.id}/approve`,'POST',{})).status,200);
+    assert.equal((await call(`releases/${release.id}/publish`,'POST',{})).status,200);
+    assert.equal((await call(`releases/${release.id}/promote`,'POST',{channel:'stable'})).status,200);
+    await call(`apps/${win.id}`,'PATCH',{visibility:'public',status:'beta'});
+    const path=`apps/${win.slug}/updates?platform=windows&versionCode=1&channel=stable&osBuild=26200&architecture=x64`;
+    const response=await publicCall(path); assert.equal(response.status,200);
+    const data=await response.json(); assert.equal(data.schemaVersion,2); assert.equal(data.updateAvailable,true);
+    assert.equal(core.verifyManifest(data.signedManifest,pair.publicKey.export({type:'spki',format:'pem'})),true);
+    const payload=JSON.parse(Buffer.from(data.signedManifest.payload,'base64'));
+    assert.equal(payload.release.artifact.authenticodeStatus,'unsigned'); assert.equal(payload.release.packageName,win.package_name);
+    assert.equal((await (await publicCall(path.replace('osBuild=26200','osBuild=18362'))).json()).updateAvailable,false);
+    assert.equal((await (await publicCall(path.replace('versionCode=1','versionCode=2'))).json()).updateAvailable,false);
+    assert.equal((await publicCall(path.replace('architecture=x64','architecture=arm64'))).status,400);
+    assert.equal((await publicCall(`releases/${release.id}/download`)).headers.get('content-type'),'application/x-msi');
+  });
   await db.close();
 });

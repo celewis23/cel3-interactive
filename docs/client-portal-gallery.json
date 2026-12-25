@@ -1,0 +1,67 @@
+{
+  "capturedAt": "2026-12-23T22:14:54.196Z",
+  "source": "Actual PortalShell and dashboard/projects/invoices React components rendered with synthetic fixtures; no client accounts or records accessed.",
+  "screenshots": [
+    {
+      "screen": "dashboard",
+      "path": "artifacts\\client-portal-gallery\\dashboard.png",
+      "width": 780,
+      "height": 1690,
+      "sampleData": true,
+      "url": "https://cel3interactive.com/api/v1/apps/a91dea96-9490-488a-af87-c10e211079d5/media/777e6b9b-c057-455f-bf32-14d055d9d6a9",
+      "mediaId": "777e6b9b-c057-455f-bf32-14d055d9d6a9"
+    },
+    {
+      "screen": "projects",
+      "path": "artifacts\\client-portal-gallery\\projects.png",
+      "width": 780,
+      "height": 1690,
+      "sampleData": true,
+      "url": "https://cel3interactive.com/api/v1/apps/a91dea96-9490-488a-af87-c10e211079d5/media/31350159-9b6e-4d24-af1c-7c75b877bfc1",
+      "mediaId": "31350159-9b6e-4d24-af1c-7c75b877bfc1"
+    },
+    {
+      "screen": "invoices",
+      "path": "artifacts\\client-portal-gallery\\invoices.png",
+      "width": 780,
+      "height": 1690,
+      "sampleData": true,
+      "url": "https://cel3interactive.com/api/v1/apps/a91dea96-9490-488a-af87-c10e211079d5/media/552a5afd-b9d5-49da-b74b-00fa74efb68d",
+      "mediaId": "552a5afd-b9d5-49da-b74b-00fa74efb68d"
+    }
+  ],
+  "browserChecks": [
+    {
+      "slug": "cel3-client-portal",
+      "width": 390,
+      "screenshots": 3,
+      "imagesLoaded": true,
+      "fullscreen": true,
+      "noOverflow": true
+    },
+    {
+      "slug": "cel3-client-portal-pwa",
+      "width": 390,
+      "screenshots": 3,
+      "imagesLoaded": true,
+      "fullscreen": true,
+      "noOverflow": true
+    },
+    {
+      "slug": "cel3-client-portal",
+      "width": 1440,
+      "screenshots": 3,
+      "imagesLoaded": true,
+      "fullscreen": true,
+      "noOverflow": true
+    },
+    {
+      "slug": "cel3-client-portal-pwa",
+      "width": 1440,
+      "screenshots": 3,
+      "imagesLoaded": true,
+      "fullscreen": true,
+      "noOverflow": true
+    }
+  ]
+}

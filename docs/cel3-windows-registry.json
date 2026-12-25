@@ -1,0 +1,67 @@
+{
+  "createdAt": "2026-12-25T02:05:17.299Z",
+  "applications": [
+    {
+      "id": "e4156ecd-eb69-4a16-ba60-87d128e426b7",
+      "organization_id": "8aa1330a-3c85-4f85-9172-dbebfb08a63c",
+      "slug": "cel3-console-windows",
+      "name": "CEL3 Owner Console · Windows",
+      "subtitle": "Native Windows x64 app · MSI installer",
+      "description": "The CEL3 Interactive owner backoffice: client messages, requests, projects, bookings, billing and Meterwise. Native Windows desktop app with persistent device sign-in, optional tray alerts and user-confirmed in-app updates. Windows 10 build 19041 or newer, x64; Microsoft Edge WebView2 Runtime required. Initial beta MSI is unsigned (unknown Windows publisher). In-app updates verify the CEL3 Hub signature and installer checksum. Mac downloads are deferred.",
+      "publisher": "CEL3 Interactive",
+      "category": "Business",
+      "platform": "windows",
+      "visibility": "public",
+      "status": "beta",
+      "launch_url": "https://cel3interactive.com/admin",
+      "support_url": null,
+      "privacy_url": null,
+      "documentation_url": null,
+      "icon_url": "https://cel3interactive.com/icon-192.png",
+      "features": [
+        "Native Windows EXE installed by MSI",
+        "Saved device sign-in across updates",
+        "Verified in-app updates: install now or later",
+        "Optional alerts while running in the notification area"
+      ],
+      "screenshots": [],
+      "video_url": null,
+      "package_name": "com.cel3.console.windows",
+      "created_at": "2026-12-25T02:05:17.396Z",
+      "updated_at": "2026-12-25T02:05:17.396Z"
+    },
+    {
+      "id": "6af28d2a-fa2f-44d8-82eb-4b3c20ae34a5",
+      "organization_id": "8aa1330a-3c85-4f85-9172-dbebfb08a63c",
+      "slug": "cel3-client-portal-windows",
+      "name": "CEL3 Client Portal · Windows",
+      "subtitle": "Native Windows x64 app · MSI installer",
+      "description": "Your CEL3 Interactive client app: messages, requests, projects, documents and billing. Native Windows desktop app with persistent device sign-in, optional tray alerts and user-confirmed in-app updates. Windows 10 build 19041 or newer, x64; Microsoft Edge WebView2 Runtime required. Initial beta MSI is unsigned (unknown Windows publisher). In-app updates verify the CEL3 Hub signature and installer checksum. Mac downloads are deferred.",
+      "publisher": "CEL3 Interactive",
+      "category": "Business",
+      "platform": "windows",
+      "visibility": "public",
+      "status": "beta",
+      "launch_url": "https://cel3interactive.com/portal",
+      "support_url": null,
+      "privacy_url": null,
+      "documentation_url": null,
+      "icon_url": "https://cel3interactive.com/icon-192.png",
+      "features": [
+        "Native Windows EXE installed by MSI",
+        "Saved device sign-in across updates",
+        "Verified in-app updates: install now or later",
+        "Optional alerts while running in the notification area"
+      ],
+      "screenshots": [
+        "https://cel3interactive.com/api/v1/apps/a91dea96-9490-488a-af87-c10e211079d5/media/777e6b9b-c057-455f-bf32-14d055d9d6a9",
+        "https://cel3interactive.com/api/v1/apps/a91dea96-9490-488a-af87-c10e211079d5/media/31350159-9b6e-4d24-af1c-7c75b877bfc1",
+        "https://cel3interactive.com/api/v1/apps/a91dea96-9490-488a-af87-c10e211079d5/media/552a5afd-b9d5-49da-b74b-00fa74efb68d"
+      ],
+      "video_url": null,
+      "package_name": "com.cel3.portal.windows",
+      "created_at": "2026-12-25T02:05:17.519Z",
+      "updated_at": "2026-12-25T02:05:17.519Z"
+    }
+  ]
+}

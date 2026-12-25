@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { access } from "fs/promises";
-import path from "path";
+import { sql } from "@/lib/app-hub/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function MeterwiseAndroidPage() {
-  const available = await access(path.join(process.cwd(), "public/downloads/meterwise.apk")).then(() => true, () => false);
+  const available = (await sql.query("SELECT 1 FROM hub_releases r JOIN hub_applications p ON p.id=r.application_id JOIN hub_release_channels c ON c.release_id=r.id WHERE p.slug='cel3-console' AND r.status='published' AND c.channel='stable' LIMIT 1")).length > 0;
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12">
       <Link href="/admin/meterwise" className="text-sm text-sky-300 hover:text-sky-200">← Meterwise dashboard</Link>

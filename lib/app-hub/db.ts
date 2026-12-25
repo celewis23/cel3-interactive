@@ -10,7 +10,7 @@ export type HubApp = {
   description: string;
   publisher: string;
   category: string;
-  platform: "android" | "web";
+  platform: "android" | "web" | "windows";
   visibility: string;
   status: string;
   package_name: string | null;
@@ -35,6 +35,7 @@ export type HubRelease = {
   status: string;
   release_notes: string[];
   minimum_sdk: number;
+  minimum_windows_build?: number | null;
   minimum_app_version: number;
   architectures: string[];
   required: boolean;
@@ -53,6 +54,7 @@ export type Artifact = {
   package_name: string;
   storage_url: string;
   validated: boolean;
+  validation_metadata?: Record<string, unknown>;
 };
 export async function transaction<T>(
   actor: string,

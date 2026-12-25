@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-25T02:11:55.970Z",
+  "origin": "https://cel3interactive.com",
+  "results": [
+    {
+      "slug": "cel3-console-windows",
+      "width": 390,
+      "downloadLink": true,
+      "themeLogoVisible": true,
+      "noOverflow": true,
+      "gallery": false
+    },
+    {
+      "slug": "cel3-client-portal-windows",
+      "width": 390,
+      "downloadLink": true,
+      "themeLogoVisible": true,
+      "noOverflow": true,
+      "gallery": true
+    },
+    {
+      "slug": "cel3-console-windows",
+      "width": 1440,
+      "downloadLink": true,
+      "themeLogoVisible": true,
+      "noOverflow": true,
+      "gallery": false
+    },
+    {
+      "slug": "cel3-client-portal-windows",
+      "width": 1440,
+      "downloadLink": true,
+      "themeLogoVisible": true,
+      "noOverflow": true,
+      "gallery": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "origin": "https://cel3interactive.com",
+  "createdAt": "2026-12-25T02:08:13.068Z",
+  "releases": [
+    {
+      "slug": "cel3-console-windows",
+      "id": "e8be7e14-d84c-4225-b622-f9e25a557bc5",
+      "status": "published",
+      "channels": [
+        "internal",
+        "stable"
+      ],
+      "validation": {
+        "status": "passed",
+        "result": {
+          "sha256": "d72f71c5f08a37268bc918b9d6e754e7ba71cf09df8084cbdeadc948418fd285",
+          "platform": "windows",
+          "sizeBytes": 49160192,
+          "packageName": "com.cel3.console.windows",
+          "upgradeCode": "{C1294A36-FA93-4211-A518-539F5A094C17}",
+          "versionCode": 1,
+          "versionName": "1.0.0",
+          "architectures": [
+            "x64"
+          ],
+          "payloadSha256": "d930261275abf3d5ef601ecc257fa83dee70910cdc3d107ff591d521e7d1debf",
+          "installerFormat": "msi",
+          "payloadVerified": true,
+          "signatureVerified": false,
+          "authenticodeStatus": "unsigned",
+          "buildConfiguration": "Release",
+          "minimumWindowsBuild": 19041,
+          "publisherProtection": "hub_manifest",
+          "signingCertificateSha256": null
+        },
+        "completed_at": "2026-12-25T02:09:05.328Z"
+      }
+    },
+    {
+      "slug": "cel3-client-portal-windows",
+      "id": "64096357-3838-47af-af03-aaa8e4f7fb18",
+      "status": "published",
+      "channels": [
+        "internal",
+        "stable"
+      ],
+      "validation": {
+        "status": "passed",
+        "result": {
+          "sha256": "ae750a87d3c3eeea146d0d8b75cb749f6d98224947e2bc25af2b3cbb846d6f9d",
+          "platform": "windows",
+          "sizeBytes": 49160192,
+          "packageName": "com.cel3.portal.windows",
+          "upgradeCode": "{72816373-DC23-4B6C-AB72-612033C6B637}",
+          "versionCode": 1,
+          "versionName": "1.0.0",
+          "architectures": [
+            "x64"
+          ],
+          "payloadSha256": "59b2d9cfc78429beaac8b39cf313ac1f06aab00deedbaeb0f7efd10dfd7290f5",
+          "installerFormat": "msi",
+          "payloadVerified": true,
+          "signatureVerified": false,
+          "authenticodeStatus": "unsigned",
+          "buildConfiguration": "Release",
+          "minimumWindowsBuild": 19041,
+          "publisherProtection": "hub_manifest",
+          "signingCertificateSha256": null
+        },
+        "completed_at": "2026-12-25T02:09:19.395Z"
+      }
+    }
+  ],
+  "publishedAt": "2026-12-25T02:09:42.469Z",
+  "acceptance": "MSI payload/PE metadata/checksum validation, native cryptographic/storage tests, Windows Installer administrative extraction and isolated native live login-page startup. Interactive account login, message delivery, full install/upgrade/uninstall lifecycle remain device acceptance checks."
+}

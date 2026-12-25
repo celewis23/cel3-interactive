@@ -1,12 +1,11 @@
-import { access, readFile } from "fs/promises";
-import path from "path";
 import Link from "next/link";
+import { sql } from "@/lib/app-hub/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function AndroidConsolePage() {
-  const available = await access(path.join(process.cwd(), "public/downloads/meterwise.apk")).then(() => true, () => false);
-  const release = await readFile(path.join(process.cwd(), "public/downloads/meterwise-release.json"), "utf8").then(text => JSON.parse(text) as { versionName: string }, () => null);
+  const [release] = await sql.query<{ versionName: string }>("SELECT r.version_name AS \"versionName\" FROM hub_releases r JOIN hub_applications p ON p.id=r.application_id JOIN hub_release_channels c ON c.release_id=r.id WHERE p.slug='cel3-console' AND r.status='published' AND c.channel='stable' ORDER BY r.version_code DESC LIMIT 1");
+  const available = Boolean(release);
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 pb-12">
       <Link href="/admin" className="text-sm text-sky-300">← Backoffice</Link>

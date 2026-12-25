@@ -1,0 +1,11 @@
+# Desktop boundary
+
+Windows x64 now has a first-party C#/.NET WinForms/WebView2 host in `desktop/windows`, native EXEs and per-user MSI installers. Build with `desktop/windows/build.ps1`; preserve each application's fixed UpgradeCode and separate LocalAppData profile. Explicit uninstall revokes/clears saved native credentials; major upgrades skip cleanup. Existing Android schemaVersion 1 is unchanged.
+
+The Windows registry platform is `windows`; MSI uploads use the normal reserved upload/finalize/worker/approve/publish/promote workflow. Set `HUB_PLATFORM=windows`, `HUB_MSI_PATH` for the publisher pipeline and `HUB_VALIDATOR_PLATFORM=windows` for the separate Windows worker. Existing workers claim Android only by default. The MSI parser runs with a sanitized environment, inspects MSI tables without running installer actions, extracts the cabinet and checks actual PE identity/version/hash. Initial unsigned Windows beta packages are explicitly labeled unsigned; do not claim Authenticode verification or register invented certificates. Registered Windows signer identities require matching valid Authenticode reports.
+
+Windows discovery uses `/api/v1/apps/{slug}/updates?platform=windows&channel=stable&versionCode=1&osBuild=26200&architecture=x64` and signed schemaVersion 2. The native client pins the existing Hub Ed25519 publisher key, verifies scope, expiry, compatibility and MSI size/hash, rechecks release availability before user-confirmed installation, and preserves data. Optional actual Authenticode verification is additional protection. New key/OS signer rotations require explicit review. No alternate registry or unsigned manifest protocol is allowed.
+
+Owner Windows downloads use the existing owner code gate, including raw release downloads; authenticated owner device credentials allow updates. Product logins use the existing revocable native device endpoint, protected locally by Windows DPAPI. Alerts poll only while running, including the tray. Mac native SDK/distribution remains unsupported/deferred; Apple devices use the PWA.
+
+Distinguish native cryptographic/storage tests, read-only MSI extraction and browser tests from real Windows install/upgrade/uninstall acceptance. Do not claim end-to-end data preservation from an installer launch or table inspection.

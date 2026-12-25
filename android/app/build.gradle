@@ -13,8 +13,13 @@ android {
         applicationId 'com.cel3.meterwise'
         minSdk 26
         targetSdk 35
-        versionCode 4
-        versionName '1.2.0'
+        versionCode 6
+        versionName '1.3.1'
+        missingDimensionStrategy 'distribution', 'direct'
+        buildConfigField 'String', 'APP_KIND', '"owner"'
+        buildConfigField 'String', 'START_PATH', '"/admin"'
+        buildConfigField 'String', 'HUB_SLUG', '"cel3-console"'
+        manifestPlaceholders = [appLabel: 'CEL3 Backoffice', widgetEnabled: 'true']
         buildConfigField 'String', 'BACKOFFICE_URL', '"' + backoffice + '"'
     }
     buildFeatures { buildConfig true }
@@ -33,6 +38,7 @@ android {
 }
 
 dependencies {
+    implementation project(':cel3-updates')
     implementation 'androidx.work:work-runtime:2.9.1'
     implementation 'androidx.core:core:1.13.1'
     testImplementation 'junit:junit:4.13.2'

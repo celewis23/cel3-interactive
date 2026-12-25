@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { head, get } from "@vercel/blob";
 import sharp from "sharp";
 import { authenticate, authorizeApp, rateLimit } from "./auth";
+import { installerMime } from './windows.mjs';
 import {
   sql,
   transaction,
@@ -62,7 +63,7 @@ function strings(value: unknown, max = 50): string[] {
 function applicationInput(b: Record<string, unknown>) {
   const slug = text(b.slug, "slug", 80);
   if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new HubError("Invalid slug");
-  const platform = choice(b.platform, ["android", "web"], "platform");
+  const platform = choice(b.platform, ["android", "web", "windows"], "platform");
   const packageName = b.package_name
     ? text(b.package_name, "package name", 200)
     : null;
@@ -400,9 +401,9 @@ export async function adminApi(
     appHint &&
     method === "POST"
   ) {
-    if (appHint.platform !== "android" || !appHint.package_name)
+    if (!["android", "windows"].includes(appHint.platform) || !appHint.package_name)
       throw new HubError(
-        "Register the actual Android package identity first",
+        "Register the actual native application identity first",
         409,
       );
     const b = await body(req);
@@ -411,8 +412,8 @@ export async function adminApi(
       throw new HubError("Channel forbidden", 403);
     const result = await transaction<HubRelease>(p.actor, [
       {
-        query: `INSERT INTO hub_releases(application_id,version_name,version_code,channel,release_notes,required,minimum_app_version,created_by)
-      VALUES($1,$2,$3,$4,$5::jsonb,$6,$7,$8) RETURNING *`,
+        query: `INSERT INTO hub_releases(application_id,version_name,version_code,channel,release_notes,required,minimum_app_version,created_by,platform)
+      VALUES($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9) RETURNING *`,
         params: [
           appHint.id,
           text(b.version_name, "version name", 100),
@@ -422,6 +423,7 @@ export async function adminApi(
           b.required === true,
           integer(b.minimum_app_version ?? 0, "minimum app version"),
           p.actor,
+          appHint.platform,
         ],
       },
     ]);
@@ -489,9 +491,9 @@ export async function adminApi(
       )[0];
       if (old) return json({ artifact: old, uploadUrl: "/api/app-hub/upload" });
       const filename = text(b.filename, "filename", 180);
-      if (!/^[a-zA-Z0-9._-]+\.apk$/i.test(filename))
+      if (!(app.platform === 'windows' ? /^[a-zA-Z0-9._-]+\.msi$/i : /^[a-zA-Z0-9._-]+\.apk$/i).test(filename))
         throw new HubError(
-          "Use an APK filename containing only letters, numbers, dots, underscores and hyphens",
+          "Use the platform's installer extension and a filename containing only letters, numbers, dots, underscores and hyphens",
         );
       const result = await transaction<Artifact>(p.actor, [
         {
@@ -676,6 +678,9 @@ async function workerApi(req: NextRequest, path: string[]) {
   const p = await authenticate(req, "worker");
   await rateLimit(req, 60);
   if (path[1] === "claim" && req.method === "POST") {
+    const input = await body(req);
+    const platforms = strings(input.platforms ?? ['android']);
+    if (!platforms.length || platforms.some(platform => !['android','windows'].includes(platform))) throw new HubError('Invalid validator platforms');
     const token = randomBytes(32).toString("hex");
     const result = await transaction<{ id: string; release_id: string }>(
       p.actor,
@@ -683,8 +688,8 @@ async function workerApi(req: NextRequest, path: string[]) {
         {
           query: `UPDATE hub_validation_jobs SET status='running',claimed_by=$2,claim_token_hash=$3,lease_until=now()+interval '10 minutes'
       WHERE id=(SELECT j.id FROM hub_validation_jobs j JOIN hub_releases r ON r.id=j.release_id JOIN hub_applications a ON a.id=r.application_id
-      WHERE a.organization_id=$1 AND (j.status='pending' OR (j.status='running' AND j.lease_until<now())) ORDER BY j.created_at FOR UPDATE OF j SKIP LOCKED LIMIT 1) RETURNING id,release_id`,
-          params: [p.organizationId, p.keyId, digest(token)],
+      WHERE a.organization_id=$1 AND r.platform=ANY($4::text[]) AND (j.status='pending' OR (j.status='running' AND j.lease_until<now())) ORDER BY j.created_at FOR UPDATE OF j SKIP LOCKED LIMIT 1) RETURNING id,release_id`,
+          params: [p.organizationId, p.keyId, digest(token), platforms],
         },
       ],
     );
@@ -709,7 +714,7 @@ async function workerApi(req: NextRequest, path: string[]) {
         id: job.id,
         claimToken: token,
         release: r,
-        application: { id: app.id, package_name: app.package_name },
+        application: { id: app.id, package_name: app.package_name, platform: app.platform },
         sizeBytes: a.size_bytes,
       },
     });
@@ -745,7 +750,7 @@ async function workerApi(req: NextRequest, path: string[]) {
     return new Response(blob.stream, {
       headers: {
         ...headers,
-        "Content-Type": "application/vnd.android.package-archive",
+        "Content-Type": installerMime(app.platform),
         "Content-Length": String(a.size_bytes),
       },
     });
@@ -780,21 +785,23 @@ async function workerApi(req: NextRequest, path: string[]) {
         ? [
             {
               query:
-                "UPDATE hub_artifacts SET sha256=$2,signing_sha256=$3,package_name=$4,validated=true WHERE id=$1",
+            "UPDATE hub_artifacts SET sha256=$2,signing_sha256=$3,package_name=$4,validated=true,validation_metadata=$5::jsonb WHERE id=$1",
               params: [
                 a.id,
                 report.sha256,
-                fingerprint(report.signingCertificateSha256),
+                r.platform === 'windows' && report.authenticodeStatus === 'unsigned' ? null : fingerprint(report.signingCertificateSha256),
                 report.packageName,
+                JSON.stringify(r.platform === 'windows' ? report : {}),
               ],
             },
             {
               query:
-                "UPDATE hub_releases SET minimum_sdk=$2,architectures=$3::jsonb WHERE id=$1",
+                "UPDATE hub_releases SET minimum_sdk=$2,architectures=$3::jsonb,minimum_windows_build=$4 WHERE id=$1",
               params: [
                 r.id,
-                report.minimumSdkVersion,
+                r.platform === 'windows' ? null : report.minimumSdkVersion,
                 JSON.stringify(report.architectures),
+                r.platform === 'windows' ? report.minimumWindowsBuild : null,
               ],
             },
           ]

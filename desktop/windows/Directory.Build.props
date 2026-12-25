@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <DesktopVersionCode>1</DesktopVersionCode>
+    <FileVersion>$(Version).$(DesktopVersionCode)</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>CEL3 Interactive</Company>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)app.manifest</ApplicationManifest>
+  </PropertyGroup>
+</Project>

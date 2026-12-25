@@ -5,7 +5,8 @@ import { put } from "@vercel/blob/client";
 const origin = process.env.HUB_PUBLIC_ORIGIN,
   key = process.env.HUB_PUBLISHER_KEY,
   appId = process.env.HUB_APPLICATION_ID;
-const filename = process.env.HUB_APK_PATH;
+const windows = process.env.HUB_PLATFORM === 'windows';
+const filename = windows ? process.env.HUB_MSI_PATH : process.env.HUB_APK_PATH;
 if (!origin || !key || !appId || !filename)
   throw new Error(
     "Missing HUB_PUBLIC_ORIGIN, HUB_PUBLISHER_KEY, HUB_APPLICATION_ID or HUB_APK_PATH",
@@ -54,7 +55,7 @@ await put(artifact.pathname, readFileSync(filename), {
   access: "private",
   token: token.clientToken,
   multipart: true,
-  contentType: "application/vnd.android.package-archive",
+  contentType: windows ? "application/octet-stream" : "application/vnd.android.package-archive",
 });
 await api(`releases/${release.id}/finalize`, {});
 console.log(

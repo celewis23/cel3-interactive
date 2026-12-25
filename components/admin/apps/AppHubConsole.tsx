@@ -208,12 +208,12 @@ export default function AppHubConsole() {
           access: "private",
           handleUploadUrl: reservation.uploadUrl,
           multipart: true,
-          contentType: "application/vnd.android.package-archive",
+          contentType: detail?.application.platform === "windows" ? "application/octet-stream" : "application/vnd.android.package-archive",
           abortSignal: abort.current.signal,
           onUploadProgress: (p) => setProgress(p.percentage),
         });
         await api(`releases/${release.id}/finalize`, "POST", {});
-        setMessage("Upload complete. Queued for independent APK validation.");
+        setMessage("Upload complete. Queued for independent package validation.");
       } finally {
         setProgress(null);
         abort.current = null;
@@ -388,6 +388,7 @@ export default function AppHubConsole() {
                   defaultValue={editing.platform}
                 >
                   <option value="android">Android APK</option>
+                  <option value="windows">Windows MSI</option>
                   <option value="web">Web application</option>
                 </select>
               </Field>
@@ -567,8 +568,7 @@ export default function AppHubConsole() {
                   Register trusted signing certificate
                 </h2>
                 <p className="mt-2 text-sm text-white/50">
-                  Use the SHA-256 fingerprint from your actual production APK.
-                  New certificates require explicit trust review.
+                  {detail.application.platform === "windows" ? "Windows beta installers may be unsigned; do not register an invented certificate. Register a real Authenticode certificate only when signed installers are available." : "Use the SHA-256 fingerprint from your actual production APK. New certificates require explicit trust review."}
                 </p>
                 <form
                   className="mt-4 flex flex-wrap gap-2"
@@ -603,7 +603,7 @@ export default function AppHubConsole() {
                   </p>
                 ))}
               </div>
-              {detail.application.platform === "android" && (
+              {(detail.application.platform === "android" || detail.application.platform === "windows") && (
                 <form
                   className={`${panel} grid gap-4 md:grid-cols-3`}
                   onSubmit={createRelease}
@@ -678,7 +678,7 @@ export default function AppHubConsole() {
               {progress !== null && (
                 <div className={panel} role="status">
                   <div className="flex justify-between">
-                    <p>Uploading APK · {Math.round(progress)}%</p>
+                    <p>Uploading package · {Math.round(progress)}%</p>
                     <button
                       className={secondary}
                       onClick={() => abort.current?.abort()}
@@ -712,12 +712,12 @@ export default function AppHubConsole() {
                       {["draft", "uploading"].includes(r.status) && (
                         <label className={`${secondary} cursor-pointer`}>
                           <UploadCloud size={16} />
-                          Upload APK
+                          Upload {detail.application.platform === "windows" ? "MSI" : "APK"}
                           <input
-                            aria-label={`Upload APK for ${r.version_name}`}
+                            aria-label={`Upload package for ${r.version_name}`}
                             className="hidden"
                             type="file"
-                            accept=".apk"
+                            accept={detail.application.platform === "windows" ? ".msi" : ".apk"}
                             disabled={busy}
                             onChange={(e) => {
                               const f = e.target.files?.[0];

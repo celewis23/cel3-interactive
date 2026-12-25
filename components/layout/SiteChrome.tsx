@@ -27,7 +27,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <MotionProvider>
-      <div className="min-h-screen bg-black text-white">
+      <div className="site-chrome min-h-screen bg-black text-white">
         <NavBar />
         {children}
         <Footer />

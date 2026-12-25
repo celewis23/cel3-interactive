@@ -1,0 +1,34 @@
+{
+  "registeredAt": "2026-12-23T17:46:47.412Z",
+  "origin": "https://cel3interactive.com",
+  "applications": [
+    {
+      "id": "a91dea96-9490-488a-af87-c10e211079d5",
+      "slug": "cel3-client-portal",
+      "platform": "android",
+      "visibility": "public",
+      "status": "beta"
+    },
+    {
+      "id": "2d401c43-456a-47da-a619-d42b5035e4d6",
+      "slug": "cel3-client-portal-pwa",
+      "platform": "web",
+      "visibility": "public",
+      "status": "available"
+    },
+    {
+      "id": "76016396-671f-42b3-8f71-558206174b12",
+      "slug": "cel3-console",
+      "platform": "android",
+      "visibility": "public",
+      "status": "beta"
+    },
+    {
+      "id": "2776c65c-1856-4b74-b8bc-882b90d3c602",
+      "slug": "cel3-console-pwa",
+      "platform": "web",
+      "visibility": "public",
+      "status": "available"
+    }
+  ]
+}

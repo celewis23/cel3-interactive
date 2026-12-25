@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "CEL3 App Hub API",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Private responses are never cached. Cookie-authenticated mutations require an exact same-origin Origin header. Bearer credentials must be scoped to the requested organization, application, action and channel. App Hub administrative paths are separate from the versioned client API."
   },
   "servers": [
@@ -102,7 +102,8 @@
             "schema": {
               "type": "string",
               "enum": [
-                "android"
+                "android",
+                "windows"
               ]
             }
           },
@@ -141,11 +142,12 @@
           {
             "name": "sdkVersion",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "integer",
               "minimum": 1
-            }
+            },
+            "description": "Required for Android only."
           },
           {
             "name": "architecture",
@@ -158,8 +160,20 @@
                 "armeabi-v7a",
                 "x86",
                 "x86_64",
-                "armeabi"
+                "armeabi",
+                "x64"
               ]
+            }
+          },
+          {
+            "name": "osBuild",
+            "in": "query",
+            "required": false,
+            "description": "Required for Windows only.",
+            "schema": {
+              "type": "integer",
+              "minimum": 10240,
+              "maximum": 1000000
             }
           }
         ],
@@ -169,7 +183,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UpdateResponse"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/UpdateResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WindowsUpdateResponse"
+                    }
+                  ]
                 }
               }
             }
@@ -202,7 +223,8 @@
           "503": {
             "description": "Missing infrastructure configuration or service unavailable"
           }
-        }
+        },
+        "description": "Android retains schemaVersion 1 and requires sdkVersion plus an Android ABI. Windows uses schemaVersion 2 and requires osBuild plus architecture=x64. Its signed envelope contains appId, platform=windows, issuedAt, expiresAt (15 minutes), and release identity/version/channel/minimumWindowsBuild/architectures/releaseNotes/required and artifact downloadUrl/sizeBytes/sha256/installerFormat=msi/authenticodeStatus/signingCertificateSha256. Windows publisher status unsigned means no Authenticode certificate; the pinned Hub Ed25519 signature remains required. Mac/iOS native releases are unsupported."
       }
     },
     "/api/v1/apps/{appId}/releases": {
@@ -2665,7 +2687,8 @@
             "type": "string",
             "enum": [
               "android",
-              "web"
+              "web",
+              "windows"
             ]
           },
           "features": {
@@ -2756,6 +2779,50 @@
               "signature": {
                 "type": "string",
                 "contentEncoding": "base64"
+              }
+            }
+          }
+        }
+      },
+      "WindowsUpdateResponse": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "appId",
+          "platform",
+          "updateAvailable"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 2
+          },
+          "appId": {
+            "type": "string"
+          },
+          "platform": {
+            "const": "windows"
+          },
+          "updateAvailable": {
+            "type": "boolean"
+          },
+          "signedManifest": {
+            "type": "object",
+            "required": [
+              "keyId",
+              "payload",
+              "signature"
+            ],
+            "properties": {
+              "keyId": {
+                "type": "string"
+              },
+              "payload": {
+                "type": "string",
+                "description": "Base64 JSON payload; verify exact bytes before parsing."
+              },
+              "signature": {
+                "type": "string",
+                "description": "Base64 Ed25519 signature with the pinned publisher public key."
               }
             }
           }

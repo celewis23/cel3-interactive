@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-25T02:18:27.295Z",
+  "nativeStartup": {
+    "owner": {
+      "success": true,
+      "title": "CEL3 Interactive",
+      "source": "https://cel3interactive.com/admin/login",
+      "nodeBridge": false
+    },
+    "client": {
+      "success": true,
+      "title": "Client Portal — CEL3 Interactive | CEL3 Interactive",
+      "source": "https://cel3interactive.com/portal/auth/login",
+      "nodeBridge": false
+    }
+  },
+  "windowsInstallerAdministrativeExtraction": {
+    "ownerExitCode": 0,
+    "clientExitCode": 0,
+    "installedProduct": false
+  },
+  "nativeUnitTests": {
+    "passed": true,
+    "checks": [
+      "DPAPI persistence and clearing",
+      "canonical origin and allowed path isolation",
+      "valid Ed25519 manifest",
+      "tamper/wrong application/non-increasing version/expiry rejection",
+      "MSI checksum mismatch rejection"
+    ]
+  },
+  "interactiveAccountAcceptance": "Not performed: full install/upgrade/uninstall and real signed-in notification delivery remain beta device acceptance."
+}

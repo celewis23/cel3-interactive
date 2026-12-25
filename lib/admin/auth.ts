@@ -5,6 +5,7 @@ const COOKIE_NAME = "cel3_admin_session";
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 export type SessionPayload = {
+  deviceId?: string;
   step: "partial" | "full";
   /** Present for staff members; absent for the owner (env-based credentials) */
   staffId?: string;
@@ -18,8 +19,9 @@ function sign(data: string): string {
   return createHmac("sha256", SECRET).update(data).digest("hex");
 }
 
-export function createSessionToken(step: "partial" | "full"): string {
+export function createSessionToken(step: "partial" | "full", deviceId?: string): string {
   const payload: SessionPayload = {
+    ...(deviceId ? { deviceId } : {}),
     step,
     iat: Date.now(),
     exp: Date.now() + SESSION_TTL_MS,

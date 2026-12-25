@@ -57,12 +57,7 @@ export function NavBar() {
     };
   }, [open]);
 
-  const headerClass = [
-    "transition-all",
-    active || open
-      ? "backdrop-blur bg-black/40 border-b border-white/10"
-      : "bg-transparent",
-  ].join(" ");
+  const headerClass = "site-navigation-bar";
 
   function handleLogoClick(event: MouseEvent<HTMLAnchorElement>) {
     if (pathname !== "/" || window.location.hostname !== "www.cel3interactive.com") return;
@@ -72,7 +67,7 @@ export function NavBar() {
   }
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50">
+    <div className="site-navigation fixed inset-x-0 top-0 z-50" data-scrolled={active || open}>
       {/* Backdrop (tap to close) — rendered first so it sits below the panel */}
       {open ? (
         <button
@@ -87,16 +82,16 @@ export function NavBar() {
         <Container>
           <div className="flex items-center justify-between py-4">
             <div className="text-white font-semibold tracking-tight">
-              <Logo href="https://www.cel3interactive.com" onClick={handleLogoClick} />
+              <Logo className="site-navigation-logo" href="https://www.cel3interactive.com" onClick={handleLogoClick} />
             </div>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-7">
+            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
               {links.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="text-sm text-white/70 hover:text-[rgb(var(--accent))]/100 transition-colors"
+                  className="site-navigation-link text-sm"
                 >
                   {l.label}
                 </Link>
@@ -104,7 +99,7 @@ export function NavBar() {
 
               <Link
                 href="https://www.cel3interactive.com/#fit"
-                className="text-sm text-white border border-white/20 hover:bg-[rgb(var(--accent))]/100 rounded-full px-4 py-2 transition-colors"
+                className="site-navigation-cta text-sm rounded-full px-4 py-2"
               >
                 Start Discovery
               </Link>
@@ -118,8 +113,8 @@ export function NavBar() {
                 aria-expanded={open}
                 onClick={() => setOpen((v) => !v)}
                 className={[
-                  "relative h-10 w-10 rounded-full border border-white/15 bg-white/5",
-                  "hover:bg-white/10 transition-colors left-[-25px]",
+                  "site-navigation-toggle relative h-10 w-10 rounded-full",
+                  "hover:bg-white/10 left-[-25px]",
                   "focus:outline-none focus:ring-2 focus:ring-white/15",
                 ].join(" ")}
               >
@@ -128,19 +123,19 @@ export function NavBar() {
                 <div className="absolute left-1/2 top-1/2 w-5 -translate-x-1/2 -translate-y-1/2">
                   <span
                     className={[
-                      "block h-[2px] w-5 rounded-full bg-white/80 transition-transform duration-200",
+                      "block h-[2px] w-5 rounded-full bg-current transition-transform duration-200",
                       open ? "translate-y-[6px] rotate-45" : "translate-y-0 rotate-0",
                     ].join(" ")}
                   />
                   <span
                     className={[
-                      "mt-[5px] block h-[2px] w-5 rounded-full bg-white/60 transition-opacity duration-200",
+                      "mt-[5px] block h-[2px] w-5 rounded-full bg-current transition-opacity duration-200",
                       open ? "opacity-0" : "opacity-100",
                     ].join(" ")}
                   />
                   <span
                     className={[
-                      "mt-[5px] block h-[2px] w-5 rounded-full bg-white/80 transition-transform duration-200",
+                      "mt-[5px] block h-[2px] w-5 rounded-full bg-current transition-transform duration-200",
                       open ? "-translate-y-[6px] -rotate-45" : "translate-y-0 rotate-0",
                     ].join(" ")}
                   />
@@ -167,7 +162,7 @@ export function NavBar() {
         >
           <Container>
             <div className="pb-5">
-              <div className="rounded-2xl border border-white/10 bg-black/35 backdrop-blur p-4">
+              <div className="site-navigation-panel rounded-2xl p-4">
                 {/* subtle top sweep */}
                 <div className="relative h-px w-full bg-white/10 overflow-hidden rounded-full">
                   <div
@@ -187,13 +182,13 @@ export function NavBar() {
                       href={l.href}
                       onClick={() => setOpen(false)}
                       className={[
-                        "rounded-xl border border-white/10 bg-white/5 px-4 py-3",
-                        "text-sm text-white/80 hover:bg-white/10 transition-colors",
+                        "site-navigation-mobile-link rounded-xl px-4 py-3",
+                        "text-sm",
                         "flex items-center justify-between",
                       ].join(" ")}
                     >
                       <span>{l.label}</span>
-                      <span className="text-xs tracking-[0.22em] uppercase text-white/40">
+                      <span className="site-navigation-muted text-xs tracking-[0.22em] uppercase">
                         open
                       </span>
                     </Link>
@@ -205,8 +200,8 @@ export function NavBar() {
                   onClick={() => setOpen(false)}
                   className={[
                     "mt-4 block text-center rounded-full px-5 py-3 text-sm",
-                    "border border-white/20 bg-white/10 text-white",
-                    "hover:bg-[rgba(var(--accent),0.95)] hover:border-transparent transition-colors",
+                    "site-navigation-cta",
+                    "hover:bg-[rgba(var(--accent),0.95)] hover:border-transparent",
                   ].join(" ")}
                 >
                   Start Discovery

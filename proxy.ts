@@ -14,6 +14,7 @@ const PUBLIC_API_PATHS = [
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  if (pathname === "/downloads/meterwise.apk") return NextResponse.redirect(new URL("/apps/cel3-console/download", req.url));
   function authRedirect(destination: string) {
     const url = new URL(destination, req.url);
     if (pathname === "/admin/meterwise/android/connect") url.searchParams.set("next", pathname + req.nextUrl.search);
@@ -89,5 +90,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/downloads/meterwise.apk"],
 };

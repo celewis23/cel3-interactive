@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><UseWindowsForms>true</UseWindowsForms><DefineConstants>OWNER_CONSOLE</DefineConstants></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/AppIdentity.cs;../Shared/DeviceVault.cs;../Shared/ApiClient.cs;../Shared/WindowsUpdates.cs;../Shared/WindowsSignature.cs" />
+    <AssemblyMetadata Include="CEL3.VersionCode" Value="$(DesktopVersionCode)" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+  </ItemGroup>
+</Project>

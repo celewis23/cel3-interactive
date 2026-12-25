@@ -9,14 +9,15 @@ export const PORTAL_SESSION_MAX_AGE_SECONDS = 365 * 24 * 60 * 60;
 const SESSION_TTL_MS = PORTAL_SESSION_MAX_AGE_SECONDS * 1000;
 
 export type PortalSession = {
+  deviceId?: string;
   userId: string;
   email: string;
   exp: number;
 };
 
-export function createPortalSessionToken(userId: string, email: string): string {
+export function createPortalSessionToken(userId: string, email: string, deviceId?: string): string {
   const payload = Buffer.from(
-    JSON.stringify({ userId, email, exp: Date.now() + SESSION_TTL_MS })
+    JSON.stringify({ userId, email, ...(deviceId ? { deviceId } : {}), exp: Date.now() + SESSION_TTL_MS })
   ).toString("base64");
   const sig = createHmac("sha256", SECRET).update(payload).digest("hex");
   return `${payload}.${sig}`;

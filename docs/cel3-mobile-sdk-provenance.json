@@ -1,0 +1,12 @@
+{
+  "repositoryRevision": "d10e43eebf06bdf9d383377da47ab59276825338",
+  "sdk": "official in-repository Java source library",
+  "apiVersion": "1.0.0",
+  "deployedOpenApiMatchesSource": true,
+  "pinFile": "docs/app-hub/production-manifest-public-key.json",
+  "source": {
+    "packages/cel3-update-sdk/library/src/main/java/com/cel3/updates/Cel3Updater.java": "737f2d484f60134826564e59be95380e6aa307cc0ede9a8490fd971d0d8a8bf7",
+    "packages/cel3-update-sdk/library/src/main/java/com/cel3/updates/ManifestVerifier.java": "7af74b9b8171b9f560b2f0bd9e60f44ed7f078532cbd441459850707ec66769c",
+    "packages/cel3-update-sdk/library/src/direct/java/com/cel3/updates/Installer.java": "8c9f32e0d87cdb6cbfdd0f61741fd6e6b6de6d11a21a01cb3e491cfa62cfc370"
+  }
+}

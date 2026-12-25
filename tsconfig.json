@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "repair-backups"]
+  "exclude": ["node_modules", "repair-backups", "client-packages", ".tmp", ".desktop-tools", "desktop/**/bin", "desktop/**/obj", "desktop/**/output"]
 }

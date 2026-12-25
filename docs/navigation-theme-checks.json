@@ -1,0 +1,159 @@
+{
+  "checkedAt": "2026-12-25T02:13:38.922Z",
+  "origin": "https://cel3interactive.com",
+  "results": [
+    {
+      "page": "app-hub",
+      "width": 390,
+      "theme": "dark",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "app-hub",
+      "width": 390,
+      "theme": "light",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "app-hub",
+      "width": 390,
+      "theme": "dark",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "app-hub",
+      "width": 1024,
+      "theme": "dark",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "app-hub",
+      "width": 1024,
+      "theme": "light",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "app-hub",
+      "width": 1024,
+      "theme": "dark",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "app-hub",
+      "width": 1440,
+      "theme": "dark",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "app-hub",
+      "width": 1440,
+      "theme": "light",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "app-hub",
+      "width": 1440,
+      "theme": "dark",
+      "opaqueHeader": true,
+      "logoVisible": true,
+      "navigationVisible": true,
+      "contrastViolations": 0,
+      "noOverflow": true
+    },
+    {
+      "page": "main-site",
+      "width": 390,
+      "theme": "dark",
+      "logoVisible": true,
+      "contrastViolations": 0
+    },
+    {
+      "page": "main-site",
+      "width": 390,
+      "theme": "light",
+      "logoVisible": true,
+      "contrastViolations": 0
+    },
+    {
+      "page": "main-site",
+      "width": 390,
+      "theme": "dark",
+      "logoVisible": true,
+      "contrastViolations": 0
+    },
+    {
+      "page": "main-site",
+      "width": 1024,
+      "theme": "dark",
+      "logoVisible": true,
+      "contrastViolations": 0
+    },
+    {
+      "page": "main-site",
+      "width": 1024,
+      "theme": "light",
+      "logoVisible": true,
+      "contrastViolations": 0
+    },
+    {
+      "page": "main-site",
+      "width": 1024,
+      "theme": "dark",
+      "logoVisible": true,
+      "contrastViolations": 0
+    },
+    {
+      "page": "main-site",
+      "width": 1440,
+      "theme": "dark",
+      "logoVisible": true,
+      "contrastViolations": 0
+    },
+    {
+      "page": "main-site",
+      "width": 1440,
+      "theme": "light",
+      "logoVisible": true,
+      "contrastViolations": 0
+    },
+    {
+      "page": "main-site",
+      "width": 1440,
+      "theme": "dark",
+      "logoVisible": true,
+      "contrastViolations": 0
+    }
+  ]
+}

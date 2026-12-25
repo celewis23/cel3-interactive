@@ -1,4 +1,12 @@
-# Project Bounce public App Hub integration report
+# App Hub integration reports
+
+December 24, 2026: [Native Windows Owner Console and Client Portal, MSI installers, signed in-app updates and verification evidence](cel3-windows-integration-report.md). Both listings are public beta; Mac native distribution is deferred.
+
+December 23, 2026 follow-up: [owner download access, client screenshot gallery, and shared navigation contrast](app-store-refinements.md).
+
+December 23, 2026: [CEL3 Owner Console and Client Portal release, persistent Android sign-in, updates and PWA distribution](cel3-mobile-integration-report.md). Includes live registry/release/deployment evidence and explicit device/push limitations.
+
+## Project Bounce public App Hub integration report
 
 Date: December 8, 2026 (America/New_York). Native Java/WebView Android application at `D:/repos/project-bounce-android-v3`, package `com.projectbounce.app`, Android SDK 26 minimum / target 35. Existing application UUID `fd1d5a60-373f-4754-bafd-432039120428`, slug `project-bounce`. Source/API/SDK were inspected against CEL3 Interactive revision `202de7f6c7417c8095554895bb3f54125c951a3b`; deployed OpenAPI 1.0.0 exactly matched `public/app-hub/openapi.json`. Official source SDK is the imported `cel3-update-sdk` Gradle library; no alternate registry/update protocol was added.
 

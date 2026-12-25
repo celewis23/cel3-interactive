@@ -1,9 +1,17 @@
 /* eslint-disable @next/next/no-img-element -- Publisher media is delivered through the App Hub storage adapter. */
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Box, Download, Globe, ShieldCheck } from "lucide-react";
+import { Box, Globe, ShieldCheck } from "lucide-react";
+import type { Metadata } from "next";
+import DeviceDownload from "@/components/hub/DeviceDownload";
+import ScreenshotGallery from "@/components/hub/ScreenshotGallery";
 import { findApp, sql, type HubRelease, type Artifact } from "@/lib/app-hub/db";
+import FirstPartyInstallOptions from "@/components/apps/FirstPartyInstallOptions";
 export const dynamic = "force-dynamic";
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  return { manifest: `/apps/${encodeURIComponent(slug)}/manifest.webmanifest` };
+}
 export default async function Page({
   params,
 }: {
@@ -25,6 +33,13 @@ export default async function Page({
   );
   const latest = releases[0];
   const available = ["available", "beta"].includes(app.status);
+  // Android browsers expose versionName, not versionCode. Exclude names reused
+  // across any builds/channels; those cannot establish an exact installed build.
+  const uniqueVersions = latest ? await sql.query<{ name: string; code: number }>(
+    "SELECT version_name AS name, MIN(version_code)::int AS code FROM hub_releases WHERE application_id=$1 GROUP BY version_name HAVING COUNT(DISTINCT version_code)=1",
+    [app.id],
+  ) : [];
+  const publicNames = new Set(releases.map(release => release.version_name));
   return (
     <main className="mx-auto max-w-6xl px-6">
       <Link href="/apps" className="hub-muted text-sm">
@@ -61,14 +76,8 @@ export default async function Page({
             <p className="hub-outline inline-flex rounded-full px-3 py-1.5 text-sm">
               {app.status.replaceAll("_", " ")}
             </p>
-            {available && app.platform === "android" && latest ? (
-              <a
-                className="flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-5 py-3 font-medium text-slate-950"
-                href={`/api/v1/releases/${latest.id}/download`}
-              >
-                <Download size={18} />
-                Download APK
-              </a>
+            {available && (app.platform === "android" || app.platform === "windows") && latest ? (
+              <DeviceDownload platform={app.platform} packageName={app.package_name} downloadUrl={app.slug === "cel3-console" || app.slug === "cel3-console-windows" ? `/apps/cel3-console/download?platform=${app.platform}` : `/api/v1/releases/${latest.id}/download`} latestCode={Number(latest.version_code)} versions={uniqueVersions.filter(v => publicNames.has(v.name)).map(v => ({ name: v.name, code: Number(v.code) }))} />
             ) : available && app.platform === "web" && app.launch_url ? (
               <a
                 className="flex items-center justify-center gap-2 rounded-xl bg-sky-400 px-5 py-3 font-medium text-slate-950"
@@ -113,21 +122,8 @@ export default async function Page({
           </div>
         </div>
       </section>
-      {app.screenshots.length > 0 && (
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold">A closer look</h2>
-          <div className="mt-5 flex snap-x gap-4 overflow-x-auto pb-4">
-            {app.screenshots.map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt={`${app.name} screenshot ${i + 1}`}
-                className="hub-card h-80 w-auto max-w-[85vw] shrink-0 snap-start rounded-2xl object-contain"
-              />
-            ))}
-          </div>
-        </section>
-      )}
+      <FirstPartyInstallOptions slug={app.slug} />
+      <ScreenshotGallery appName={app.name} screenshots={app.screenshots} />
       <div className="mt-10 grid gap-6 md:grid-cols-[1fr_320px]">
         <div className="space-y-6">
           {app.features.length > 0 && (
@@ -150,6 +146,12 @@ export default async function Page({
               Watch the application video
             </a>
           )}
+          {app.platform === "windows" && <section className="hub-card rounded-2xl p-6">
+            <h2 className="text-2xl font-semibold">Installing on Windows</h2>
+            <p className="hub-muted mt-4">Download and open the MSI installer on Windows 10 build 19041 or newer (x64). The app needs Microsoft Edge WebView2 Runtime. Open it from the Start menu after installation.</p>
+            <p className="hub-muted mt-4">This beta installer does not have a Windows publisher certificate; Windows may show an unknown-publisher warning. In-app updates verify the CEL3 Hub signature and installer checksum before offering installation.</p>
+            <p className="hub-muted mt-4">Choose Software updates inside the app to update now or later. Keep it installed during updates to retain sign-in. Desktop alerts work while the app is running, including in the notification area. Mac downloads are not available yet.</p>
+          </section>}
           {app.platform === "android" && (
             <section className="hub-card rounded-2xl p-6">
               <h2 className="text-2xl font-semibold">Installing on Android</h2>
@@ -210,7 +212,7 @@ export default async function Page({
               <div>
                 <dt>Platform</dt>
                 <dd className="mt-1">
-                  {app.platform === "android" ? "Android" : "Web browser"}
+                  {app.platform === "android" ? "Android" : app.platform === "windows" ? "Windows x64" : "Web browser"}
                 </dd>
               </div>
               <div>

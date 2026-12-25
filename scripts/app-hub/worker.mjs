@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { validateApk } from "./apk-validation.mjs";
 import { validateApkInContainer } from "./isolated-validation.mjs";
+import { validateWindows } from "./windows-validation.mjs";
+const windows = process.env.HUB_VALIDATOR_PLATFORM === 'windows';
 const origin = process.env.HUB_PUBLIC_ORIGIN;
 const key = process.env.HUB_WORKER_KEY;
 if (!origin || !key)
@@ -27,7 +29,7 @@ async function request(path, method = "POST", data = {}, claim) {
   if (!res.ok) throw new Error(`Worker request failed (${res.status})`);
   return res;
 }
-const { job } = await (await request("claim")).json();
+const { job } = await (await request("claim", "POST", { platforms: [windows ? 'windows' : 'android'] })).json();
 if (!job) {
   console.log("No validation jobs pending.");
   process.exit(0);
@@ -43,7 +45,7 @@ try {
       job.claimToken,
     );
     if (!response.body) throw new Error("Empty artifact stream");
-    const file = await open(join(directory, "artifact.apk"), "wx");
+    const file = await open(join(directory, windows ? "artifact.msi" : "artifact.apk"), "wx");
     let size = 0;
     try {
       for await (const chunk of response.body) {
@@ -56,16 +58,16 @@ try {
       await file.close();
     }
     if (size !== Number(job.sizeBytes)) throw new Error("APK size mismatch");
-    const filename = join(directory, "artifact.apk");
+    const filename = join(directory, windows ? "artifact.msi" : "artifact.apk");
     await chmod(filename, 0o644);
-    report = process.env.HUB_VALIDATOR_IMAGE
+    report = windows ? await validateWindows(filename) : process.env.HUB_VALIDATOR_IMAGE
       ? validateApkInContainer(filename, process.env.HUB_VALIDATOR_IMAGE)
       : await validateApk(filename);
   } catch {
     report = {
       signatureVerified: false,
       error:
-        "APK validation failed. Inspect trusted worker tooling and package metadata.",
+        "Package validation failed. Inspect trusted worker tooling and package metadata.",
     };
   }
   const result = await (

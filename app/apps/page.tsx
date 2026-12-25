@@ -52,12 +52,16 @@ export default async function Page({
           Discover. Install. Update. Evolve.
           <br />
           Explore applications built by CEL3 Interactive, with clear release
-          notes and verified Android packages.
+          notes, Android packages and Windows installers.
         </p>
         <div className="hub-muted mt-8 flex flex-wrap gap-5 text-sm">
           <span className="flex items-center gap-2">
             <ShieldCheck size={17} />
             Verified Android releases
+          </span>
+          <span className="flex items-center gap-2">
+            <Download size={17} />
+            Windows installers
           </span>
           <span className="flex items-center gap-2">
             <Globe size={17} />
@@ -75,7 +79,7 @@ export default async function Page({
           </div>
           <p className="hub-muted text-sm">Direct from the publisher.</p>
         </div>
-        <form className="my-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_160px_190px_170px_auto]">
+        <form key={JSON.stringify([q, platform, category, sort])} className="my-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_160px_190px_170px_auto]">
           <label className="relative">
             <span className="sr-only">Search applications</span>
             <Search size={18} className="hub-muted absolute left-3 top-3.5" />
@@ -95,6 +99,7 @@ export default async function Page({
             >
               <option value="">All platforms</option>
               <option value="android">Android</option>
+              <option value="windows">Windows</option>
               <option value="web">Web</option>
             </select>
           </label>
@@ -184,7 +189,7 @@ export default async function Page({
                   ) : (
                     <Download size={16} />
                   )}{" "}
-                  {app.platform === "web" ? "Web application" : "Android"}
+                  {app.platform === "web" ? "Web application" : app.platform === "windows" ? "Windows" : "Android"}
                 </div>
               </Link>
             ))}

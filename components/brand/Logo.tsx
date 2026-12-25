@@ -35,7 +35,7 @@ export function Logo({ href, className = "", onClick }: LogoProps) {
     >
       {/* CEL */}
       <motion.span
-        className="font-semibold text-white text-base tracking-[-0.02em]"
+        className="brand-name font-semibold text-white text-base tracking-[-0.02em]"
         animate={{
           letterSpacing: activated ? "-0.03em" : "-0.02em",
         }}
@@ -49,7 +49,7 @@ export function Logo({ href, className = "", onClick }: LogoProps) {
 
       {/* 3 — accent + slightly larger */}
       <motion.span
-        className="font-semibold text-[1.15em] leading-none text-[rgb(var(--accent))]"
+        className="brand-accent font-semibold text-[1.15em] leading-none text-[rgb(var(--accent))]"
         animate={{
           scale: activated ? 0.96 : 1,
         }}
@@ -64,9 +64,9 @@ export function Logo({ href, className = "", onClick }: LogoProps) {
 
       {/* INTERACTIVE — visible on mobile */}
       <motion.span
-        className="text-white/75 text-[0.65rem] sm:text-xs uppercase tracking-[0.28em]"
+        className="brand-description text-white/75 text-[0.65rem] sm:text-xs uppercase tracking-[0.28em]"
         animate={{
-          opacity: activated ? 0.55 : 0.65,
+          opacity: 1,
         }}
         whileHover={{
           opacity: 1,

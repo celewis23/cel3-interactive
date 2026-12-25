@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-23T18:06:26.813Z",
+  "deviceApi": {
+    "partialRejected": true,
+    "persistentEnrollment": true,
+    "renewal": true,
+    "signOutRevocation": true
+  },
+  "results": [
+    {
+      "slug": "cel3-console-pwa",
+      "width": 390,
+      "platformChoices": true,
+      "singleManifest": true,
+      "noOverflow": true
+    },
+    {
+      "slug": "cel3-client-portal-pwa",
+      "width": 390,
+      "platformChoices": true,
+      "singleManifest": true,
+      "noOverflow": true
+    },
+    {
+      "slug": "cel3-console-pwa",
+      "width": 1440,
+      "platformChoices": true,
+      "singleManifest": true,
+      "noOverflow": true
+    },
+    {
+      "slug": "cel3-client-portal-pwa",
+      "width": 1440,
+      "platformChoices": true,
+      "singleManifest": true,
+      "noOverflow": true
+    }
+  ],
+  "origin": "https://cel3interactive.com",
+  "execution": "Headless Chrome; device API exercised against production persistent storage"
+}

@@ -1,5 +1,57 @@
 @import "tailwindcss";
 
+/* The fixed header owns an opaque surface; page content can never erase it. */
+.site-navigation {
+  --nav-bg: #080b11;
+  --nav-fg: #f4f7fb;
+  --nav-muted: #c1cede;
+  --nav-accent: #80d2ff;
+  --nav-border: #334155;
+  --nav-panel: #101824;
+  --nav-hover: #1b2b40;
+  color: var(--nav-fg);
+}
+.site-chrome:has(.hub-surface[data-hub-theme="light"]) .site-navigation,
+[data-site-theme="light"] .site-navigation {
+  --nav-bg: #f4f7fb;
+  --nav-fg: #101e32;
+  --nav-muted: #43536a;
+  --nav-accent: #075e96;
+  --nav-border: #b7c5d8;
+  --nav-panel: #fff;
+  --nav-hover: #e2ebf5;
+}
+.site-navigation-bar {
+  background: var(--nav-bg);
+  color: var(--nav-fg);
+  border-bottom: 1px solid var(--nav-border);
+}
+.site-navigation[data-scrolled="true"] .site-navigation-bar {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+.site-navigation-logo .brand-name { color: var(--nav-fg); }
+.site-navigation-logo .brand-accent { color: var(--nav-accent); }
+.site-navigation-logo .brand-description,
+.site-navigation-muted { color: var(--nav-muted); }
+.site-navigation-link { color: var(--nav-muted); }
+.site-navigation-link:hover { color: var(--nav-accent); }
+.site-navigation-panel,
+.site-navigation-toggle,
+.site-navigation-mobile-link,
+.site-navigation-cta {
+  color: var(--nav-fg);
+  background: var(--nav-panel);
+  border: 1px solid var(--nav-border);
+}
+.site-navigation-toggle:hover,
+.site-navigation-mobile-link:hover,
+.site-navigation-cta:hover { background: var(--nav-hover); }
+.site-navigation a:focus-visible,
+.site-navigation button:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 3px;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

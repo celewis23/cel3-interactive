@@ -1,0 +1,4 @@
+interface:
+  display_name: "CEL3 App Hub"
+  short_description: "Integrate CEL3 application updates and distribution"
+  default_prompt: "Use $cel3-app-hub to integrate this application with CEL3 App Hub."

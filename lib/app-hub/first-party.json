@@ -1,0 +1,4 @@
+[
+  { "slug": "cel3-console", "webSlug": "cel3-console-pwa", "name": "CEL3 Owner Console", "packageName": "com.cel3.meterwise", "path": "/admin", "description": "The CEL3 Interactive owner backoffice: client messages, requests, projects, bookings, billing and Meterwise." },
+  { "slug": "cel3-client-portal", "webSlug": "cel3-client-portal-pwa", "name": "CEL3 Client Portal", "packageName": "com.cel3.portal", "path": "/portal", "description": "Your CEL3 Interactive client app: messages, requests, projects, documents and billing." }
+]

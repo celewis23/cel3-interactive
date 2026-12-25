@@ -1,0 +1,59 @@
+{
+  "createdAt": "2026-12-25T02:06:42.671Z",
+  "applications": [
+    {
+      "slug": "cel3-console-windows",
+      "kind": "console",
+      "path": "desktop/windows/output/console/com.cel3.console.windows-1.0.0-windows-x64.msi",
+      "exe": "desktop/windows/output/console/CEL3.OwnerConsole.exe",
+      "metadata": {
+        "minimumWindowsBuild": 19041,
+        "authenticodeStatus": "unsigned",
+        "installerFormat": "msi",
+        "versionCode": 1,
+        "packageName": "com.cel3.console.windows",
+        "signingCertificateSha256": null,
+        "architectures": [
+          "x64"
+        ],
+        "sha256": "d72f71c5f08a37268bc918b9d6e754e7ba71cf09df8084cbdeadc948418fd285",
+        "upgradeCode": "{C1294A36-FA93-4211-A518-539F5A094C17}",
+        "payloadVerified": true,
+        "payloadSha256": "d930261275abf3d5ef601ecc257fa83dee70910cdc3d107ff591d521e7d1debf",
+        "publisherProtection": "hub_manifest",
+        "platform": "windows",
+        "signatureVerified": false,
+        "sizeBytes": 49160192,
+        "buildConfiguration": "Release",
+        "versionName": "1.0.0"
+      }
+    },
+    {
+      "slug": "cel3-client-portal-windows",
+      "kind": "portal",
+      "path": "desktop/windows/output/portal/com.cel3.portal.windows-1.0.0-windows-x64.msi",
+      "exe": "desktop/windows/output/portal/CEL3.ClientPortal.exe",
+      "metadata": {
+        "payloadSha256": "59b2d9cfc78429beaac8b39cf313ac1f06aab00deedbaeb0f7efd10dfd7290f5",
+        "publisherProtection": "hub_manifest",
+        "signatureVerified": false,
+        "packageName": "com.cel3.portal.windows",
+        "platform": "windows",
+        "architectures": [
+          "x64"
+        ],
+        "authenticodeStatus": "unsigned",
+        "buildConfiguration": "Release",
+        "minimumWindowsBuild": 19041,
+        "installerFormat": "msi",
+        "signingCertificateSha256": null,
+        "upgradeCode": "{72816373-DC23-4B6C-AB72-612033C6B637}",
+        "sha256": "ae750a87d3c3eeea146d0d8b75cb749f6d98224947e2bc25af2b3cbb846d6f9d",
+        "sizeBytes": 49160192,
+        "payloadVerified": true,
+        "versionCode": 1,
+        "versionName": "1.0.0"
+      }
+    }
+  ]
+}

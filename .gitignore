@@ -76,3 +76,10 @@ artifacts/annual-statements/
 
 # Private production activation backups and signing material
 .app-hub-production/
+
+# Windows native builds, local SDK/package caches and per-user smoke-test profiles
+.desktop-tools/
+desktop/**/bin/
+desktop/**/obj/
+desktop/**/publish/
+desktop/**/output/

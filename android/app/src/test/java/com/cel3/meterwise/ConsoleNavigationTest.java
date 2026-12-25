@@ -14,4 +14,8 @@ public class ConsoleNavigationTest {
         assertFalse(ConsoleNavigation.internal("https://cel3interactive.com", "http://cel3interactive.com/admin"));
         assertFalse(ConsoleNavigation.internal("https://cel3interactive.com", "https://other@cel3interactive.com/admin"));
     }
+    @Test public void clientIntentsStayInPortalAndRetainConversation() {
+        assertEquals("/portal/messages?conversation=123-abc", ConsoleNavigation.entry("/portal/messages?conversation=123-abc", "/portal"));
+        for (String path : new String[] { null, "https://evil.example", "//evil.example", "/portal/../admin", "/portal/%2e%2e/admin", "/admin", "/portal?next=https://evil.example" }) assertEquals("/portal", ConsoleNavigation.entry(path, "/portal"));
+    }
 }
