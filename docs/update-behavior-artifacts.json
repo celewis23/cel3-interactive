@@ -1,0 +1,91 @@
+{
+  "createdAt": "2026-12-26T00:47:17.494Z",
+  "builds": [
+    {
+      "slug": "cel3-console",
+      "platform": "android",
+      "file": "android/app/build/outputs/apk/release/app-release.apk",
+      "metadata": {
+        "packageName": "com.cel3.meterwise",
+        "versionCode": 8,
+        "versionName": "1.3.3",
+        "minimumSdkVersion": 26,
+        "architectures": [],
+        "signingCertificateSha256": "1f4296d58e6b2b04e715bc683b9f628d83c34b2e29ab8c86f07243c530d86367",
+        "debuggable": false,
+        "signatureVerified": true,
+        "sha256": "6039677ec73e908339eb854d9759d7eb68796605836a4d6b7661a17bd42ac22e",
+        "sizeBytes": 4937842
+      }
+    },
+    {
+      "slug": "cel3-client-portal",
+      "platform": "android",
+      "file": "android/client/build/outputs/apk/release/client-release.apk",
+      "metadata": {
+        "packageName": "com.cel3.portal",
+        "versionCode": 3,
+        "versionName": "1.0.2",
+        "minimumSdkVersion": 26,
+        "architectures": [],
+        "signingCertificateSha256": "1f4296d58e6b2b04e715bc683b9f628d83c34b2e29ab8c86f07243c530d86367",
+        "debuggable": false,
+        "signatureVerified": true,
+        "sha256": "26f4ff870646a6d1739dc4ee647b537692d5d7ac830c9b397f3a981e1d04e54e",
+        "sizeBytes": 4938054
+      }
+    },
+    {
+      "slug": "cel3-console-windows",
+      "platform": "windows",
+      "file": "desktop/windows/output/console/com.cel3.console.windows-1.0.2-windows-x64.msi",
+      "metadata": {
+        "architectures": [
+          "x64"
+        ],
+        "publisherProtection": "hub_manifest",
+        "signingCertificateSha256": null,
+        "authenticodeStatus": "unsigned",
+        "versionName": "1.0.2",
+        "buildConfiguration": "Release",
+        "sizeBytes": 49168384,
+        "payloadSha256": "e7974a8f7f121675d84cfbc6cd32168972c920214af80f8d0c1f68f04e29a87e",
+        "upgradeCode": "{C1294A36-FA93-4211-A518-539F5A094C17}",
+        "packageName": "com.cel3.console.windows",
+        "signatureVerified": false,
+        "sha256": "20b4905a1e82eb5df7c45c4c5f46b7924e4cd0318082efdbd21fc8849b2d742e",
+        "payloadVerified": true,
+        "platform": "windows",
+        "minimumWindowsBuild": 19041,
+        "versionCode": 3,
+        "installerFormat": "msi"
+      }
+    },
+    {
+      "slug": "cel3-client-portal-windows",
+      "platform": "windows",
+      "file": "desktop/windows/output/portal/com.cel3.portal.windows-1.0.2-windows-x64.msi",
+      "metadata": {
+        "packageName": "com.cel3.portal.windows",
+        "signatureVerified": false,
+        "minimumWindowsBuild": 19041,
+        "versionCode": 3,
+        "upgradeCode": "{72816373-DC23-4B6C-AB72-612033C6B637}",
+        "publisherProtection": "hub_manifest",
+        "versionName": "1.0.2",
+        "installerFormat": "msi",
+        "payloadSha256": "2b22462ccf74e8c349eb7967064f14c5a791a9cd9cb2d04470849a427225ca47",
+        "sizeBytes": 49168384,
+        "platform": "windows",
+        "payloadVerified": true,
+        "architectures": [
+          "x64"
+        ],
+        "sha256": "06a2b1db081363b5060f1fea1321dd0ad471c1784bb25dd57553946b8fbb6564",
+        "authenticodeStatus": "unsigned",
+        "signingCertificateSha256": null,
+        "buildConfiguration": "Release"
+      }
+    }
+  ]
+}

@@ -37,7 +37,9 @@ internal static class ApiClient
         using var response = await Send("/api/mobile/device", HttpMethod.Post, cookie: cookie, body: new { kind = AppIdentity.Kind });
         if (!response.IsSuccessStatusCode) return;
         using var data = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        DeviceVault.Save(data.RootElement.GetProperty("token").GetString()!);
+        var token = data.RootElement.GetProperty("token").GetString()!;
+        DeviceVault.Save(token);
+        new AlertHistory(Path.Combine(AppIdentity.DataDirectory, "message-alert-history.json"), token).Observe([], (response.Headers.Date ?? DateTimeOffset.UtcNow).ToUnixTimeMilliseconds());
     }
     public static async Task SignOut()
     {

@@ -3,7 +3,7 @@
 Native C#/.NET 10 WinForms hosts using Microsoft Edge WebView2. Open either `Console/Cel3.OwnerConsole.csproj` or `Portal/Cel3.ClientPortal.csproj` in a Visual Studio version that supports the installed .NET SDK, or build with the CLI. Mac native packaging is deferred.
 
 ```powershell
-./desktop/windows/build.ps1 -Version 1.0.1 -VersionCode 2
+./desktop/windows/build.ps1 -Version 1.0.2 -VersionCode 3
 ```
 
 The build creates self-contained x64 EXEs and genuine per-user MSI installers under `output/console` and `output/portal`. The MSI builder uses Windows Installer APIs and MakeCAB; no installer extension or paid packaging tool is required. Microsoft Edge WebView2 Runtime must be installed on the target computer. Initial installers have no Authenticode certificate and are labeled unsigned beta in App Hub.
@@ -11,6 +11,10 @@ The build creates self-contained x64 EXEs and genuine per-user MSI installers un
 App IDs and MSI UpgradeCodes are permanent. Future releases must increase both the three-part MSI product version and integer Hub version code. Do not regenerate an UpgradeCode or replace an existing immutable release. The owner download code exists only in server configuration; it is never compiled into either EXE.
 
 Profiles live separately in `%LocalAppData%\CEL3Interactive\com.cel3.console.windows` and `com.cel3.portal.windows`. The device token is protected with Windows DPAPI; account passwords are not stored by the native host. The shared native device endpoint restores expired web sessions. Explicit sign-out revokes the device token; password changes, account suspension and server revocation can also require sign-in. Updates retain the profile. Actual uninstall invokes fixed-identity cleanup; major upgrade removal skips cleanup. Keep the installed app when updating.
+
+From 1.0.2/code 3, updates started inside this version or later use a temporary copy of the native host as an update helper. It waits for the original process to close, obtains fresh pinned-key discovery, verifies the cached MSI, waits for Windows Installer to exit, and reopens the installed app in the original user context. Cancellation/rollback also attempts to reopen the previous app. Saved sign-in is neither deleted nor replaced. Installing this fix from an older updater can still require one manual reopen; the older running binary cannot acquire the new restart behavior until it has been updated. A Windows-required restart is reported separately from successful completion.
+
+Message/request alert history is persistent and credential-scoped. Initial synchronization/migration establishes a silent baseline, later arrivals are announced once, and IDs are retained when a notification leaves the current feed. Pruned history advances its timestamp floor so old items cannot become new again. No titles or message bodies are stored in the Windows ledger. Software update banners are announced once per newer version, across app restarts; manual Software updates remains available.
 
 Closing the window leaves the app in the notification area. Enable **Desktop alerts** to poll messages/requests every 30 seconds while it runs; **Quit** stops checks. Windows notification settings/Focus Assist may suppress banners. Update checks run periodically while signed in, and **Software updates** is always available. Clicking an update banner opens release review. Users can download, cancel, retry, choose **Not now**, or confirm installation after saving their work.
 

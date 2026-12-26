@@ -10,7 +10,6 @@ internal sealed class MainWindow : Form
     readonly WebView2 web = new() { Dock = DockStyle.Fill };
     readonly NotifyIcon tray = new();
     readonly System.Windows.Forms.Timer timer = new() { Interval = 30000 };
-    readonly HashSet<string> seen = [];
     readonly ToolStripStatusLabel status = new("Connecting…");
     readonly bool smoke;
     bool exiting, busy, renewing, signingOut, alerts, updateBalloon;
@@ -75,7 +74,7 @@ internal sealed class MainWindow : Form
             {
                 if (e.Request.Method == "POST" && (e.Request.Uri == AppIdentity.Origin + "/api/admin/auth/logout" || e.Request.Uri == AppIdentity.Origin + "/api/portal/auth/logout"))
                 {
-                    signingOut = true; generation++; seen.Clear();
+                    signingOut = true; generation++;
                     try { await ApiClient.SignOut(); } catch { }
                 }
             };
@@ -159,23 +158,26 @@ internal sealed class MainWindow : Form
                 if (response.StatusCode is System.Net.HttpStatusCode.Unauthorized or System.Net.HttpStatusCode.Forbidden) { DeviceVault.Clear(); status.Text = "Sign-in was revoked. Open Home and sign in again."; return; }
                 response.EnsureSuccessStatusCode();
                 using var data = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-                var retained = new HashSet<string>();
-                foreach (var item in data.RootElement.GetProperty("notifications").EnumerateArray())
+                if (current != generation) return;
+                var items = data.RootElement.GetProperty("notifications").EnumerateArray().ToArray();
+                string? ItemId(JsonElement item) => item.TryGetProperty("key", out var key) ? key.GetString() : item.TryGetProperty("_id", out var id) ? id.GetString() : null;
+                long Timestamp(JsonElement item) => DateTimeOffset.TryParse(item.TryGetProperty("timestamp", out var time) ? time.GetString() : item.TryGetProperty("createdAt", out var created) ? created.GetString() : null, out var parsed) ? parsed.ToUnixTimeMilliseconds() : 0;
+                var history = new AlertHistory(Path.Combine(AppIdentity.DataDirectory, "message-alert-history.json"), token);
+                var fresh = history.Observe(items.Select(item => new AlertItem(ItemId(item) ?? "", Timestamp(item), item.TryGetProperty("isRead", out var read) && read.GetBoolean())), (response.Headers.Date ?? DateTimeOffset.UtcNow).ToUnixTimeMilliseconds());
+                foreach (var item in items)
                 {
-                    var id = item.TryGetProperty("key", out var key) ? key.GetString() : item.GetProperty("_id").GetString();
-                    if (id is null) continue; retained.Add(id);
-                    if (seen.Contains(id) || (item.TryGetProperty("isRead", out var read) && read.GetBoolean()) || current != generation) continue;
+                    var id = ItemId(item);
+                    if (id is null || !fresh.Contains(id) || current != generation) continue;
                     updateBalloon = false;
                     lastAlertPath = item.TryGetProperty("href", out var href) ? href.GetString()! : item.TryGetProperty("linkUrl", out var link) ? link.GetString()! : AppIdentity.StartPath;
                     tray.ShowBalloonTip(10000, item.GetProperty("title").GetString() ?? AppIdentity.Name, item.GetProperty("body").GetString() ?? "You have a new notification.", ToolTipIcon.Info);
                 }
-                if (current == generation) { seen.Clear(); seen.UnionWith(retained); }
             }
             if (DateTime.UtcNow - lastUpdateCheck > TimeSpan.FromHours(6))
             {
                 lastUpdateCheck = DateTime.UtcNow;
                 var release = await WindowsUpdates.Check();
-                if (release is not null && current == generation)
+                if (release is not null && current == generation && new AlertHistory(Path.Combine(AppIdentity.DataDirectory, "update-alert-history.json"), AppIdentity.Id).AnnounceUpdate(release.Code))
                 {
                     updateBalloon = true;
                     lastAlertPath = AppIdentity.StartPath;
@@ -189,7 +191,7 @@ internal sealed class MainWindow : Form
 
     async Task SignOut()
     {
-        signingOut = true; generation++; seen.Clear();
+        signingOut = true; generation++;
         try { await ApiClient.SignOut(); } catch { }
         if (web.CoreWebView2 is not null)
         {

@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-26T00:54:04.935Z",
+  "ownerStartup": {
+    "success": true,
+    "title": "CEL3 Interactive",
+    "source": "https://cel3interactive.com/admin/login",
+    "nodeBridge": false
+  },
+  "clientStartup": {
+    "success": true,
+    "title": "Client Portal — CEL3 Interactive | CEL3 Interactive",
+    "source": "https://cel3interactive.com/portal/auth/login",
+    "nodeBridge": false
+  },
+  "windowsWorkflowAndAlertTestsPassed": true,
+  "encryptedCredentialUnchangedInWorkflowTests": true,
+  "androidNotificationPolicyTests": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0
+  },
+  "signedInFutureVersionUpgradeCycle": "Not performed; legacy updater requires one manual reopen to acquire this fix."
+}

@@ -1,5 +1,7 @@
 # App Hub integration reports
 
+December 25, 2026: [Windows automatic reopening after future updates and persistent native notification deduplication](update-behavior.md), published for both owner/client Windows and Android apps.
+
 December 25, 2026: [Removed redundant install links from all owner/client app views and published updated Android and Windows packages](install-link-removal.md).
 
 December 24, 2026: [Native Windows Owner Console and Client Portal, MSI installers, signed in-app updates and verification evidence](cel3-windows-integration-report.md). Both listings are public beta; Mac native distribution is deferred.

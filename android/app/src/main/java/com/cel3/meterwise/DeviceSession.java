@@ -90,5 +90,6 @@ final class DeviceSession {
         String token = new JSONObject(response.body).getString("token");
         if (!token.matches("[a-f0-9]{64}")) throw new IOException("Invalid device credential");
         save(c, token, current);
+        NativeNotifications.begin(c, token);
     }
 }

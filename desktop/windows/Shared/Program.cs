@@ -6,6 +6,12 @@ internal static class Program
     static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
+        if (args.Length == 3 && args[0] == "--apply-update" && int.TryParse(args[2], out var parentId))
+        {
+            try { var message = UpdateRunner.Run(args[1], parentId).GetAwaiter().GetResult(); if (message is not null) MessageBox.Show(message, AppIdentity.Name + " · Software updates"); }
+            catch { MessageBox.Show("Unable to complete the update. Open the app from Start and check Software updates. Your saved sign-in has been kept.", AppIdentity.Name); }
+            return;
+        }
         if (args.SequenceEqual(new[] { "--uninstall-cleanup" }))
         {
             try { ApiClient.SignOut().Wait(TimeSpan.FromSeconds(5)); } catch { }

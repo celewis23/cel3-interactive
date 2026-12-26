@@ -28,16 +28,16 @@ public class HubUpdateWorker extends Worker {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return Result.success();
         try {
             UpdateRelease release = new Cel3Updater(c, HubUpdates.config(c)).check();
-            if (release == null || release.versionCode == prefs.getLong("notifiedCode", 0)) return Result.success();
+            if (release == null || release.versionCode <= prefs.getLong("notifiedCode", 0)) return Result.success();
             NotificationManager manager = c.getSystemService(NotificationManager.class);
             manager.createNotificationChannel(new NotificationChannel("cel3-updates", "Application updates", NotificationManager.IMPORTANCE_DEFAULT));
             if (!manager.areNotificationsEnabled() || manager.getNotificationChannel("cel3-updates").getImportance() == NotificationManager.IMPORTANCE_NONE) return Result.success();
+            if (!HubUpdates.claimAnnouncement(c, release.versionCode)) return Result.success();
             PendingIntent update = PendingIntent.getActivity(c, 3103, new Intent(c, UpdateActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             PendingIntent later = PendingIntent.getBroadcast(c, 3104, new Intent(c, UpdateLaterReceiver.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             manager.notify(3103, new NotificationCompat.Builder(c, "cel3-updates").setSmallIcon(android.R.drawable.stat_sys_download_done)
                 .setContentTitle("Update available: " + release.versionName).setContentText("Review release notes and choose when to install.")
-                .setContentIntent(update).setAutoCancel(true).addAction(0, "Update now", update).addAction(0, "Not now", later).build());
-            prefs.edit().putLong("notifiedCode", release.versionCode).commit();
+                .setContentIntent(update).setAutoCancel(true).setOnlyAlertOnce(true).addAction(0, "Update now", update).addAction(0, "Not now", later).build());
             return Result.success();
         } catch (SecurityException error) { return Result.failure(); }
         catch (Exception error) { return getRunAttemptCount() < 3 ? Result.retry() : Result.failure(); }

@@ -11,6 +11,7 @@ import androidx.work.*;
 import org.json.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.time.Instant;
 
 /** Best-effort background delivery; Android may defer work during Doze. */
 public class NativeNotifications extends Worker {
@@ -23,6 +24,10 @@ public class NativeNotifications extends Worker {
     static void refresh(Context c) {
         WorkManager.getInstance(c).enqueueUniqueWork("cel3-client-alerts-now", ExistingWorkPolicy.KEEP,
             new OneTimeWorkRequest.Builder(NativeNotifications.class).setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).build());
+    }
+    static synchronized void begin(Context c, String token) throws Exception {
+        if (!token.equals(DeviceSession.token(c))) return;
+        if (!c.getSharedPreferences("cel3-alerts", Context.MODE_PRIVATE).edit().putInt("historyVersion", 2).putString("scope", scope(token)).putLong("baseline", System.currentTimeMillis()).putString("history", "{}").commit()) throw new java.io.IOException("Unable to save alert baseline");
     }
     static void cancel(Context c) {
         WorkManager.getInstance(c).cancelUniqueWork("cel3-client-alerts"); WorkManager.getInstance(c).cancelUniqueWork("cel3-client-alerts-now");
@@ -41,22 +46,42 @@ public class NativeNotifications extends Worker {
             if (response.status == 401 || response.status == 403) { DeviceSession.clear(c); return Result.success(); }
             if (response.status != 200) return Result.retry();
             JSONArray items = new JSONObject(response.body).getJSONArray("notifications");
+            synchronized (NativeNotifications.class) {
+            if (!token.equals(DeviceSession.token(c))) return Result.success();
             SharedPreferences prefs = c.getSharedPreferences("cel3-alerts", Context.MODE_PRIVATE);
-            Set<String> seen = new HashSet<>(prefs.getStringSet("seen", Collections.emptySet()));
-            Set<String> retained = new HashSet<>();
+            String scope = scope(token);
+            boolean initialized = prefs.getInt("historyVersion", 0) == 2 && scope.equals(prefs.getString("scope", ""));
+            Map<String, Long> seen = new HashMap<>();
+            if (initialized) {
+                JSONObject stored = new JSONObject(prefs.getString("history", "{}"));
+                for (Iterator<String> keys = stored.keys(); keys.hasNext();) { String key = keys.next(); seen.put(key, stored.optLong(key)); }
+            }
+            NotificationHistory history = new NotificationHistory(initialized, prefs.getLong("baseline", 0), seen);
+            List<NotificationHistory.Item> batch = new ArrayList<>();
+            for (int i = 0; i < items.length(); i++) {
+                JSONObject item = items.getJSONObject(i); long timestamp = 0;
+                try { timestamp = Instant.parse(item.optString("timestamp", item.optString("createdAt"))).toEpochMilli(); } catch (Exception ignored) { }
+                batch.add(new NotificationHistory.Item(item.optString("key", item.optString("_id", item.optString("id"))), timestamp, item.optBoolean("isRead", false)));
+            }
+            Set<String> fresh = history.observe(batch, System.currentTimeMillis());
+            JSONObject stored = new JSONObject(history.seen);
+            if (!prefs.edit().putInt("historyVersion", 2).putString("scope", scope).putBoolean("initialized", true).putLong("baseline", history.baseline).putString("history", stored.toString()).remove("seen").commit()) return Result.retry();
             for (int i = 0; i < items.length(); i++) {
                 JSONObject item = items.getJSONObject(i); String id = item.optString("key", item.optString("_id", item.optString("id")));
-                if (id.isEmpty()) continue; retained.add(id);
-                if (seen.contains(id) || item.optBoolean("isRead", false)) continue;
+                if (!fresh.contains(id) || !token.equals(DeviceSession.token(c))) continue;
                 String href = item.optString("href", item.optString("linkUrl", BuildConfig.START_PATH));
                 Intent launch = new Intent(c, ConsoleActivity.class).putExtra("path", href);
                 PendingIntent intent = PendingIntent.getActivity(c, id.hashCode(), launch, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 manager.notify(id, 0, new NotificationCompat.Builder(c, "cel3-messages").setSmallIcon(android.R.drawable.ic_dialog_email)
                     .setContentTitle(item.optString("title", "CEL3 Interactive")).setContentText(item.optString("body"))
-                    .setContentIntent(intent).setAutoCancel(true).setVisibility(NotificationCompat.VISIBILITY_PRIVATE).build());
+                    .setContentIntent(intent).setAutoCancel(true).setOnlyAlertOnce(true).setVisibility(NotificationCompat.VISIBILITY_PRIVATE).build());
             }
-            if (token.equals(DeviceSession.token(c))) prefs.edit().putStringSet("seen", retained).commit();
+            }
             return Result.success();
         } catch (Exception error) { return getRunAttemptCount() < 3 ? Result.retry() : Result.failure(); }
+    }
+    private static String scope(String token) throws Exception {
+        byte[] hash = java.security.MessageDigest.getInstance("SHA-256").digest(token.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        StringBuilder result = new StringBuilder(); for (byte b : hash) result.append(String.format(java.util.Locale.ROOT, "%02x", b & 255)); return result.toString();
     }
 }

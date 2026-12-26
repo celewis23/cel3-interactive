@@ -1,5 +1,3 @@
-using System.Diagnostics;
-
 namespace Cel3.Desktop;
 
 internal sealed class UpdateWindow : Form
@@ -25,7 +23,12 @@ internal sealed class UpdateWindow : Form
     async Task Check()
     {
         action.Enabled = false; notes.Text = "Checking for compatible Windows updates…";
-        try { release = await WindowsUpdates.Check(); if (closed) return; notes.Text = release is null ? "No newer compatible release is available." : "Version " + release.VersionName + Environment.NewLine + Environment.NewLine + release.Notes + Environment.NewLine + Environment.NewLine + "Save your work before installing. Windows will show the installation progress."; action.Text = release is null ? "Check again" : "Download update"; }
+        try {
+            release = await WindowsUpdates.Check(); if (closed) return;
+            if (release is not null) new AlertHistory(Path.Combine(AppIdentity.DataDirectory, "update-alert-history.json"), AppIdentity.Id).AnnounceUpdate(release.Code);
+            notes.Text = release is null ? "No newer compatible release is available." : "Version " + release.VersionName + Environment.NewLine + Environment.NewLine + release.Notes + Environment.NewLine + Environment.NewLine + "Save your work before installing. Windows will show the installation progress and the app will reopen afterward.";
+            action.Text = release is null ? "Check again" : "Download update";
+        }
         catch { if (!closed) notes.Text = "Unable to check for updates. Check your connection and sign-in, then try again."; }
         finally { if (!closed) action.Enabled = true; }
     }
@@ -45,10 +48,8 @@ internal sealed class UpdateWindow : Form
             var current = await WindowsUpdates.Check();
             if (current is null || current.Id != release!.Id) { ready = null; await Check(); return; }
             await WindowsUpdates.VerifyFile(ready!, current);
-            if (MessageBox.Show(this, "Save your work before continuing. Close this app and start the Windows update installer now?", AppIdentity.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-            var start = new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "msiexec.exe")) { UseShellExecute = false };
-            start.ArgumentList.Add("/i"); start.ArgumentList.Add(ready!); start.ArgumentList.Add("/passive"); start.ArgumentList.Add("/norestart");
-            Process.Start(start); Close(); parent.ExitForUpdate();
+            if (MessageBox.Show(this, "Save your work before continuing. Close this app and install the update now? The app will reopen afterward using your saved sign-in.", AppIdentity.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            UpdateRunner.Start(current, ready!); Close(); parent.ExitForUpdate();
         }
         catch { if (!closed) notes.Text = "Unable to authorize or start the installer. Check again before installing."; }
         finally { if (!closed) action.Enabled = true; }

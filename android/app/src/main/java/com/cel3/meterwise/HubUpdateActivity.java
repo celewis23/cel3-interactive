@@ -37,7 +37,7 @@ public class HubUpdateActivity extends Activity {
         new Thread(() -> {
             try {
                 UpdateRelease found = updater.check();
-                ui(() -> { release = found; status.setText(found == null ? "No newer compatible release is available." : found.versionName + "\n\n" + found.notes + "\n\nSave your work before installing."); action.setText(found == null ? "Check again" : "Download update"); action.setEnabled(true); });
+                ui(() -> { release = found; if (found != null) HubUpdates.claimAnnouncement(this, found.versionCode); status.setText(found == null ? "No newer compatible release is available." : found.versionName + "\n\n" + found.notes + "\n\nSave your work before installing."); action.setText(found == null ? "Check again" : "Download update"); action.setEnabled(true); });
             } catch (Exception error) { failed("Unable to check for updates. Check your connection and try again."); }
         }).start();
     }
