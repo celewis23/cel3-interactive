@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-26T00:06:33.511Z",
+  "results": [
+    {
+      "device": "Windows",
+      "route": "/admin/login",
+      "redundantInstallLinkAbsent": true
+    },
+    {
+      "device": "Windows",
+      "route": "/portal/auth/login",
+      "redundantInstallLinkAbsent": true
+    },
+    {
+      "device": "Android",
+      "route": "/admin/login",
+      "redundantInstallLinkAbsent": true
+    },
+    {
+      "device": "Android",
+      "route": "/portal/auth/login",
+      "redundantInstallLinkAbsent": true
+    },
+    {
+      "device": "iPhone/PWA",
+      "route": "/admin/login",
+      "redundantInstallLinkAbsent": true
+    },
+    {
+      "device": "iPhone/PWA",
+      "route": "/portal/auth/login",
+      "redundantInstallLinkAbsent": true
+    }
+  ],
+  "appHubInstallOptionsRetained": true,
+  "privateAccountRecordsAccessed": false
+}

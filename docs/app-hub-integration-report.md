@@ -1,5 +1,7 @@
 # App Hub integration reports
 
+December 25, 2026: [Removed redundant install links from all owner/client app views and published updated Android and Windows packages](install-link-removal.md).
+
 December 24, 2026: [Native Windows Owner Console and Client Portal, MSI installers, signed in-app updates and verification evidence](cel3-windows-integration-report.md). Both listings are public beta; Mac native distribution is deferred.
 
 December 23, 2026 follow-up: [owner download access, client screenshot gallery, and shared navigation contrast](app-store-refinements.md).

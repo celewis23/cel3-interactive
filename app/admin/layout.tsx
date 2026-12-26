@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import AdminShell from "./AdminShell";
-import PwaInstall from "@/components/apps/PwaInstall";
 
 export const metadata: Metadata = {
   manifest: "/admin/manifest.webmanifest",
@@ -8,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <AdminShell><PwaInstall owner />{children}</AdminShell>;
+  return <AdminShell>{children}</AdminShell>;
 }
