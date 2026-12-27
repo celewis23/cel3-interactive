@@ -5,6 +5,7 @@ import { sanityServer } from "@/lib/sanityServer";
 import { sanityWriteClient } from "@/lib/sanity.write";
 import { randomUUID as uuidv4 } from "node:crypto";
 import { Resend } from "resend";
+import type { TicketNote } from "@/lib/portal/ticketNotes";
 
 export const runtime = "nodejs";
 
@@ -12,7 +13,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? "noreply@cel3interactive.com";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://cel3interactive.com";
 
-type TicketNote = { _key: string; text: string; createdAt: string };
+const htmlText = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 const STATUS_LABELS: Record<string, string> = {
   submitted: "Submitted",
@@ -48,6 +49,7 @@ async function handleActivityPATCH(
       `*[_type == "clientPortalTicket" && _id == $id][0]{ title, status, clientEmail, ticketNotes, adminNotes }`,
       { id }
     );
+    if (!current) return NextResponse.json({ error: "Request not found" }, { status: 404 });
 
     let mutation = sanityWriteClient.patch(id).set({ updatedAt: now });
 
@@ -58,7 +60,7 @@ async function handleActivityPATCH(
 
     let newNote: TicketNote | null = null;
     if ("noteText" in body && typeof body.noteText === "string" && body.noteText.trim()) {
-      newNote = { _key: uuidv4(), text: body.noteText.trim(), createdAt: now };
+      newNote = { _key: uuidv4(), text: body.noteText.trim(), createdAt: now, authorType: "team", authorName: "CEL3 team" };
       mutation = mutation
         .setIfMissing({ ticketNotes: [] })
         .insert("after", "ticketNotes[-1]", [newNote]);
@@ -68,22 +70,20 @@ async function handleActivityPATCH(
 
     if (nextStatus && current && current.status !== nextStatus && current.clientEmail) {
       const notes = [...(current.ticketNotes ?? []), ...(newNote ? [newNote] : [])].reverse();
-      const legacyNote = current.adminNotes && notes.length === 0 ? current.adminNotes : null;
+      const legacyNote = current.adminNotes || null;
 
       const notesHtml = notes.length || legacyNote
         ? `
           <div style="margin-top:16px">
-            <p style="margin:0 0 8px;color:#888;font-size:12px;text-transform:uppercase;letter-spacing:.04em">Team Notes</p>
-            ${legacyNote ? `<div style="padding:10px 12px;margin-bottom:8px;background:#f6f7f9;border-radius:8px;font-size:13px;white-space:pre-wrap">${legacyNote}</div>` : ""}
-            ${notes.map((note) => `<div style="padding:10px 12px;margin-bottom:8px;background:#f6f7f9;border-radius:8px;font-size:13px;white-space:pre-wrap">${note.text}</div>`).join("")}
+            <p style="margin:0 0 8px;color:#888;font-size:12px;text-transform:uppercase;letter-spacing:.04em">Notes and Replies</p>
+            ${legacyNote ? `<div style="padding:10px 12px;margin-bottom:8px;background:#f6f7f9;border-radius:8px;font-size:13px;white-space:pre-wrap">${htmlText(legacyNote)}</div>` : ""}
+            ${notes.map((note) => `<div style="padding:10px 12px;margin-bottom:8px;background:#f6f7f9;border-radius:8px;font-size:13px;white-space:pre-wrap"><strong>${note.authorType === "client" ? "Client reply" : "CEL3 team"}</strong>\n${htmlText(note.text)}</div>`).join("")}
           </div>
         `
         : "";
-      const notesText = notes.length
-        ? `\n\nTeam Notes:\n${notes.map((note) => `- ${note.text}`).join("\n")}`
-        : legacyNote
-          ? `\n\nTeam Notes:\n- ${legacyNote}`
-          : "";
+      const notesText = notes.length || legacyNote
+        ? `\n\nNotes and replies:\n${legacyNote ? `- CEL3 team: ${legacyNote}\n` : ""}${notes.map((note) => `- ${note.authorType === "client" ? "Client reply" : "CEL3 team"}: ${note.text}`).join("\n")}`
+        : "";
 
       resend.emails.send({
         from: FROM_EMAIL,
@@ -93,7 +93,7 @@ async function handleActivityPATCH(
           <div style="font-family:sans-serif;max-width:540px;margin:0 auto">
             <h2 style="margin:0 0 8px;font-size:18px">Your request status changed</h2>
             <p style="margin:0 0 16px;color:#555;font-size:14px">
-              <strong>${current.title}</strong> is now <strong>${formatStatus(nextStatus)}</strong>.
+              <strong>${htmlText(current.title)}</strong> is now <strong>${htmlText(formatStatus(nextStatus))}</strong>.
             </p>
             ${notesHtml}
             <a href="${APP_URL}/portal/requests"

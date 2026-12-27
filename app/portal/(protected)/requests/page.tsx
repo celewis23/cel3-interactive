@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LEGACY_NOTE_KEY, REQUEST_REPLY_MAX_LENGTH, mergeRequestUpdates, replyPreview, type TicketNote } from "@/lib/portal/ticketNotes";
 
 type PortalProject = { _id: string; name: string; status: string };
-type TicketNote = { _key: string; text: string; createdAt: string };
 type TicketAttachment = { _key?: string; name: string; webViewLink?: string | null };
 type PortalTicket = {
   _id: string;
@@ -70,6 +70,21 @@ export default function PortalRequestsPage() {
   }
 
   useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    let active = true;
+    const refresh = async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch("/api/portal/tickets", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active) setTickets(previous => mergeRequestUpdates(previous, data.tickets ?? []));
+      } catch { /* Keep the current view and draft during temporary outages. */ }
+    };
+    const timer = window.setInterval(refresh, 20000);
+    window.addEventListener("focus", refresh);
+    return () => { active = false; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -196,7 +211,7 @@ export default function PortalRequestsPage() {
             onBack={() => setPanel("list")}
           />
         ) : selectedTicket ? (
-          <TicketDetailPanel ticket={selectedTicket} onBack={() => setPanel("list")} onNewRequest={startNewRequest} />
+          <TicketDetailPanel key={selectedTicket._id} ticket={selectedTicket} onUpdate={updated => setTickets(previous => previous.map(ticket => ticket._id === updated._id ? updated : ticket))} onBack={() => setPanel("list")} onNewRequest={startNewRequest} />
         ) : (
           <div className="flex flex-1 items-center justify-center text-sm text-white/30">
             Select a request or create a new one.
@@ -340,16 +355,37 @@ function NewRequestPanel({
 
 function TicketDetailPanel({
   ticket,
+  onUpdate,
   onBack,
   onNewRequest,
 }: {
   ticket: PortalTicket;
+  onUpdate: (ticket: PortalTicket) => void;
   onBack: () => void;
   onNewRequest: () => void;
 }) {
   const notes: TicketNote[] = ticket.ticketNotes ?? [];
-  const legacyNote = ticket.adminNotes && notes.length === 0 ? ticket.adminNotes : null;
+  const legacyNote = ticket.adminNotes || null;
   const hasNotes = notes.length > 0 || !!legacyNote;
+  const [reply, setReply] = useState("");
+  const [replyTo, setReplyTo] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [replyError, setReplyError] = useState("");
+  const [sent, setSent] = useState(false);
+  const replyId = useRef<string | null>(null);
+  const replyInput = useRef<HTMLTextAreaElement>(null);
+  function respondTo(key: string) { if (sending) return; if (key !== replyTo) replyId.current = null; setReplyTo(key); setSent(false); replyInput.current?.focus(); }
+  async function sendReply(event: React.FormEvent) {
+    event.preventDefault(); if (sending || !reply.trim()) return;
+    setSending(true); setReplyError(""); setSent(false);
+    replyId.current ??= crypto.randomUUID();
+    try {
+      const res = await fetch(`/api/portal/tickets/${encodeURIComponent(ticket._id)}/replies`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: reply.trim(), replyToKey: replyTo, replyId: replyId.current }) });
+      const data = await res.json(); if (!res.ok) throw new Error(data.error || "Unable to send reply");
+      onUpdate(data); setReply(""); setReplyTo(null); replyId.current = null; setSent(true);
+    } catch (error) { setReplyError(error instanceof Error ? error.message : "Unable to send reply"); }
+    finally { setSending(false); }
+  }
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
@@ -419,7 +455,7 @@ function TicketDetailPanel({
         {/* Team notes */}
         <div className="flex w-full shrink-0 flex-col border-t border-white/8 md:w-72 md:border-l md:border-t-0">
           <div className="shrink-0 border-b border-white/8 px-4 py-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/40">Team Notes</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-white/40">Notes &amp; Replies</p>
           </div>
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
             {!hasNotes ? (
@@ -428,20 +464,34 @@ function TicketDetailPanel({
               <>
                 {legacyNote && (
                   <div className="rounded-xl border border-white/8 bg-white/3 p-3">
+                    <p className="mb-1 text-[10px] font-medium text-sky-300">CEL3 team</p>
                     <p className="text-sm text-white/65 whitespace-pre-wrap">{legacyNote}</p>
+                    <button type="button" onClick={() => respondTo(LEGACY_NOTE_KEY)} className="mt-2 text-xs font-medium text-sky-300 hover:text-sky-200">Reply</button>
                   </div>
                 )}
                 {[...notes].reverse().map((note) => (
                   <div key={note._key} className="rounded-xl border border-white/8 bg-white/3 p-3">
+                    <p className={`mb-1 text-[10px] font-medium ${note.authorType === "client" ? "text-emerald-300" : "text-sky-300"}`}>{note.authorType === "client" ? "You" : "CEL3 team"}</p>
                     <p className="text-[10px] text-white/30 mb-1.5">
                       {new Date(note.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                      {" · "}{new Date(note.createdAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
                     </p>
-                    <p className="text-sm text-white/70 whitespace-pre-wrap leading-relaxed">{note.text}</p>
+                    {note.replyToKey && replyPreview(notes, legacyNote, note.replyToKey) && <blockquote className="mb-2 line-clamp-3 border-l-2 border-sky-400/40 pl-2 text-xs text-white/40">{replyPreview(notes, legacyNote, note.replyToKey)}</blockquote>}
+                    <p className="break-words text-sm text-white/70 whitespace-pre-wrap leading-relaxed">{note.text}</p>
+                    {note.authorType !== "client" && <button type="button" onClick={() => respondTo(note._key)} className="mt-2 text-xs font-medium text-sky-300 hover:text-sky-200">Reply</button>}
                   </div>
                 ))}
               </>
             )}
           </div>
+          <form onSubmit={sendReply} className="shrink-0 space-y-2 border-t border-white/8 p-3">
+            {replyTo && <div className="rounded-lg bg-sky-500/10 p-2 text-xs text-sky-200"><p className="font-medium">Replying to a team note</p><p className="mt-1 line-clamp-2 text-white/50">{replyPreview(notes, legacyNote, replyTo)}</p><button type="button" disabled={sending} onClick={() => { setReplyTo(null); replyId.current = null; }} className="mt-1 underline">Cancel reference</button></div>}
+            <label htmlFor="request-reply" className="block text-xs font-medium text-white/60">Reply to CEL3 team</label>
+            <textarea ref={replyInput} id="request-reply" value={reply} disabled={sending} onChange={event => { setReply(event.target.value); replyId.current = null; setSent(false); }} maxLength={REQUEST_REPLY_MAX_LENGTH} rows={3} placeholder="Write your reply or add more details…" className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white outline-none placeholder:text-white/25 focus:border-sky-500/50" />
+            {replyError && <p role="alert" className="text-xs text-red-400">{replyError}</p>}
+            {sent && <p role="status" className="text-xs text-emerald-300">Reply sent to the CEL3 team.</p>}
+            <button type="submit" disabled={sending || !reply.trim()} className="w-full rounded-xl bg-sky-500 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-40">{sending ? "Sending…" : "Send reply"}</button>
+          </form>
         </div>
       </div>
     </div>

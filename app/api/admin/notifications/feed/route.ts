@@ -204,6 +204,18 @@ export async function GET(req: NextRequest) {
         if (requestedKind === "client_request") categoryFailed = true;
       }
     })());
+    jobs.push((async () => {
+      if (requestedKind && requestedKind !== "client_request") return;
+      try {
+        const requests = await sanityServer.fetch<Array<{ _id: string; clientEmail: string | null; ticketNotes: Array<{ _key: string; text: string; createdAt: string; authorType: string }> }>>(
+          `*[_type == "clientPortalTicket" && count(ticketNotes[authorType == "client"]) > 0] | order(updatedAt desc)[0...${categoryView ? 50 : 20}]{_id, clientEmail, "ticketNotes": ticketNotes[authorType == "client"] | order(createdAt desc)[0...5]}`
+        );
+        for (const request of requests) for (const note of request.ticketNotes ?? []) notifications.push({
+          key: `client_request_reply:${request._id}:${note._key}`, kind: "client_request", title: "New reply to client request",
+          body: truncate(`${request.clientEmail || "Client"}: ${note.text}`), href: `/admin/portal-requests?requestId=${encodeURIComponent(request._id)}`, timestamp: note.createdAt,
+        });
+      } catch (error) { console.error("NOTIFICATIONS_FEED_CLIENT_REPLIES_ERR:", error); if (requestedKind === "client_request") categoryFailed = true; }
+    })());
   }
 
   jobs.push((async () => {

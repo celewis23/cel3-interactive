@@ -2,8 +2,8 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { mergeRequestUpdates, replyPreview, type TicketNote } from "@/lib/portal/ticketNotes";
 
-type TicketNote = { _key: string; text: string; createdAt: string };
 type TicketAttachment = { _key?: string; name: string; webViewLink?: string | null };
 type AdminPortalTicket = {
   _id: string;
@@ -83,6 +83,21 @@ function AdminPortalRequestsContent() {
   }
 
   useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    let active = true;
+    const refresh = async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch("/api/admin/portal-requests", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active) setTickets(previous => mergeRequestUpdates(previous, data.tickets ?? []));
+      } catch { /* Preserve the current view and note draft while offline. */ }
+    };
+    const timer = window.setInterval(refresh, 20000);
+    window.addEventListener("focus", refresh);
+    return () => { active = false; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
+  }, []);
 
   useEffect(() => {
     if (!requestedId) return;
@@ -203,7 +218,7 @@ function RequestDetail({
 
   // Build the notes list: merge legacy adminNotes (if any) as the oldest entry
   const notes: TicketNote[] = ticket.ticketNotes ?? [];
-  const legacyNote = ticket.adminNotes && notes.length === 0 ? ticket.adminNotes : null;
+  const legacyNote = ticket.adminNotes || null;
 
   async function saveStatus() {
     if (status === ticket.status) return;
@@ -320,7 +335,7 @@ function RequestDetail({
         {/* Notes panel */}
         <div className="flex min-h-[280px] w-full shrink-0 flex-col border-t border-white/8 lg:w-80 lg:border-l lg:border-t-0">
           <div className="shrink-0 border-b border-white/8 px-4 py-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/40">Progress Notes</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-white/40">Notes &amp; Replies</p>
           </div>
 
           {/* Notes list */}
@@ -331,18 +346,20 @@ function RequestDetail({
               <>
                 {legacyNote && (
                   <div className="rounded-xl border border-white/8 bg-white/3 p-3">
-                    <p className="text-xs text-white/25 mb-1">Legacy note</p>
+                    <p className="text-xs text-sky-300 mb-1">CEL3 team · Legacy note</p>
                     <p className="text-sm text-white/70 whitespace-pre-wrap">{legacyNote}</p>
                   </div>
                 )}
                 {[...notes].reverse().map((note) => (
                   <div key={note._key} className="rounded-xl border border-white/8 bg-white/3 p-3">
+                    <p className={`mb-1 text-xs font-medium ${note.authorType === "client" ? "text-emerald-300" : "text-sky-300"}`}>{note.authorType === "client" ? `Client · ${note.authorName || ticket.clientEmail || "Client"}` : "CEL3 team"}</p>
                     <p className="text-xs text-white/30 mb-1.5">
                       {new Date(note.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                       {" · "}
                       {new Date(note.createdAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
                     </p>
-                    <p className="text-sm text-white/75 whitespace-pre-wrap leading-relaxed">{note.text}</p>
+                    {note.replyToKey && replyPreview(notes, legacyNote, note.replyToKey) && <blockquote className="mb-2 line-clamp-3 border-l-2 border-sky-400/40 pl-2 text-xs text-white/40">{replyPreview(notes, legacyNote, note.replyToKey)}</blockquote>}
+                    <p className="break-words text-sm text-white/75 whitespace-pre-wrap leading-relaxed">{note.text}</p>
                   </div>
                 ))}
               </>
