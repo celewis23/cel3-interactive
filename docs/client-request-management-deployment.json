@@ -1,0 +1,41 @@
+{
+  "id": "dpl_3BGWRa5hSPLxzvkfdANkaiHgudHS",
+  "url": "cel3-interactive-6ddae1zdq-cls-projects-d55444a4.vercel.app",
+  "base": "dpl_CXbntnenfrqTmh7Cx34d5Mietp33",
+  "readyState": "READY",
+  "verifiedAt": "2026-12-28T17:42:29.480Z",
+  "unauthenticatedWriteRejected": true,
+  "testsPassed": 25,
+  "typecheckPassed": true,
+  "ownerApiAndHelperLintPassed": true,
+  "browserChecks": [
+    {
+      "width": 390,
+      "bulkOptIn": true,
+      "confirmation": true,
+      "emailChoice": true,
+      "partialFailureRetry": true,
+      "teamEdit": true,
+      "editDraftRetained": true,
+      "legacyEdit": true,
+      "removalConfirmed": true,
+      "clientRepliesPreserved": true,
+      "clientViewUpdated": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "bulkOptIn": true,
+      "confirmation": true,
+      "emailChoice": true,
+      "partialFailureRetry": true,
+      "teamEdit": true,
+      "editDraftRetained": true,
+      "legacyEdit": true,
+      "removalConfirmed": true,
+      "clientRepliesPreserved": true,
+      "clientViewUpdated": true,
+      "noOverflow": true
+    }
+  ]
+}

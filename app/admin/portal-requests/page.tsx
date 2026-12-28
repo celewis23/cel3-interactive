@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { mergeRequestUpdates, replyPreview, type TicketNote } from "@/lib/portal/ticketNotes";
+import { LEGACY_NOTE_KEY, REQUEST_REPLY_MAX_LENGTH, mergeRequestUpdates, replyPreview, type TicketNote } from "@/lib/portal/ticketNotes";
 
 type TicketAttachment = { _key?: string; name: string; webViewLink?: string | null };
 type AdminPortalTicket = {
@@ -60,29 +60,36 @@ function AdminPortalRequestsContent() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [error, setError] = useState("");
+  const [bulkMode, setBulkMode] = useState(false);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
+  const [bulkStatus, setBulkStatus] = useState("");
+  const [notifyClients, setNotifyClients] = useState(true);
+  const [confirmBulk, setConfirmBulk] = useState(false);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkMessage, setBulkMessage] = useState("");
+  const selectedRequests = tickets.filter(ticket => checkedIds.includes(ticket._id));
+  const allChecked = tickets.length > 0 && selectedRequests.length === tickets.length;
 
-  async function load() {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/admin/portal-requests");
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to load requests");
-      const list: AdminPortalTicket[] = data.tickets ?? [];
-      setTickets(list);
-      if (requestedId && list.some((ticket) => ticket._id === requestedId)) {
-        setSelectedId(requestedId);
-        setMobileDetailOpen(true);
-      } else if (list.length > 0 && !selectedId) {
-        setSelectedId(list[0]._id);
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const res = await fetch("/api/admin/portal-requests");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to load requests");
+        if (!active) return;
+        const list: AdminPortalTicket[] = data.tickets ?? [];
+        setTickets(previous => mergeRequestUpdates(previous, list));
+        setSelectedId(previous => previous ?? list[0]?._id ?? null);
+      } catch (err) {
+        if (active) setError(err instanceof Error ? err.message : "Failed to load requests");
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load requests");
-    } finally {
-      setLoading(false);
     }
-  }
-
-  useEffect(() => { void load(); }, []);
+    void load();
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     let active = true;
     const refresh = async () => {
@@ -99,15 +106,50 @@ function AdminPortalRequestsContent() {
     return () => { active = false; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
   }, []);
 
+  const requestedExists = tickets.some(ticket => ticket._id === requestedId);
   useEffect(() => {
     if (!requestedId) return;
-    if (!tickets.some((ticket) => ticket._id === requestedId)) return;
-    setSelectedId(requestedId);
-    setMobileDetailOpen(true);
-  }, [requestedId, tickets]);
+    if (!requestedExists) return;
+    const timer = window.setTimeout(() => { setSelectedId(requestedId); setMobileDetailOpen(true); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [requestedId, requestedExists]);
+
+  function toggleChecked(id: string) {
+    setCheckedIds(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id]);
+    setBulkMessage("");
+  }
+
+  async function applyBulkStatus() {
+    if (bulkBusy || !bulkStatus || !selectedRequests.length) return;
+    const targets = [...selectedRequests];
+    setBulkBusy(true);
+    setConfirmBulk(false);
+    setBulkMessage(`Updating ${targets.length} requests…`);
+    const failures: string[] = [];
+    let succeeded = 0;
+    let emailWarnings = 0;
+    for (let index = 0; index < targets.length; index += 3) {
+      await Promise.all(targets.slice(index, index + 3).map(async ticket => {
+        try {
+          const res = await fetch(`/api/admin/portal-requests/${encodeURIComponent(ticket._id)}`, {
+            method: "PATCH", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: bulkStatus, notifyClients }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Update failed");
+          handleTicketUpdate(data);
+          succeeded++;
+          if (data.emailWarning) emailWarnings++;
+        } catch { failures.push(ticket._id); }
+      }));
+    }
+    setCheckedIds(failures);
+    setBulkBusy(false);
+    setBulkMessage(`${succeeded} of ${targets.length} requests saved.${failures.length ? ` ${failures.length} failed and remain selected. Try again to retry them.` : ""}${emailWarnings ? ` Client email could not be sent for ${emailWarnings} requests.` : ""}`);
+  }
 
   function handleTicketUpdate(updated: AdminPortalTicket) {
-    setTickets((prev) => prev.map((t) => (t._id === updated._id ? updated : t)));
+    setTickets(previous => previous.map(ticket => ticket._id === updated._id ? mergeRequestUpdates([ticket], [updated])[0] : ticket));
   }
 
   const selected = tickets.find((t) => t._id === selectedId) ?? null;
@@ -138,7 +180,26 @@ function AdminPortalRequestsContent() {
         <div className="border-b border-white/8 px-4 py-4">
           <h1 className="text-base font-semibold text-white">Client Requests</h1>
           <p className="mt-0.5 text-xs text-white/35">{tickets.length} total</p>
+          <button type="button" disabled={bulkBusy} aria-expanded={bulkMode} onClick={() => { setBulkMode(value => !value); setCheckedIds([]); setConfirmBulk(false); setBulkMessage(""); }} className="mt-3 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-sky-300 disabled:opacity-40">{bulkMode ? "Done" : "Bulk edit"}</button>
         </div>
+
+        {bulkMode && <div className="shrink-0 space-y-3 border-b border-white/10 bg-sky-500/5 p-3">
+          <label className="flex items-center gap-2 text-xs text-white/75"><input type="checkbox" checked={allChecked} disabled={bulkBusy || !tickets.length} onChange={() => { setCheckedIds(allChecked ? [] : tickets.map(ticket => ticket._id)); setBulkMessage(""); }} />Select all visible</label>
+          <p className="text-xs text-white/50">{selectedRequests.length} selected</p>
+          <label className="block text-xs text-white/70">New status<select aria-label="Bulk status" value={bulkStatus} disabled={bulkBusy} onChange={event => { setBulkStatus(event.target.value); setConfirmBulk(false); }} className="mt-1 w-full rounded-lg border border-white/15 bg-black p-2 text-sm text-white [color-scheme:dark]"><option value="">Choose status…</option>{STATUS_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+          <label className="flex items-center gap-2 text-xs text-white/70"><input type="checkbox" checked={notifyClients} disabled={bulkBusy} onChange={event => { setNotifyClients(event.target.checked); setConfirmBulk(false); }} />Email clients about status changes</label>
+          <div className="flex flex-wrap gap-2"><button type="button" disabled={bulkBusy || !selectedRequests.length || !bulkStatus} onClick={() => setConfirmBulk(true)} className="rounded-lg bg-sky-500 px-3 py-2 text-xs font-semibold text-black disabled:opacity-40">{bulkBusy ? "Updating…" : "Apply status"}</button><button type="button" disabled={bulkBusy || !selectedRequests.length} onClick={() => { setCheckedIds([]); setConfirmBulk(false); }} className="px-2 py-2 text-xs text-white/65 disabled:opacity-40">Clear selection</button></div>
+        </div>}
+        {bulkMessage && <p role="status" className="shrink-0 p-3 text-xs text-sky-200">{bulkMessage}</p>}
+        {confirmBulk && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"><div role="alertdialog" aria-modal="true" aria-labelledby="bulk-confirm-title" onKeyDown={event => {
+          if (event.key === "Escape") setConfirmBulk(false);
+          if (event.key === "Tab") {
+            const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>("button");
+            const first = buttons[0], last = buttons[buttons.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+          }
+        }} className="w-full max-w-sm space-y-4 rounded-2xl border border-white/15 bg-slate-950 p-5 text-white"><h2 id="bulk-confirm-title" className="font-semibold">Change {selectedRequests.length} requests to {STATUS_OPTIONS.find(option => option.value === bulkStatus)?.label}?</h2><p className="text-sm text-white/65">{notifyClients ? "Clients with an email address will be emailed for requests whose status changes." : "No client emails will be sent."} Requests already at this status will stay unchanged.</p><div className="flex flex-wrap gap-3"><button type="button" autoFocus onClick={() => setConfirmBulk(false)} className="rounded-lg border border-white/20 px-3 py-2 text-sm">Cancel</button><button type="button" onClick={() => void applyBulkStatus()} className="rounded-lg bg-sky-500 px-3 py-2 text-sm font-semibold text-black">Confirm status change</button></div></div></div>}
 
         {error && (
           <div className="mx-3 mt-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs p-3">{error}</div>
@@ -151,11 +212,12 @@ function AdminPortalRequestsContent() {
             <div className="px-4 py-8 text-center text-xs text-white/30">No requests yet.</div>
           ) : (
             tickets.map((ticket) => (
+              <div key={ticket._id} className="flex items-center">
+                {bulkMode && <input type="checkbox" aria-label={`Select ${ticket.title}`} checked={checkedIds.includes(ticket._id)} disabled={bulkBusy} onChange={() => toggleChecked(ticket._id)} className="ml-3 shrink-0" />}
               <button
-                key={ticket._id}
                 type="button"
                 onClick={() => selectTicket(ticket._id)}
-                className={`w-full border-l-2 px-4 py-3 text-left transition-colors lg:py-3 ${
+                className={`min-w-0 flex-1 border-l-2 px-4 py-3 text-left transition-colors lg:py-3 ${
                   selectedId === ticket._id
                     ? "bg-white/6 border-sky-400"
                     : "border-transparent hover:bg-white/3"
@@ -177,6 +239,7 @@ function AdminPortalRequestsContent() {
                   </div>
                 </div>
               </button>
+              </div>
             ))
           )}
         </div>
@@ -190,6 +253,7 @@ function AdminPortalRequestsContent() {
             ticket={selected}
             onUpdate={handleTicketUpdate}
             onBack={returnToList}
+            disabled={bulkBusy}
           />
         ) : (
           <div className="flex flex-1 items-center justify-center text-sm text-white/30">
@@ -205,16 +269,24 @@ function RequestDetail({
   ticket,
   onUpdate,
   onBack,
+  disabled,
 }: {
   ticket: AdminPortalTicket;
   onUpdate: (updated: AdminPortalTicket) => void;
   onBack: () => void;
+  disabled: boolean;
 }) {
-  const [status, setStatus] = useState(ticket.status);
+  const [statusDraft, setStatus] = useState<string | null>(null);
+  const status = statusDraft ?? ticket.status;
   const [noteText, setNoteText] = useState("");
   const [savingStatus, setSavingStatus] = useState(false);
   const [savingNote, setSavingNote] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [noteEditor, setNoteEditor] = useState<{ key: string; action: "edit" | "remove"; original: string } | null>(null);
+  const [editedText, setEditedText] = useState("");
+  const [savingEdit, setSavingEdit] = useState(false);
+  const busy = disabled || savingStatus || savingNote || savingEdit;
 
   // Build the notes list: merge legacy adminNotes (if any) as the oldest entry
   const notes: TicketNote[] = ticket.ticketNotes ?? [];
@@ -232,12 +304,45 @@ function RequestDetail({
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to update status");
-      onUpdate({ ...ticket, ...data, status });
+      onUpdate(data);
+      setStatus(null);
+      setNotice(data.emailWarning || "Status saved.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update status");
     } finally {
       setSavingStatus(false);
     }
+  }
+
+  function openNoteEditor(key: string, original: string, action: "edit" | "remove") {
+    setNoteEditor({ key, original, action });
+    setEditedText(original);
+    setError("");
+    setNotice("");
+  }
+
+  async function saveNoteChange(event: React.FormEvent) {
+    event.preventDefault();
+    if (!noteEditor || busy) return;
+    setSavingEdit(true);
+    setError("");
+    try {
+      const res = await fetch(`/api/admin/portal-requests/${encodeURIComponent(ticket._id)}`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ noteChange: { key: noteEditor.key, action: noteEditor.action, expectedText: noteEditor.original, ...(noteEditor.action === "edit" ? { text: editedText.trim() } : {}) } }),
+      });
+      const data = await res.json();
+      if (!res.ok && data.ticket) onUpdate(data.ticket);
+      if (!res.ok) throw new Error(data.error || "Failed to change note");
+      onUpdate(data);
+      setNotice(noteEditor.action === "edit" ? "Note updated." : "Note removed. Client replies have been kept.");
+      setNoteEditor(null);
+    } catch (error) { setError(error instanceof Error ? error.message : "Failed to change note"); }
+    finally { setSavingEdit(false); }
+  }
+
+  function noteControls(key: string, text: string) {
+    return <div className="mt-2 flex gap-3"><button type="button" disabled={busy || !!noteEditor} onClick={() => openNoteEditor(key, text, "edit")} className="text-xs text-sky-300 disabled:opacity-40">Edit note</button><button type="button" disabled={busy || !!noteEditor} onClick={() => openNoteEditor(key, text, "remove")} className="text-xs text-red-300 disabled:opacity-40">Remove note</button></div>;
   }
 
   async function addNote(e: React.FormEvent) {
@@ -288,7 +393,9 @@ function RequestDetail({
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-white/8 px-2 py-0.5 text-xs text-white/50 capitalize">{ticket.priority}</span>
             <select
+              aria-label="Request status"
               value={status}
+              disabled={busy}
               onChange={(e) => setStatus(e.target.value)}
               className="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white outline-none focus:border-sky-500/50 [color-scheme:dark]"
             >
@@ -299,14 +406,15 @@ function RequestDetail({
             <button
               type="button"
               onClick={() => void saveStatus()}
-              disabled={savingStatus || status === ticket.status}
+              disabled={busy || status === ticket.status}
               className="rounded-xl bg-sky-500 px-3 py-1.5 text-sm font-semibold text-black disabled:opacity-40 hover:bg-sky-400 transition-colors"
             >
               {savingStatus ? "Saving…" : "Save"}
             </button>
           </div>
         </div>
-        {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+        {error && !noteEditor && <p role="alert" className="mt-2 text-xs text-red-400">{error}</p>}
+        {notice && <p role="status" className="mt-2 text-xs text-sky-200">{notice}</p>}
       </div>
 
       {/* Scrollable body */}
@@ -348,6 +456,7 @@ function RequestDetail({
                   <div className="rounded-xl border border-white/8 bg-white/3 p-3">
                     <p className="text-xs text-sky-300 mb-1">CEL3 team · Legacy note</p>
                     <p className="text-sm text-white/70 whitespace-pre-wrap">{legacyNote}</p>
+                    {noteControls(LEGACY_NOTE_KEY, legacyNote)}
                   </div>
                 )}
                 {[...notes].reverse().map((note) => (
@@ -357,14 +466,23 @@ function RequestDetail({
                       {new Date(note.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                       {" · "}
                       {new Date(note.createdAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
+                      {note.editedAt ? " · Edited" : ""}
                     </p>
                     {note.replyToKey && replyPreview(notes, legacyNote, note.replyToKey) && <blockquote className="mb-2 line-clamp-3 border-l-2 border-sky-400/40 pl-2 text-xs text-white/40">{replyPreview(notes, legacyNote, note.replyToKey)}</blockquote>}
                     <p className="break-words text-sm text-white/75 whitespace-pre-wrap leading-relaxed">{note.text}</p>
+                    {note.authorType !== "client" && noteControls(note._key, note.text)}
                   </div>
                 ))}
               </>
             )}
           </div>
+
+          {noteEditor && <form onSubmit={saveNoteChange} className="shrink-0 space-y-2 border-t border-sky-500/30 bg-sky-500/5 p-3">
+            <p className="text-sm font-medium text-white">{noteEditor.action === "edit" ? "Edit team note" : "Remove this team note?"}</p>
+            {error && <p role="alert" className="text-xs text-red-400">{error}</p>}
+            {noteEditor.action === "edit" ? <label className="block text-xs text-white/65">Note text<textarea autoFocus aria-label="Edit note text" value={editedText} disabled={savingEdit} onChange={event => setEditedText(event.target.value)} maxLength={REQUEST_REPLY_MAX_LENGTH} rows={4} className="mt-1 w-full resize-y rounded-lg border border-white/15 bg-black p-2 text-sm text-white" /></label> : <><p className="line-clamp-3 whitespace-pre-wrap break-words text-xs text-white/60">{noteEditor.original}</p><p className="text-xs text-white/65">This removes the note from both apps. Client replies will be kept. This cannot be undone.</p></>}
+            <div className="flex flex-wrap gap-3"><button type="submit" disabled={savingEdit || (noteEditor.action === "edit" && (!editedText.trim() || editedText.trim() === noteEditor.original))} className={`rounded-lg px-3 py-2 text-xs font-semibold text-black disabled:opacity-40 ${noteEditor.action === "edit" ? "bg-sky-400" : "bg-red-300"}`}>{savingEdit ? "Saving…" : noteEditor.action === "edit" ? "Save note" : "Confirm remove"}</button><button type="button" disabled={savingEdit} onClick={() => { setNoteEditor(null); setError(""); }} className="text-xs text-white/65">Cancel</button></div>
+          </form>}
 
           {/* Add note form */}
           <form onSubmit={(e) => void addNote(e)} className="shrink-0 border-t border-white/8 p-3 space-y-2">
@@ -372,12 +490,14 @@ function RequestDetail({
               value={noteText}
               onChange={(e) => setNoteText(e.target.value)}
               rows={3}
+              maxLength={REQUEST_REPLY_MAX_LENGTH}
+              disabled={busy || !!noteEditor}
               placeholder="Add a progress note…"
               className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white outline-none placeholder:text-white/20 focus:border-sky-500/50 transition-colors"
             />
             <button
               type="submit"
-              disabled={savingNote || !noteText.trim()}
+              disabled={busy || !!noteEditor || !noteText.trim()}
               className="w-full rounded-xl bg-white/8 py-2 text-sm font-medium text-white/70 hover:bg-white/12 hover:text-white disabled:opacity-40 transition-colors"
             >
               {savingNote ? "Adding…" : "Add note"}

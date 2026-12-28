@@ -12,6 +12,11 @@ export const runtime = "nodejs";
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? "noreply@cel3interactive.com";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://cel3interactive.com";
+const VALID_STATUSES = new Set(["submitted", "in_progress", "waiting_on_client", "completed", "closed"]);
+type RequestDocument = {
+  _id: string; _rev: string; title: string; status: string; clientEmail: string | null;
+  ticketNotes: TicketNote[] | null; adminNotes: string | null;
+};
 
 const htmlText = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
@@ -33,44 +38,56 @@ async function handleActivityPATCH(
 ) {
   const authErr = await requirePermission(req, "clients", "edit");
   if (authErr) return authErr;
+  const origin = req.headers.get("origin");
+  if ((origin && origin !== new URL(req.url).origin) || req.headers.get("sec-fetch-site") === "cross-site") return NextResponse.json({ error: "Same-origin request required" }, { status: 403 });
 
   try {
     const { id } = await params;
-    const body = await req.json();
-    const now = new Date().toISOString();
-
-    const current = await sanityServer.fetch<{
-      title: string;
-      status: string;
-      clientEmail: string | null;
-      ticketNotes: TicketNote[] | null;
-      adminNotes: string | null;
-    } | null>(
-      `*[_type == "clientPortalTicket" && _id == $id][0]{ title, status, clientEmail, ticketNotes, adminNotes }`,
-      { id }
-    );
-    if (!current) return NextResponse.json({ error: "Request not found" }, { status: 404 });
-
-    let mutation = sanityWriteClient.patch(id).set({ updatedAt: now });
-
-    const nextStatus = "status" in body ? (body.status ?? "submitted") : null;
-    if (nextStatus) {
-      mutation = mutation.set({ status: nextStatus });
+    if (!/^[a-zA-Z0-9._-]{1,200}$/.test(id)) return NextResponse.json({ error: "Request not found" }, { status: 404 });
+    let body;
+    try { body = await req.json(); } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "Invalid update" }, { status: 400 });
+    if (("status" in body && !VALID_STATUSES.has(body.status)) || ("notifyClients" in body && typeof body.notifyClients !== "boolean")) return NextResponse.json({ error: "Invalid status update" }, { status: 400 });
+    if ("noteText" in body && (typeof body.noteText !== "string" || !body.noteText.trim() || body.noteText.trim().length > 5000)) return NextResponse.json({ error: "Enter a note of 1–5000 characters" }, { status: 400 });
+    const change = body.noteChange;
+    if ("noteChange" in body && (!change || typeof change !== "object" || !["edit", "remove"].includes(change.action) || typeof change.key !== "string" || !change.key || change.key.length > 200 || typeof change.expectedText !== "string" || (change.action === "edit" && (typeof change.text !== "string" || !change.text.trim() || change.text.trim().length > 5000)) || "status" in body || "noteText" in body)) return NextResponse.json({ error: "Invalid note change" }, { status: 400 });
+    if (!("status" in body) && !("noteText" in body) && !("noteChange" in body)) return NextResponse.json({ error: "No changes supplied" }, { status: 400 });
+    const nextStatus: string | null = body.status ?? null;
+    const newNote: TicketNote | null = body.noteText ? { _key: uuidv4(), text: body.noteText.trim(), createdAt: new Date().toISOString(), authorType: "team", authorName: "CEL3 team" } : null;
+    let current: RequestDocument | null = null;
+    let updated: RequestDocument | null = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      current = await sanityServer.fetch<RequestDocument | null>(`*[_type == "clientPortalTicket" && _id == $id][0]`, { id });
+      if (!current) return NextResponse.json({ error: "Request not found" }, { status: 404 });
+      const now = new Date().toISOString();
+      let mutation = sanityWriteClient.patch(id).ifRevisionId(current._rev).set({ updatedAt: now });
+      if (nextStatus) mutation = mutation.set({ status: nextStatus });
+      if (newNote) mutation = mutation.setIfMissing({ ticketNotes: [] }).append("ticketNotes", [newNote]);
+      if (change) {
+        const note = change.key === "legacy" ? null : (current.ticketNotes ?? []).find(note => note._key === change.key);
+        const original = change.key === "legacy" ? current.adminNotes : note?.text;
+        if (!original) return NextResponse.json({ error: "Note not found. Refresh this request." }, { status: 404 });
+        if (note?.authorType === "client") return NextResponse.json({ error: "Client replies cannot be edited or removed here" }, { status: 403 });
+        if (original !== change.expectedText) return NextResponse.json({ error: "This note changed since you opened it. Cancel and reopen the editor to use the latest version.", ticket: current }, { status: 409 });
+        if (change.key === "legacy") mutation = mutation.set({ adminNotes: change.action === "remove" ? null : change.text.trim() });
+        else mutation = mutation.set({ ticketNotes: change.action === "remove"
+          ? (current.ticketNotes ?? []).filter(note => note._key !== change.key)
+          : (current.ticketNotes ?? []).map(note => note._key === change.key ? { ...note, text: change.text.trim(), editedAt: now } : note) });
+      }
+      if (nextStatus === current.status && !newNote && !change) return NextResponse.json(current);
+      try { updated = await mutation.commit() as RequestDocument; break; }
+      catch (error) {
+        const conflict = error as { statusCode?: number; code?: string };
+        if (conflict.statusCode === 409 || conflict.code === "40001") continue;
+        throw error;
+      }
     }
+    if (!updated || !current) return NextResponse.json({ error: "This request changed while saving. Please try again." }, { status: 409 });
 
-    let newNote: TicketNote | null = null;
-    if ("noteText" in body && typeof body.noteText === "string" && body.noteText.trim()) {
-      newNote = { _key: uuidv4(), text: body.noteText.trim(), createdAt: now, authorType: "team", authorName: "CEL3 team" };
-      mutation = mutation
-        .setIfMissing({ ticketNotes: [] })
-        .insert("after", "ticketNotes[-1]", [newNote]);
-    }
-
-    const updated = await mutation.commit();
-
-    if (nextStatus && current && current.status !== nextStatus && current.clientEmail) {
-      const notes = [...(current.ticketNotes ?? []), ...(newNote ? [newNote] : [])].reverse();
-      const legacyNote = current.adminNotes || null;
+    let emailWarning: string | undefined;
+    if (nextStatus && body.notifyClients !== false && current.status !== nextStatus && current.clientEmail) {
+      const notes = [...(updated.ticketNotes ?? [])].reverse();
+      const legacyNote = updated.adminNotes || null;
 
       const notesHtml = notes.length || legacyNote
         ? `
@@ -85,7 +102,8 @@ async function handleActivityPATCH(
         ? `\n\nNotes and replies:\n${legacyNote ? `- CEL3 team: ${legacyNote}\n` : ""}${notes.map((note) => `- ${note.authorType === "client" ? "Client reply" : "CEL3 team"}: ${note.text}`).join("\n")}`
         : "";
 
-      resend.emails.send({
+      try {
+      const result = await resend.emails.send({
         from: FROM_EMAIL,
         to: [current.clientEmail],
         subject: `Update on your request: ${current.title}`,
@@ -103,10 +121,15 @@ async function handleActivityPATCH(
           </div>
         `,
         text: `Your request "${current.title}" is now ${formatStatus(nextStatus)}.${notesText}`,
-      }).catch((e) => console.error("PORTAL_REQUEST_STATUS_EMAIL_ERR:", e));
+      });
+      if (result.error) throw new Error(result.error.message);
+      } catch (error) {
+        console.error("PORTAL_REQUEST_STATUS_EMAIL_ERR:", error);
+        emailWarning = "Status saved, but the client email could not be sent.";
+      }
     }
 
-    return NextResponse.json(updated);
+    return NextResponse.json({ ...updated, ...(emailWarning ? { emailWarning } : {}) });
   } catch (err) {
     console.error("ADMIN_PORTAL_REQUEST_PATCH_ERR:", err);
     return NextResponse.json({ error: "Failed to update request" }, { status: 500 });

@@ -475,6 +475,7 @@ function TicketDetailPanel({
                     <p className="text-[10px] text-white/30 mb-1.5">
                       {new Date(note.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                       {" · "}{new Date(note.createdAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
+                      {note.editedAt ? " · Edited" : ""}
                     </p>
                     {note.replyToKey && replyPreview(notes, legacyNote, note.replyToKey) && <blockquote className="mb-2 line-clamp-3 border-l-2 border-sky-400/40 pl-2 text-xs text-white/40">{replyPreview(notes, legacyNote, note.replyToKey)}</blockquote>}
                     <p className="break-words text-sm text-white/70 whitespace-pre-wrap leading-relaxed">{note.text}</p>
