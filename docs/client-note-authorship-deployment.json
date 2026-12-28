@@ -1,0 +1,73 @@
+{
+  "id": "dpl_5brt2ZThJyWhvnqFHb21fYKzhgwf",
+  "url": "cel3-interactive-jpqnj058n-cls-projects-d55444a4.vercel.app",
+  "base": "dpl_3BGWRa5hSPLxzvkfdANkaiHgudHS",
+  "readyState": "READY",
+  "verifiedAt": "2026-12-28T17:53:42.983Z",
+  "unauthenticatedOverrideRejected": true,
+  "testsPassed": 33,
+  "typecheckPassed": true,
+  "lintPassed": true,
+  "browserChecks": [
+    {
+      "width": 390,
+      "actor": "admin:owner",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": true,
+      "deletionReflectedInClientView": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "actor": "admin:staff:staff-a",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": false,
+      "deletionReflectedInClientView": false,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "actor": "admin:staff:staff-b",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": false,
+      "deletionReflectedInClientView": false,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "actor": "admin:owner",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": true,
+      "deletionReflectedInClientView": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "actor": "admin:staff:staff-a",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": false,
+      "deletionReflectedInClientView": false,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "actor": "admin:staff:staff-b",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": false,
+      "deletionReflectedInClientView": false,
+      "noOverflow": true
+    }
+  ]
+}

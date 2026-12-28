@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { LEGACY_NOTE_KEY, REQUEST_REPLY_MAX_LENGTH, mergeRequestUpdates, replyPreview, type TicketNote } from "@/lib/portal/ticketNotes";
+import { LEGACY_NOTE_KEY, REQUEST_REPLY_MAX_LENGTH, canManageTeamNote, mergeRequestUpdates, replyPreview, type TicketNote } from "@/lib/portal/ticketNotes";
 
 type TicketAttachment = { _key?: string; name: string; webViewLink?: string | null };
 type AdminPortalTicket = {
@@ -16,6 +16,7 @@ type AdminPortalTicket = {
   createdAt: string;
   updatedAt: string;
   adminNotes: string | null;
+  adminNotesAuthorId?: string;
   ticketNotes?: TicketNote[];
   attachments?: TicketAttachment[];
 };
@@ -60,6 +61,7 @@ function AdminPortalRequestsContent() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [error, setError] = useState("");
+  const [viewerAuthorId, setViewerAuthorId] = useState<string | null>(null);
   const [bulkMode, setBulkMode] = useState(false);
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [bulkStatus, setBulkStatus] = useState("");
@@ -80,6 +82,7 @@ function AdminPortalRequestsContent() {
         if (!active) return;
         const list: AdminPortalTicket[] = data.tickets ?? [];
         setTickets(previous => mergeRequestUpdates(previous, list));
+        setViewerAuthorId(data.noteAuthorId ?? null);
         setSelectedId(previous => previous ?? list[0]?._id ?? null);
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : "Failed to load requests");
@@ -99,6 +102,7 @@ function AdminPortalRequestsContent() {
         if (!res.ok) return;
         const data = await res.json();
         if (active) setTickets(previous => mergeRequestUpdates(previous, data.tickets ?? []));
+        if (active) setViewerAuthorId(data.noteAuthorId ?? null);
       } catch { /* Preserve the current view and note draft while offline. */ }
     };
     const timer = window.setInterval(refresh, 20000);
@@ -254,6 +258,7 @@ function AdminPortalRequestsContent() {
             onUpdate={handleTicketUpdate}
             onBack={returnToList}
             disabled={bulkBusy}
+            viewerAuthorId={viewerAuthorId}
           />
         ) : (
           <div className="flex flex-1 items-center justify-center text-sm text-white/30">
@@ -270,11 +275,13 @@ function RequestDetail({
   onUpdate,
   onBack,
   disabled,
+  viewerAuthorId,
 }: {
   ticket: AdminPortalTicket;
   onUpdate: (updated: AdminPortalTicket) => void;
   onBack: () => void;
   disabled: boolean;
+  viewerAuthorId: string | null;
 }) {
   const [statusDraft, setStatus] = useState<string | null>(null);
   const status = statusDraft ?? ticket.status;
@@ -283,7 +290,7 @@ function RequestDetail({
   const [savingNote, setSavingNote] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [noteEditor, setNoteEditor] = useState<{ key: string; action: "edit" | "remove"; original: string } | null>(null);
+  const [noteEditor, setNoteEditor] = useState<{ key: string; action: "edit" | "remove" | "override-remove"; original: string } | null>(null);
   const [editedText, setEditedText] = useState("");
   const [savingEdit, setSavingEdit] = useState(false);
   const busy = disabled || savingStatus || savingNote || savingEdit;
@@ -314,7 +321,7 @@ function RequestDetail({
     }
   }
 
-  function openNoteEditor(key: string, original: string, action: "edit" | "remove") {
+  function openNoteEditor(key: string, original: string, action: "edit" | "remove" | "override-remove") {
     setNoteEditor({ key, original, action });
     setEditedText(original);
     setError("");
@@ -335,13 +342,15 @@ function RequestDetail({
       if (!res.ok && data.ticket) onUpdate(data.ticket);
       if (!res.ok) throw new Error(data.error || "Failed to change note");
       onUpdate(data);
-      setNotice(noteEditor.action === "edit" ? "Note updated." : "Note removed. Client replies have been kept.");
+      setNotice(noteEditor.action === "edit" ? "Note updated." : noteEditor.action === "override-remove" ? "Client note deleted from both views." : "Note removed. Client replies have been kept.");
       setNoteEditor(null);
     } catch (error) { setError(error instanceof Error ? error.message : "Failed to change note"); }
     finally { setSavingEdit(false); }
   }
 
   function noteControls(key: string, text: string) {
+    const note = key === LEGACY_NOTE_KEY ? { authorType: "team" as const, authorId: ticket.adminNotesAuthorId } : notes.find(note => note._key === key);
+    if (!note || !canManageTeamNote(note, viewerAuthorId)) return !note?.authorId ? <p className="mt-2 text-xs text-white/35">Author not recorded · editing locked</p> : null;
     return <div className="mt-2 flex gap-3"><button type="button" disabled={busy || !!noteEditor} onClick={() => openNoteEditor(key, text, "edit")} className="text-xs text-sky-300 disabled:opacity-40">Edit note</button><button type="button" disabled={busy || !!noteEditor} onClick={() => openNoteEditor(key, text, "remove")} className="text-xs text-red-300 disabled:opacity-40">Remove note</button></div>;
   }
 
@@ -470,7 +479,9 @@ function RequestDetail({
                     </p>
                     {note.replyToKey && replyPreview(notes, legacyNote, note.replyToKey) && <blockquote className="mb-2 line-clamp-3 border-l-2 border-sky-400/40 pl-2 text-xs text-white/40">{replyPreview(notes, legacyNote, note.replyToKey)}</blockquote>}
                     <p className="break-words text-sm text-white/75 whitespace-pre-wrap leading-relaxed">{note.text}</p>
-                    {note.authorType !== "client" && noteControls(note._key, note.text)}
+                    {note.authorType === "client"
+                      ? viewerAuthorId === "admin:owner" && <button type="button" disabled={busy || !!noteEditor} onClick={() => openNoteEditor(note._key, note.text, "override-remove")} title="Owner override: delete this client note" className="mt-2 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/40 hover:bg-white/10 hover:text-white/70 disabled:opacity-30">Override</button>
+                      : noteControls(note._key, note.text)}
                   </div>
                 ))}
               </>
@@ -478,10 +489,10 @@ function RequestDetail({
           </div>
 
           {noteEditor && <form onSubmit={saveNoteChange} className="shrink-0 space-y-2 border-t border-sky-500/30 bg-sky-500/5 p-3">
-            <p className="text-sm font-medium text-white">{noteEditor.action === "edit" ? "Edit team note" : "Remove this team note?"}</p>
+            <p className="text-sm font-medium text-white">{noteEditor.action === "edit" ? "Edit team note" : noteEditor.action === "override-remove" ? "Override: delete this client note?" : "Remove this team note?"}</p>
             {error && <p role="alert" className="text-xs text-red-400">{error}</p>}
-            {noteEditor.action === "edit" ? <label className="block text-xs text-white/65">Note text<textarea autoFocus aria-label="Edit note text" value={editedText} disabled={savingEdit} onChange={event => setEditedText(event.target.value)} maxLength={REQUEST_REPLY_MAX_LENGTH} rows={4} className="mt-1 w-full resize-y rounded-lg border border-white/15 bg-black p-2 text-sm text-white" /></label> : <><p className="line-clamp-3 whitespace-pre-wrap break-words text-xs text-white/60">{noteEditor.original}</p><p className="text-xs text-white/65">This removes the note from both apps. Client replies will be kept. This cannot be undone.</p></>}
-            <div className="flex flex-wrap gap-3"><button type="submit" disabled={savingEdit || (noteEditor.action === "edit" && (!editedText.trim() || editedText.trim() === noteEditor.original))} className={`rounded-lg px-3 py-2 text-xs font-semibold text-black disabled:opacity-40 ${noteEditor.action === "edit" ? "bg-sky-400" : "bg-red-300"}`}>{savingEdit ? "Saving…" : noteEditor.action === "edit" ? "Save note" : "Confirm remove"}</button><button type="button" disabled={savingEdit} onClick={() => { setNoteEditor(null); setError(""); }} className="text-xs text-white/65">Cancel</button></div>
+            {noteEditor.action === "edit" ? <label className="block text-xs text-white/65">Note text<textarea autoFocus aria-label="Edit note text" value={editedText} disabled={savingEdit} onChange={event => setEditedText(event.target.value)} maxLength={REQUEST_REPLY_MAX_LENGTH} rows={4} className="mt-1 w-full resize-y rounded-lg border border-white/15 bg-black p-2 text-sm text-white" /></label> : <><p className="line-clamp-3 whitespace-pre-wrap break-words text-xs text-white/60">{noteEditor.original}</p><p className="text-xs text-white/65">{noteEditor.action === "override-remove" ? "This deletes the client's note from both your backoffice and their portal. This cannot be undone." : "This removes the note from both apps. Client replies will be kept. This cannot be undone."}</p></>}
+            <div className="flex flex-wrap gap-3"><button type="submit" disabled={savingEdit || (noteEditor.action === "edit" && (!editedText.trim() || editedText.trim() === noteEditor.original))} className={`rounded-lg px-3 py-2 text-xs font-semibold text-black disabled:opacity-40 ${noteEditor.action === "edit" ? "bg-sky-400" : "bg-red-300"}`}>{savingEdit ? "Saving…" : noteEditor.action === "edit" ? "Save note" : noteEditor.action === "override-remove" ? "Delete client note" : "Confirm remove"}</button><button type="button" disabled={savingEdit} onClick={() => { setNoteEditor(null); setError(""); }} className="text-xs text-white/65">Cancel</button></div>
           </form>}
 
           {/* Add note form */}

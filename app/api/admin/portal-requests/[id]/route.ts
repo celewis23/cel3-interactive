@@ -1,11 +1,11 @@
 import { withActivity } from "@/lib/audit/withActivity";
 import { NextRequest, NextResponse } from "next/server";
-import { requirePermission } from "@/lib/admin/permissions";
+import { getSessionInfo, requirePermission } from "@/lib/admin/permissions";
 import { sanityServer } from "@/lib/sanityServer";
 import { sanityWriteClient } from "@/lib/sanity.write";
 import { randomUUID as uuidv4 } from "node:crypto";
 import { Resend } from "resend";
-import type { TicketNote } from "@/lib/portal/ticketNotes";
+import { canManageTeamNote, teamNoteAuthorId, type TicketNote } from "@/lib/portal/ticketNotes";
 
 export const runtime = "nodejs";
 
@@ -15,7 +15,7 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? process.env.NEXT_PUBLIC_SITE_
 const VALID_STATUSES = new Set(["submitted", "in_progress", "waiting_on_client", "completed", "closed"]);
 type RequestDocument = {
   _id: string; _rev: string; title: string; status: string; clientEmail: string | null;
-  ticketNotes: TicketNote[] | null; adminNotes: string | null;
+  ticketNotes: TicketNote[] | null; adminNotes: string | null; adminNotesAuthorId?: string;
 };
 
 const htmlText = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -38,6 +38,8 @@ async function handleActivityPATCH(
 ) {
   const authErr = await requirePermission(req, "clients", "edit");
   if (authErr) return authErr;
+  const authorId = teamNoteAuthorId(getSessionInfo(req));
+  if (!authorId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const origin = req.headers.get("origin");
   if ((origin && origin !== new URL(req.url).origin) || req.headers.get("sec-fetch-site") === "cross-site") return NextResponse.json({ error: "Same-origin request required" }, { status: 403 });
 
@@ -50,10 +52,10 @@ async function handleActivityPATCH(
     if (("status" in body && !VALID_STATUSES.has(body.status)) || ("notifyClients" in body && typeof body.notifyClients !== "boolean")) return NextResponse.json({ error: "Invalid status update" }, { status: 400 });
     if ("noteText" in body && (typeof body.noteText !== "string" || !body.noteText.trim() || body.noteText.trim().length > 5000)) return NextResponse.json({ error: "Enter a note of 1–5000 characters" }, { status: 400 });
     const change = body.noteChange;
-    if ("noteChange" in body && (!change || typeof change !== "object" || !["edit", "remove"].includes(change.action) || typeof change.key !== "string" || !change.key || change.key.length > 200 || typeof change.expectedText !== "string" || (change.action === "edit" && (typeof change.text !== "string" || !change.text.trim() || change.text.trim().length > 5000)) || "status" in body || "noteText" in body)) return NextResponse.json({ error: "Invalid note change" }, { status: 400 });
+    if ("noteChange" in body && (!change || typeof change !== "object" || !["edit", "remove", "override-remove"].includes(change.action) || typeof change.key !== "string" || !change.key || change.key.length > 200 || typeof change.expectedText !== "string" || (change.action === "edit" && (typeof change.text !== "string" || !change.text.trim() || change.text.trim().length > 5000)) || "status" in body || "noteText" in body)) return NextResponse.json({ error: "Invalid note change" }, { status: 400 });
     if (!("status" in body) && !("noteText" in body) && !("noteChange" in body)) return NextResponse.json({ error: "No changes supplied" }, { status: 400 });
     const nextStatus: string | null = body.status ?? null;
-    const newNote: TicketNote | null = body.noteText ? { _key: uuidv4(), text: body.noteText.trim(), createdAt: new Date().toISOString(), authorType: "team", authorName: "CEL3 team" } : null;
+    const newNote: TicketNote | null = body.noteText ? { _key: uuidv4(), text: body.noteText.trim(), createdAt: new Date().toISOString(), authorType: "team", authorName: "CEL3 team", authorId } : null;
     let current: RequestDocument | null = null;
     let updated: RequestDocument | null = null;
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -67,10 +69,15 @@ async function handleActivityPATCH(
         const note = change.key === "legacy" ? null : (current.ticketNotes ?? []).find(note => note._key === change.key);
         const original = change.key === "legacy" ? current.adminNotes : note?.text;
         if (!original) return NextResponse.json({ error: "Note not found. Refresh this request." }, { status: 404 });
-        if (note?.authorType === "client") return NextResponse.json({ error: "Client replies cannot be edited or removed here" }, { status: 403 });
+        if (change.action === "override-remove") {
+          if (authorId !== "admin:owner" || note?.authorType !== "client") return NextResponse.json({ error: "Only the owner can override deletion of a client note" }, { status: 403 });
+        } else {
+          if (note?.authorType === "client") return NextResponse.json({ error: "Client notes require the owner's delete override" }, { status: 403 });
+          if (!canManageTeamNote(note ?? { authorType: "team", authorId: current.adminNotesAuthorId }, authorId)) return NextResponse.json({ error: "Only the recorded author can edit or remove this note. Notes without a recorded author are locked." }, { status: 403 });
+        }
         if (original !== change.expectedText) return NextResponse.json({ error: "This note changed since you opened it. Cancel and reopen the editor to use the latest version.", ticket: current }, { status: 409 });
         if (change.key === "legacy") mutation = mutation.set({ adminNotes: change.action === "remove" ? null : change.text.trim() });
-        else mutation = mutation.set({ ticketNotes: change.action === "remove"
+        else mutation = mutation.set({ ticketNotes: change.action !== "edit"
           ? (current.ticketNotes ?? []).filter(note => note._key !== change.key)
           : (current.ticketNotes ?? []).map(note => note._key === change.key ? { ...note, text: change.text.trim(), editedAt: now } : note) });
       }

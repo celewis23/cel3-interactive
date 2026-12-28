@@ -74,7 +74,7 @@ test('request replies enforce ownership, append atomically and expose stable cli
   const emails=[];
   await store.patch('ticket-a').set({clientEmail:'a@example.test'}).commit();
   const admin=load('app/api/admin/portal-requests/[id]/route.ts',{
-   '@/lib/audit/withActivity':{withActivity:(_route,_method,handler)=>handler},'@/lib/admin/permissions':{requirePermission:async()=>null},
+   '@/lib/audit/withActivity':{withActivity:(_route,_method,handler)=>handler},'@/lib/portal/ticketNotes':helpers,'@/lib/admin/permissions':{getSessionInfo:()=>({staffId:null,isOwner:true}),requirePermission:async()=>null},
    '@/lib/sanityServer':{sanityServer:store},'@/lib/sanity.write':{sanityWriteClient:store},resend:{Resend:class{emails={send:async email=>{emails.push(email);return {}}}}},
   });
   const response=await admin.PATCH(new NextRequest('https://example.test/api/admin/portal-requests/ticket-a',{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({status:'in_progress',noteText:'Thanks for confirming'})}),{params:Promise.resolve({id:'ticket-a'})});

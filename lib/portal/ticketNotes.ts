@@ -10,6 +10,14 @@ export type TicketNote = {
   authorId?: string;
   replyToKey?: string | null;
 };
+export function teamNoteAuthorId(session: { staffId: string | null; isOwner: boolean } | null): string | null {
+  if (!session) return null;
+  if (session.staffId) return `admin:staff:${session.staffId}`;
+  return session.isOwner ? "admin:owner" : null;
+}
+export function canManageTeamNote(note: Pick<TicketNote, "authorType" | "authorId">, viewerAuthorId: string | null) {
+  return !!viewerAuthorId && note.authorType !== "client" && !!note.authorId && note.authorId === viewerAuthorId;
+}
 export function replyPreview(notes: TicketNote[], legacy: string | null, key?: string | null) {
   if (!key) return undefined;
   return (key === LEGACY_NOTE_KEY ? legacy : notes.find(note => note._key === key)?.text) || "This team note was removed.";

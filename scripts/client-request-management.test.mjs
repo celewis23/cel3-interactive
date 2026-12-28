@@ -12,16 +12,17 @@ function load(file,deps={}){const code=ts.transpileModule(readFileSync(file,'utf
 test('owner request management protects notes, concurrent replies and status notifications',async t=>{
  const db=new PGlite();await db.exec(readFileSync('db/migrations/015_document_store.sql','utf8'));
  const store=createDocumentStore(async(q,p)=>(await db.query(q,p)).rows);
- const emails=[];let permissionStatus=0,emailFailure=false;
+ const emails=[];let permissionStatus=0,emailFailure=false;let actor={staffId:null,isOwner:true};
+ const helpers=load('lib/portal/ticketNotes.ts');
  const route=load('app/api/admin/portal-requests/[id]/route.ts',{
   '@/lib/audit/withActivity':{withActivity:(_route,_method,handler)=>handler},
-  '@/lib/admin/permissions':{requirePermission:async(_req,module,action)=>{assert.equal(module,'clients');assert.equal(action,'edit');return permissionStatus?NextResponse.json({error:'Not allowed'},{status:permissionStatus}):null}},
+  '@/lib/portal/ticketNotes':helpers,'@/lib/admin/permissions':{getSessionInfo:()=>actor,requirePermission:async(_req,module,action)=>{assert.equal(module,'clients');assert.equal(action,'edit');return permissionStatus?NextResponse.json({error:'Not allowed'},{status:permissionStatus}):null}},
   '@/lib/sanityServer':{sanityServer:store},'@/lib/sanity.write':{sanityWriteClient:store},
   resend:{Resend:class{emails={send:async message=>{emails.push(message);return emailFailure?{error:{message:'Test delivery error'}}:{data:{id:'test-email'}}}}}},
  });
- const team={_key:'team-note',text:'Original team note',createdAt:'2026-01-02T00:00:00.000Z'};
+ const team={authorId:'admin:owner',_key:'team-note',text:'Original team note',createdAt:'2026-01-02T00:00:00.000Z'};
  const reply={_key:'client-reply',text:'Original client reply',authorType:'client',authorName:'Client A',createdAt:'2026-01-03T00:00:00.000Z',replyToKey:'team-note'};
- await store.create({_id:'request-a',_type:'clientPortalTicket',title:'Example <title>',clientEmail:'client@example.test',status:'submitted',updatedAt:'2026-01-01T00:00:00.000Z',adminNotes:'Legacy team note',ticketNotes:[team,reply]});
+ await store.create({_id:'request-a',_type:'clientPortalTicket',title:'Example <title>',clientEmail:'client@example.test',status:'submitted',updatedAt:'2026-01-01T00:00:00.000Z',adminNotes:'Legacy team note',adminNotesAuthorId:'admin:owner',ticketNotes:[team,reply]});
  await store.create({_id:'not-a-request',_type:'unrelatedDocument',title:'Private'});
  async function call(input,id='request-a',extra={}){return route.PATCH(new NextRequest('https://example.test/api/admin/portal-requests/'+id,{method:'PATCH',headers:{'content-type':'application/json',origin:'https://example.test',...extra},body:typeof input==='string'?input:JSON.stringify(input)}),{params:Promise.resolve({id})})}
  const change=(key,action,expectedText,text)=>({noteChange:{key,action,expectedText,...(text===undefined?{}:{text})}});
@@ -32,6 +33,22 @@ test('owner request management protects notes, concurrent replies and status not
   assert.equal((await call({status:'closed'},'request-a',{origin:'https://evil.example'})).status,403);
   assert.equal((await call({status:'closed'},'request-a',{'sec-fetch-site':'cross-site'})).status,403);
   assert.deepEqual(await store.getDocument('request-a'),before);assert.equal(emails.length,0);
+ });
+ await t.test('only individual authors can edit or remove notes, with no owner override on team notes',async()=>{
+  const notes=[{...team,_key:'owner-note'},{...team,_key:'staff-a-note',authorId:'admin:staff:staff-a'},{...team,_key:'staff-b-note',authorId:'admin:staff:staff-b'},{...team,_key:'unknown-note',authorId:undefined},{...reply,authorId:'client-a'}];
+  await store.create({_id:'auth-request',_type:'clientPortalTicket',title:'Auth fixture',status:'submitted',adminNotes:'Unknown legacy note',ticketNotes:notes});
+  for(const session of [{staffId:null,isOwner:true},{staffId:'staff-a',isOwner:false},{staffId:'staff-b',isOwner:false}]){
+   actor=session;const expected=helpers.teamNoteAuthorId(session);
+   for(const action of ['edit','remove'])for(const note of notes){
+    await store.patch('auth-request').set({ticketNotes:notes}).commit();
+    const response=await call(change(note._key,action,note.text,action==='edit'?'Revised':undefined),'auth-request');
+    assert.equal(response.status,note.authorType!=='client'&&note.authorId===expected?200:403,session.staffId+' '+action+' '+note._key);
+   }
+   assert.equal((await call(change('legacy','remove','Unknown legacy note'),'auth-request')).status,403);
+   assert.equal((await call(change('legacy','edit','Unknown legacy note','New text'),'auth-request')).status,403);
+   const response=await call({noteText:'A new authored note',authorId:'admin:owner',authorType:'client'},'auth-request');assert.equal(response.status,200);const data=await response.json();assert.equal(data.ticketNotes.at(-1).authorId,expected);assert.equal(data.ticketNotes.at(-1).authorType,'team');
+  }
+  actor=null;assert.equal((await call({noteText:'No identity'},'auth-request')).status,401);actor={staffId:null,isOwner:true};
  });
  await t.test('validates statuses, booleans, bodies and typed request IDs',async()=>{
   for(const body of [{status:'invented'},{status:null},{status:'closed',notifyClients:'false'},null,[],{},'{bad',change('team-note','edit',team.text,' '),change('team-note','edit',team.text,'x'.repeat(5001)),{...change('team-note','remove',team.text),status:'closed'}])assert.equal((await call(body)).status,400);
