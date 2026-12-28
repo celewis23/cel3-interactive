@@ -1,0 +1,81 @@
+{
+  "id": "dpl_G6HGXs4S8NhEJ5LvXtLDB4YLdNwa",
+  "url": "cel3-interactive-197ts7d6w-cls-projects-d55444a4.vercel.app",
+  "base": "dpl_5brt2ZThJyWhvnqFHb21fYKzhgwf",
+  "readyState": "READY",
+  "verifiedAt": "2026-12-28T18:04:38.093Z",
+  "focusedTestsPassed": 9,
+  "lintPassed": true,
+  "attribution": {
+    "dryRun": false,
+    "scannedRequests": 23,
+    "changedRequests": 14,
+    "assignedTeamNotes": 14,
+    "assignedLegacyNotes": 1,
+    "verifiedProductionRecordsMatch": true,
+    "verifiedNoRemainingUnattributedTeamNotes": true,
+    "completedAt": "2026-12-28T18:01:02.443Z"
+  },
+  "browserChecks": [
+    {
+      "width": 390,
+      "actor": "admin:owner",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": true,
+      "deletionReflectedInClientView": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "actor": "admin:staff:staff-a",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": false,
+      "deletionReflectedInClientView": false,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "actor": "admin:staff:staff-b",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": false,
+      "deletionReflectedInClientView": false,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "actor": "admin:owner",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": true,
+      "deletionReflectedInClientView": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "actor": "admin:staff:staff-a",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": false,
+      "deletionReflectedInClientView": false,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "actor": "admin:staff:staff-b",
+      "onlyOwnControls": true,
+      "clientControlsHidden": true,
+      "overrideOwnerOnly": true,
+      "overrideConfirmed": false,
+      "deletionReflectedInClientView": false,
+      "noOverflow": true
+    }
+  ]
+}

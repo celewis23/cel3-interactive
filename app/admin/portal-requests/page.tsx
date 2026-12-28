@@ -350,7 +350,7 @@ function RequestDetail({
 
   function noteControls(key: string, text: string) {
     const note = key === LEGACY_NOTE_KEY ? { authorType: "team" as const, authorId: ticket.adminNotesAuthorId } : notes.find(note => note._key === key);
-    if (!note || !canManageTeamNote(note, viewerAuthorId)) return !note?.authorId ? <p className="mt-2 text-xs text-white/35">Author not recorded · editing locked</p> : null;
+    if (!note || !canManageTeamNote(note, viewerAuthorId)) return null;
     return <div className="mt-2 flex gap-3"><button type="button" disabled={busy || !!noteEditor} onClick={() => openNoteEditor(key, text, "edit")} className="text-xs text-sky-300 disabled:opacity-40">Edit note</button><button type="button" disabled={busy || !!noteEditor} onClick={() => openNoteEditor(key, text, "remove")} className="text-xs text-red-300 disabled:opacity-40">Remove note</button></div>;
   }
 

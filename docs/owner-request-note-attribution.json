@@ -1,0 +1,10 @@
+{
+  "dryRun": false,
+  "scannedRequests": 23,
+  "changedRequests": 14,
+  "assignedTeamNotes": 14,
+  "assignedLegacyNotes": 1,
+  "verifiedProductionRecordsMatch": true,
+  "verifiedNoRemainingUnattributedTeamNotes": true,
+  "completedAt": "2026-12-28T18:01:02.443Z"
+}
