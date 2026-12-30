@@ -49,3 +49,7 @@ Unchanged contracts: `/assessment`, assessment payment/success, booking and inqu
 This branch is a work-in-progress checkpoint requested by the owner, not a production-ready release. It includes the homepage and capability content, industry routes, synthetic Intelligence Lab dashboards, shared marketing components, navigation, and project evidence data.
 
 Outstanding: project builder adaptation, portfolio integration, root layout/style integration, sitemap and analytics integration, numerical regression tests, build verification, and responsive/accessibility browser acceptance. Existing pricing and submission contracts have not been changed. Production deployment remains subject to owner review and approval.
+
+## Production promotion — December 30, 2026
+
+The owner subsequently approved the reviewed website checkpoint for production. It was deployed and verified as recorded in `strategic-production-release.md`. This supersedes the prior deployment hold for the reviewed checkpoint only; remaining implementation work listed above is still pending.

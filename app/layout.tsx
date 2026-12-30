@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./strategic.css";
+import { SITE_ORIGIN } from "@/lib/marketing/seo";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import WebAnalyticsTracker from "@/components/analytics/WebAnalyticsTracker";
 
@@ -56,7 +58,7 @@ export default function RootLayout({
           `}
         </Script>
         <WebAnalyticsTracker />
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome navigationOrigin={process.env.VERCEL_ENV === "production" ? SITE_ORIGIN : undefined}>{children}</SiteChrome>
       </body>
     </html>
   );

@@ -1,0 +1,152 @@
+{
+  "deployment": "dpl_9b93N5ZfhjVPvzKtC77HBSG4NVxH",
+  "results": [
+    {
+      "path": "/",
+      "width": 390,
+      "layout": true,
+      "navigation": true
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "layout": true,
+      "navigation": true
+    },
+    {
+      "path": "/",
+      "width": 1024,
+      "layout": true,
+      "navigation": true
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "layout": true,
+      "navigation": true
+    },
+    {
+      "path": "/business-intelligence",
+      "status": 200
+    },
+    {
+      "path": "/business-consoles-operations-platforms",
+      "status": 200
+    },
+    {
+      "path": "/ai-intelligent-automation",
+      "status": 200
+    },
+    {
+      "path": "/custom-software-development",
+      "status": 200
+    },
+    {
+      "path": "/web-interactive-experiences",
+      "status": 200
+    },
+    {
+      "path": "/industries",
+      "status": 200
+    },
+    {
+      "path": "/industries/retail-ecommerce",
+      "status": 200
+    },
+    {
+      "path": "/intelligence-lab",
+      "status": 200
+    },
+    {
+      "path": "/work",
+      "status": 200
+    },
+    {
+      "path": "/work/griotos",
+      "status": 200
+    },
+    {
+      "path": "/build-your-platform",
+      "status": 200
+    },
+    {
+      "path": "/assessment",
+      "status": 200
+    },
+    {
+      "path": "/apps",
+      "status": 200
+    },
+    {
+      "path": "/intelligence-lab/executive",
+      "filters": true,
+      "reset": true,
+      "drilldown": true,
+      "simulatedTask": true,
+      "mobile": true
+    },
+    {
+      "path": "/intelligence-lab/restaurant",
+      "filters": true,
+      "reset": true,
+      "drilldown": true,
+      "simulatedTask": true,
+      "mobile": true
+    },
+    {
+      "path": "/intelligence-lab/retail",
+      "filters": true,
+      "reset": true,
+      "drilldown": true,
+      "simulatedTask": true,
+      "mobile": true
+    },
+    {
+      "path": "/intelligence-lab/services",
+      "filters": true,
+      "reset": true,
+      "drilldown": true,
+      "simulatedTask": true,
+      "mobile": true
+    },
+    {
+      "path": "/intelligence-lab/marketing",
+      "filters": true,
+      "reset": true,
+      "drilldown": true,
+      "simulatedTask": true,
+      "mobile": true
+    },
+    {
+      "path": "/intelligence-lab/manufacturing",
+      "filters": true,
+      "reset": true,
+      "drilldown": true,
+      "simulatedTask": true,
+      "mobile": true
+    },
+    {
+      "path": "/custom-data-dashboards",
+      "redirect": "/business-intelligence",
+      "status": 308
+    },
+    {
+      "path": "/custom-web-applications",
+      "redirect": "/custom-software-development",
+      "status": 308
+    },
+    {
+      "path": "/ai-enhanced-systems",
+      "redirect": "/ai-intelligent-automation",
+      "status": 308
+    },
+    {
+      "path": "/interactive-digital-experiences",
+      "redirect": "/web-interactive-experiences",
+      "status": 308
+    }
+  ],
+  "errors": [],
+  "hubContract": "1.1.0",
+  "checkedAt": "2026-12-30T17:59:04.365Z"
+}

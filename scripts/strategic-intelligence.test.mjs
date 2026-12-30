@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import ts from 'typescript';
+import test from 'node:test';
+const source = fs.readFileSync(new URL('../lib/intelligence/model.ts', import.meta.url), 'utf8');
+const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+const m = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`);
+for (const id of m.demoIds) test(`${id}: deterministic source records, totals, filters and export reconcile`, () => {
+  const rows = m.generateDemoRows(id);
+  assert.deepEqual(rows, m.generateDemoRows(id));
+  assert.equal(rows.length, 1440);
+  const current = m.filterDemoRows(rows, m.defaultFilters);
+  assert.equal(current.length, 720);
+  const totals = m.aggregateRows(current);
+  assert.equal(totals.revenueCents, current.reduce((sum, row) => sum + m.netRevenue(row), 0));
+  assert.equal(totals.netProfitCents, current.reduce((sum, row) => sum + m.profit(row), 0));
+  assert.equal(totals.netProfitCents, totals.revenueCents - totals.costOfGoodsCents - totals.operatingExpenseCents);
+  const groups = m.groupRows(current, 'entity');
+  assert.equal(groups.reduce((sum, group) => sum + group.totals.revenueCents, 0), totals.revenueCents);
+  const selected = m.filterDemoRows(rows, { ...m.defaultFilters, entity: current[0].entity, segment: current[0].segment, start: current[0].date, end: current[0].date });
+  assert.equal(selected.length, 1);
+  assert.equal(m.filterDemoRows(rows, { ...m.defaultFilters, query: 'no-matching-record' }).length, 0);
+  assert.equal(m.demoCsv(current).split('\r\n').length, current.length + 1);
+  assert.ok(current.every(row => row.defectiveUnits <= row.producedUnits && row.runningMinutes <= row.availableMinutes));
+  assert.ok(m.filterDemoRows(rows, m.previousYearFilters(m.defaultFilters)).every(row => row.date.startsWith('2025')));
+});
+test('invalid dates, empty data and zero denominators are handled', () => {
+  assert.equal(m.validDateRange('2026-11-01', '2026-12-30'), true);
+  for (const range of [['2026-11-31','2026-12-30'], ['2026-12-30','2026-11-01'], ['bad','2026-12-30'], ['2025-11-01','2026-12-30']]) assert.equal(m.validDateRange(...range), false);
+  assert.equal(m.ratio(1, 0), null);
+  const empty = m.aggregateRows([]);
+  assert.equal(empty.revenueCents, 0);
+  assert.equal(empty.conversionRate, null);
+  assert.equal(empty.operationalEfficiency, null);
+});

@@ -1,0 +1,35 @@
+{
+  "deployment": "dpl_9b93N5ZfhjVPvzKtC77HBSG4NVxH",
+  "previous": "dpl_5fcPVPNkpy6At3pn8rwzo3b9sFqS",
+  "url": "https://www.cel3interactive.com",
+  "checkedAt": "2026-12-30T18:01:13.860Z",
+  "checks": [
+    {
+      "surface": "website",
+      "width": 390,
+      "navigation": true,
+      "noOverflow": true
+    },
+    {
+      "surface": "website",
+      "width": 1440,
+      "navigation": true,
+      "noOverflow": true
+    },
+    {
+      "surface": "executive-demo",
+      "records": 720
+    },
+    {
+      "surface": "app-hub",
+      "mainSiteLinks": true
+    },
+    {
+      "surface": "native-updates",
+      "hubContract": "1.1.0",
+      "androidOwnerVersionCode": 9,
+      "ownerGateStatus": 403
+    }
+  ],
+  "errors": []
+}
