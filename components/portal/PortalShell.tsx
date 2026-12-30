@@ -181,7 +181,7 @@ export default function PortalShell({
 
       {/* Top bar */}
       <header className={headerClass}>
-        <div className="max-w-6xl mx-auto px-4 lg:px-8 h-14 flex items-center justify-between">
+        <div className="max-w-[1800px] mx-auto px-4 lg:px-10 h-14 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Link href="/portal" className={brandClass}>
               CEL3 <span className="text-sky-400">Interactive</span>
@@ -343,7 +343,7 @@ export default function PortalShell({
         </div>
       </div>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 lg:px-8 py-8">{children}</main>
+      <main className="flex-1 max-w-[1800px] w-full mx-auto px-4 lg:px-10 py-8">{children}</main>
       <PortalAssistant />
       <IosPushPrompt />
     </div>
