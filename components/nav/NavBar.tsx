@@ -1,227 +1,30 @@
 "use client";
-
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Container } from "../layout/Container";
-import { NAV_LINKS } from "@/lib/siteLinks";
-import { Logo } from "../brand/Logo";
-
-export function NavBar() {
-  const [active, setActive] = useState(false);
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  // keep nav links consistent (exclude Fit from the inline list)
-  const links = useMemo(
-    () => NAV_LINKS.filter((l) => l.label !== "Fit").map((link) => ({
-      ...link,
-      href: link.href.startsWith("/")
-        ? `https://www.cel3interactive.com${link.href}`
-        : link.href,
-    })),
-    []
-  );
-
-  useEffect(() => {
-    const onScroll = () => setActive(window.scrollY > 10);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Close menu when route changes
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setOpen(false));
-    return () => window.cancelAnimationFrame(frame);
-  }, [pathname]);
-
-  // Escape to close
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  // Lock body scroll when menu is open
-  useEffect(() => {
-    if (!open) {
-      document.documentElement.style.overflow = "";
-      return;
-    }
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
-  }, [open]);
-
-  const headerClass = "site-navigation-bar";
-
-  function handleLogoClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (pathname !== "/" || window.location.hostname !== "www.cel3interactive.com") return;
-    event.preventDefault();
-    setOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  return (
-    <div className="site-navigation fixed inset-x-0 top-0 z-50" data-scrolled={active || open}>
-      {/* Backdrop (tap to close) — rendered first so it sits below the panel */}
-      {open ? (
-        <button
-          type="button"
-          aria-label="Close menu backdrop"
-          onClick={() => setOpen(false)}
-          className="md:hidden fixed inset-0 top-[72px] bg-black/40"
-        />
-      ) : null}
-
-      <div className={headerClass}>
-        <Container>
-          <div className="flex items-center justify-between py-4">
-            <div className="text-white font-semibold tracking-tight">
-              <Logo className="site-navigation-logo" href="https://www.cel3interactive.com" onClick={handleLogoClick} />
-            </div>
-
-            {/* Desktop nav */}
-            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
-              {links.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="site-navigation-link text-sm"
-                >
-                  {l.label}
-                </Link>
-              ))}
-
-              <Link
-                href="https://www.cel3interactive.com/#fit"
-                className="site-navigation-cta text-sm rounded-full px-4 py-2"
-              >
-                Start Discovery
-              </Link>
-            </nav>
-
-            {/* Mobile toggle */}
-            <div className="md:hidden flex items-center gap-2">
-              <button
-                type="button"
-                aria-label={open ? "Close menu" : "Open menu"}
-                aria-expanded={open}
-                onClick={() => setOpen((v) => !v)}
-                className={[
-                  "site-navigation-toggle relative h-10 w-10 rounded-full",
-                  "hover:bg-white/10 left-[-25px]",
-                  "focus:outline-none focus:ring-2 focus:ring-white/15",
-                ].join(" ")}
-              >
-                {/* Hamburger / Close icon */}
-                <span className="sr-only">{open ? "Close" : "Menu"}</span>
-                <div className="absolute left-1/2 top-1/2 w-5 -translate-x-1/2 -translate-y-1/2">
-                  <span
-                    className={[
-                      "block h-[2px] w-5 rounded-full bg-current transition-transform duration-200",
-                      open ? "translate-y-[6px] rotate-45" : "translate-y-0 rotate-0",
-                    ].join(" ")}
-                  />
-                  <span
-                    className={[
-                      "mt-[5px] block h-[2px] w-5 rounded-full bg-current transition-opacity duration-200",
-                      open ? "opacity-0" : "opacity-100",
-                    ].join(" ")}
-                  />
-                  <span
-                    className={[
-                      "mt-[5px] block h-[2px] w-5 rounded-full bg-current transition-transform duration-200",
-                      open ? "-translate-y-[6px] -rotate-45" : "translate-y-0 rotate-0",
-                    ].join(" ")}
-                  />
-                </div>
-
-                {/* tiny “signal” dot */}
-                <span
-                  className={[
-                    "absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full",
-                    open ? "bg-[rgb(var(--accent))]" : "bg-white/20",
-                  ].join(" ")}
-                />
-              </button>
-            </div>
-          </div>
-        </Container>
-
-        {/* Mobile panel */}
-        <div
-          className={[
-            "md:hidden overflow-hidden transition-[max-height,opacity] duration-200",
-            open ? "max-h-[520px] opacity-100" : "max-h-0 opacity-0",
-          ].join(" ")}
-        >
-          <Container>
-            <div className="pb-5">
-              <div className="site-navigation-panel rounded-2xl p-4">
-                {/* subtle top sweep */}
-                <div className="relative h-px w-full bg-white/10 overflow-hidden rounded-full">
-                  <div
-                    className="absolute inset-y-0 -left-24 w-24 opacity-60"
-                    style={{
-                      background:
-                        "linear-gradient(to right, transparent, rgba(var(--accent),0.55), transparent)",
-                      animation: open ? "navSweep 2.4s linear infinite" : "none",
-                    }}
-                  />
-                </div>
-
-                <div className="mt-4 grid gap-2">
-                  {links.map((l) => (
-                    <Link
-                      key={l.href}
-                      href={l.href}
-                      onClick={() => setOpen(false)}
-                      className={[
-                        "site-navigation-mobile-link rounded-xl px-4 py-3",
-                        "text-sm",
-                        "flex items-center justify-between",
-                      ].join(" ")}
-                    >
-                      <span>{l.label}</span>
-                      <span className="site-navigation-muted text-xs tracking-[0.22em] uppercase">
-                        open
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-
-                <Link
-                  href="https://www.cel3interactive.com/#fit"
-                  onClick={() => setOpen(false)}
-                  className={[
-                    "mt-4 block text-center rounded-full px-5 py-3 text-sm",
-                    "site-navigation-cta",
-                    "hover:bg-[rgba(var(--accent),0.95)] hover:border-transparent",
-                  ].join(" ")}
-                >
-                  Start Discovery
-                </Link>
-              </div>
-            </div>
-          </Container>
-
-          <style>{`
-            @keyframes navSweep {
-              0% { transform: translateX(0); opacity: 0; }
-              15% { opacity: .55; }
-              50% { opacity: .75; }
-              85% { opacity: .55; }
-              100% { transform: translateX(520px); opacity: 0; }
-            }
-          `}</style>
-        </div>
-      </div>
-
-    </div>
-  );
+import { useEffect, useRef, useState } from "react";
+import { Container } from "@/components/layout/Container";
+import { Logo } from "@/components/brand/Logo";
+import { NAV_LINKS, PILLAR_LINKS } from "@/lib/siteLinks";
+import { trackConversion } from "@/lib/marketing/events";
+export function NavBar({ navigationOrigin = "" }: { navigationOrigin?: string }) {
+  const pathname = usePathname(), rootRef = useRef<HTMLDivElement>(null), capabilityButton = useRef<HTMLButtonElement>(null), mobileButton = useRef<HTMLButtonElement>(null);
+  const [scrolled, setScrolled] = useState(false), [open, setOpen] = useState(false), [capabilitiesOpen, setCapabilitiesOpen] = useState(false);
+  const href = (path: string) => path.startsWith("/") ? `${navigationOrigin}${path}` : path;
+  useEffect(() => { const update = () => setScrolled(window.scrollY > 10); const frame = window.requestAnimationFrame(update); window.addEventListener("scroll", update, { passive: true }); return () => { window.cancelAnimationFrame(frame); window.removeEventListener("scroll", update); }; }, []);
+  useEffect(() => { const frame = window.requestAnimationFrame(() => { setOpen(false); setCapabilitiesOpen(false); }); return () => window.cancelAnimationFrame(frame); }, [pathname]);
+  useEffect(() => { const close = (event: KeyboardEvent) => { if (event.key !== "Escape") return; if (capabilitiesOpen) { setCapabilitiesOpen(false); capabilityButton.current?.focus(); } if (open) { setOpen(false); mobileButton.current?.focus(); } }; const outside = (event: MouseEvent) => { if (!rootRef.current?.contains(event.target as Node)) setCapabilitiesOpen(false); }; window.addEventListener("keydown", close); document.addEventListener("mousedown", outside); return () => { window.removeEventListener("keydown", close); document.removeEventListener("mousedown", outside); }; }, [capabilitiesOpen, open]);
+  useEffect(() => { if (!open) return; const before = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden"; return () => { document.documentElement.style.overflow = before; }; }, [open]);
+  return <div ref={rootRef} className="site-navigation fixed inset-x-0 top-0 z-50" data-scrolled={scrolled || open}>
+    {open && <button type="button" aria-label="Close navigation backdrop" onClick={() => setOpen(false)} className="fixed inset-0 top-[72px] bg-black/60 lg:hidden" />}
+    <header className="site-navigation-bar relative"><Container><div className="flex h-[72px] items-center justify-between gap-5"><Logo className="site-navigation-logo" href={href("/")} />
+      <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
+        <div className="relative" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setCapabilitiesOpen(false); }}><button ref={capabilityButton} type="button" aria-expanded={capabilitiesOpen} aria-controls="capability-navigation" onClick={() => setCapabilitiesOpen(value => !value)} className="site-navigation-link flex items-center gap-2 py-3 text-sm">Capabilities <span aria-hidden="true">⌄</span></button>{capabilitiesOpen && <div id="capability-navigation" className="site-navigation-panel absolute left-0 top-full w-[360px] rounded-xl p-2 shadow-xl"><ul>{PILLAR_LINKS.map(link => <li key={link.href}><Link href={href(link.href)} aria-current={pathname === link.href ? "page" : undefined} className="site-navigation-mobile-link block rounded-lg border-0 px-4 py-3 text-sm" onClick={() => setCapabilitiesOpen(false)}>{link.label}</Link></li>)}</ul></div>}</div>
+        {NAV_LINKS.filter(link => link.label !== "Capabilities").map(link => <Link key={link.href} href={href(link.href)} aria-current={pathname === link.href ? "page" : undefined} className="site-navigation-link py-3 text-sm">{link.label}</Link>)}
+        <Link href={href("/build-your-platform")} onClick={() => trackConversion("platform_builder_start")} className="site-navigation-cta rounded-lg px-4 py-2.5 text-sm font-semibold">Start a Project</Link>
+      </nav>
+      <button ref={mobileButton} type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(value => !value)} className="site-navigation-toggle flex h-10 w-10 items-center justify-center rounded-lg lg:hidden"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">{open ? <path d="m6 6 12 12M6 18 18 6" /> : <path d="M4 6h16M4 12h16M4 18h16" />}</svg></button>
+    </div></Container>
+    {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="site-navigation-panel max-h-[calc(100dvh-72px)] overflow-y-auto border-x-0 border-b-0 px-6 py-6 lg:hidden"><div className="mx-auto max-w-6xl"><p className="site-navigation-muted mb-3 text-xs uppercase tracking-widest">Capabilities</p><ul className="space-y-1">{PILLAR_LINKS.map(link => <li key={link.href}><Link href={href(link.href)} onClick={() => setOpen(false)} className="site-navigation-mobile-link block rounded-lg border-0 px-3 py-3 text-sm">{link.label}</Link></li>)}</ul><div className="mt-5 grid grid-cols-2 gap-2 border-t border-[var(--nav-border)] pt-4">{NAV_LINKS.filter(link => link.label !== "Capabilities").map(link => <Link key={link.href} href={href(link.href)} onClick={() => setOpen(false)} className="site-navigation-mobile-link rounded-lg px-3 py-3 text-sm">{link.label}</Link>)}</div><Link href={href("/build-your-platform")} onClick={() => { setOpen(false); trackConversion("platform_builder_start"); }} className="site-navigation-cta mt-5 block rounded-lg px-4 py-3 text-center text-sm font-semibold">Start a Project</Link><div className="mt-5 flex flex-wrap gap-5 text-xs"><Link className="site-navigation-link" href="https://apps.cel3interactive.com">App Hub</Link><Link className="site-navigation-link" href={href("/portal")}>Client Portal</Link><Link className="site-navigation-link" href={href("/assessment")} onClick={() => trackConversion("assessment_cta_click")}>Discovery assessment</Link></div></div></nav>}
+    </header>
+  </div>;
 }

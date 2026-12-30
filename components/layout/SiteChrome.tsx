@@ -20,7 +20,7 @@ function shouldShowSiteChrome(pathname: string) {
   return !CHROME_EXCLUDED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 
-export function SiteChrome({ children }: { children: ReactNode }) {
+export function SiteChrome({ children, navigationOrigin }: { children: ReactNode; navigationOrigin?: string }) {
   const pathname = usePathname() || "/";
 
   if (!shouldShowSiteChrome(pathname)) return <>{children}</>;
@@ -28,9 +28,9 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <MotionProvider>
       <div className="site-chrome min-h-screen bg-black text-white">
-        <NavBar />
+        <NavBar navigationOrigin={navigationOrigin} />
         {children}
-        <Footer />
+        <Footer navigationOrigin={navigationOrigin} />
       </div>
     </MotionProvider>
   );

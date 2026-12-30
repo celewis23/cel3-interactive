@@ -1,0 +1,14 @@
+@keyframes architecture-flow { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: no-preference) {
+  .architecture-flow { stroke-dasharray: 4 6; animation: architecture-flow 2s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .marketing-site *, .site-navigation *, .architecture-flow { animation: none !important; transition-duration: 0.01ms !important; }
+}
+.marketing-site a:focus-visible, .marketing-site button:focus-visible, .marketing-site input:focus-visible,
+.marketing-site select:focus-visible, .marketing-site textarea:focus-visible, .marketing-site summary:focus-visible {
+  outline: 2px solid #7dd3fc; outline-offset: 4px;
+}
+.marketing-table-scroll { overflow-x: auto; }
+.marketing-table-scroll:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
