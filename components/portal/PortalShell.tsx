@@ -181,12 +181,12 @@ export default function PortalShell({
 
       {/* Top bar */}
       <header className={headerClass}>
-        <div className="max-w-[1800px] mx-auto px-4 lg:px-10 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-6">
+        <div className="max-w-[1800px] mx-auto px-4 lg:px-10 h-14 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 md:grid-cols-[minmax(9rem,1fr)_minmax(0,max-content)_minmax(9rem,1fr)]">
             <Link href="/portal" className={brandClass}>
               CEL3 <span className="text-sky-400">Interactive</span>
             </Link>
-            <nav className="hidden md:flex items-center gap-0.5">
+          <div className="hidden min-w-0 overflow-x-auto md:block">
+            <nav aria-label="Client portal navigation" className="flex w-max min-w-full items-center justify-center gap-0.5">
               {NAV.map((item) => {
                 const isActive =
                   item.href === "/portal"
@@ -196,7 +196,7 @@ export default function PortalShell({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
+                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-sm transition-colors ${
                       isActive
                         ? "bg-sky-500/10 text-sky-400"
                         : theme === "light"
@@ -215,7 +215,7 @@ export default function PortalShell({
               })}
             </nav>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={() => setTheme((prev) => prev === "dark" ? "light" : "dark")}
@@ -313,7 +313,8 @@ export default function PortalShell({
 
       {/* Mobile nav */}
       <div className={mobileHeaderClass}>
-        <div className="flex gap-1 overflow-x-auto">
+        <nav aria-label="Client portal navigation" className="overflow-x-auto">
+        <div className="flex w-max min-w-full justify-center gap-1">
           {NAV.map((item) => {
             const isActive =
               item.href === "/portal"
@@ -341,6 +342,7 @@ export default function PortalShell({
             );
           })}
         </div>
+        </nav>
       </div>
 
       <main className="flex-1 max-w-[1800px] w-full mx-auto px-4 lg:px-10 py-8">{children}</main>

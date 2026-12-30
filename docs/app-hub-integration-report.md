@@ -1,5 +1,7 @@
 # App Hub integration reports
 
+December 30, 2026: [Centered client portal navigation and refreshed Android/Windows owner/client App Hub releases](centered-portal-navigation.md). All four stable releases independently validated; responsive light/dark layout, signed update/download checks, and native regressions passed.
+
 December 25, 2026: [Windows automatic reopening after future updates and persistent native notification deduplication](update-behavior.md), published for both owner/client Windows and Android apps.
 
 December 25, 2026: [Removed redundant install links from all owner/client app views and published updated Android and Windows packages](install-link-removal.md).

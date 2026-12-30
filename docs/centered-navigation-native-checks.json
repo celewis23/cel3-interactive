@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-12-30T17:01:59.137Z",
+  "androidBuildAndLint": "passed: 139 tasks",
+  "windowsBuilds": "passed: console and portal EXE/MSI",
+  "nativeRegression": "passed in fresh isolated profile",
+  "hubSecurityTests": 30,
+  "actualDeviceUpgrade": "not performed"
+}

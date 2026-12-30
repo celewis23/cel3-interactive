@@ -1,0 +1,132 @@
+{
+  "createdAt": "2026-12-30T04:30:57.093Z",
+  "releases": [
+    {
+      "slug": "cel3-console",
+      "id": "c72157ab-455c-491e-9abc-080a187a3ecb",
+      "status": "published",
+      "channels": [
+        "internal",
+        "stable"
+      ],
+      "versionName": "1.3.4",
+      "versionCode": 9,
+      "validation": {
+        "status": "passed",
+        "result": {
+          "sha256": "d08bcc353f651d6163ed32b45fa4af5bc1450bd913e727b4f790627356457e38",
+          "sizeBytes": 4937842,
+          "debuggable": false,
+          "packageName": "com.cel3.meterwise",
+          "versionCode": 9,
+          "versionName": "1.3.4",
+          "architectures": [],
+          "minimumSdkVersion": 26,
+          "signatureVerified": true,
+          "signingCertificateSha256": "1f4296d58e6b2b04e715bc683b9f628d83c34b2e29ab8c86f07243c530d86367"
+        },
+        "completed_at": "2026-12-30T16:51:59.251Z"
+      }
+    },
+    {
+      "slug": "cel3-client-portal",
+      "id": "e55ac6d1-a365-48cd-8b32-4f17ad18569b",
+      "status": "published",
+      "channels": [
+        "internal",
+        "stable"
+      ],
+      "versionName": "1.0.3",
+      "versionCode": 4,
+      "validation": {
+        "status": "passed",
+        "result": {
+          "sha256": "5f297168d0c0b17a240e7294ffb022af87b834eec750ed14723b6a93198c94b4",
+          "sizeBytes": 4938058,
+          "debuggable": false,
+          "packageName": "com.cel3.portal",
+          "versionCode": 4,
+          "versionName": "1.0.3",
+          "architectures": [],
+          "minimumSdkVersion": 26,
+          "signatureVerified": true,
+          "signingCertificateSha256": "1f4296d58e6b2b04e715bc683b9f628d83c34b2e29ab8c86f07243c530d86367"
+        },
+        "completed_at": "2026-12-30T16:52:01.036Z"
+      }
+    },
+    {
+      "slug": "cel3-console-windows",
+      "id": "c6466fab-0cf1-495b-84b0-a067f3340bc2",
+      "status": "published",
+      "channels": [
+        "internal",
+        "stable"
+      ],
+      "versionName": "1.0.3",
+      "versionCode": 4,
+      "validation": {
+        "status": "passed",
+        "result": {
+          "sha256": "feff67f885f596dc082facbafb0c5003f2d61ddb92ca1a84bda94b05d53ac9ed",
+          "platform": "windows",
+          "sizeBytes": 49164288,
+          "packageName": "com.cel3.console.windows",
+          "upgradeCode": "{C1294A36-FA93-4211-A518-539F5A094C17}",
+          "versionCode": 4,
+          "versionName": "1.0.3",
+          "architectures": [
+            "x64"
+          ],
+          "payloadSha256": "00d20488dfc27626894edda8d5734da3ec68e744ad01c5e76b57e63dbdfb08f2",
+          "installerFormat": "msi",
+          "payloadVerified": true,
+          "signatureVerified": false,
+          "authenticodeStatus": "unsigned",
+          "buildConfiguration": "Release",
+          "minimumWindowsBuild": 19041,
+          "publisherProtection": "hub_manifest",
+          "signingCertificateSha256": null
+        },
+        "completed_at": "2026-12-30T16:52:14.719Z"
+      }
+    },
+    {
+      "slug": "cel3-client-portal-windows",
+      "id": "0483500f-c3f2-4470-9a0f-f6cded62c1d5",
+      "status": "published",
+      "channels": [
+        "internal",
+        "stable"
+      ],
+      "versionName": "1.0.3",
+      "versionCode": 4,
+      "validation": {
+        "status": "passed",
+        "result": {
+          "sha256": "4d673eda310f8f4485c9600c88b8b8848fcdaa99a9bd08910337c7ff0b7e7b3b",
+          "platform": "windows",
+          "sizeBytes": 49164288,
+          "packageName": "com.cel3.portal.windows",
+          "upgradeCode": "{72816373-DC23-4B6C-AB72-612033C6B637}",
+          "versionCode": 4,
+          "versionName": "1.0.3",
+          "architectures": [
+            "x64"
+          ],
+          "payloadSha256": "2e8b776aee9e1d5b41c0891247590f19098309f16a18d96b37a25c3710ad21eb",
+          "installerFormat": "msi",
+          "payloadVerified": true,
+          "signatureVerified": false,
+          "authenticodeStatus": "unsigned",
+          "buildConfiguration": "Release",
+          "minimumWindowsBuild": 19041,
+          "publisherProtection": "hub_manifest",
+          "signingCertificateSha256": null
+        },
+        "completed_at": "2026-12-30T16:52:26.296Z"
+      }
+    }
+  ],
+  "publishedAt": "2026-12-30T16:54:44.379Z"
+}

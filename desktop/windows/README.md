@@ -3,7 +3,7 @@
 Native C#/.NET 10 WinForms hosts using Microsoft Edge WebView2. Open either `Console/Cel3.OwnerConsole.csproj` or `Portal/Cel3.ClientPortal.csproj` in a Visual Studio version that supports the installed .NET SDK, or build with the CLI. Mac native packaging is deferred.
 
 ```powershell
-./desktop/windows/build.ps1 -Version 1.0.2 -VersionCode 3
+./desktop/windows/build.ps1 -Version 1.0.3 -VersionCode 4
 ```
 
 The build creates self-contained x64 EXEs and genuine per-user MSI installers under `output/console` and `output/portal`. The MSI builder uses Windows Installer APIs and MakeCAB; no installer extension or paid packaging tool is required. Microsoft Edge WebView2 Runtime must be installed on the target computer. Initial installers have no Authenticode certificate and are labeled unsigned beta in App Hub.

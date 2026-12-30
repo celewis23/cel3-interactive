@@ -1,4 +1,4 @@
-param([string]$Version='1.0.2',[int]$VersionCode=3,[string]$OfflineFeed)
+param([string]$Version='1.0.3',[int]$VersionCode=4,[string]$OfflineFeed)
 $ErrorActionPreference='Stop'
 foreach($app in @('console','portal')) {
   $project=if($app -eq 'console'){'Console/Cel3.OwnerConsole.csproj'}else{'Portal/Cel3.ClientPortal.csproj'}

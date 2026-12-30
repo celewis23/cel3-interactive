@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-30T16:55:28.647Z",
+  "results": [
+    {
+      "slug": "cel3-console",
+      "releaseId": "c72157ab-455c-491e-9abc-080a187a3ecb",
+      "versionName": "1.3.4",
+      "versionCode": 9,
+      "previousVersionOfferedUpdate": true,
+      "publisherSignatureVerified": true,
+      "downloadSha256Verified": true,
+      "currentVersionNoUpdate": true,
+      "ownerGateEnforced": true
+    },
+    {
+      "slug": "cel3-client-portal",
+      "releaseId": "e55ac6d1-a365-48cd-8b32-4f17ad18569b",
+      "versionName": "1.0.3",
+      "versionCode": 4,
+      "previousVersionOfferedUpdate": true,
+      "publisherSignatureVerified": true,
+      "downloadSha256Verified": true,
+      "currentVersionNoUpdate": true,
+      "ownerGateEnforced": false
+    },
+    {
+      "slug": "cel3-console-windows",
+      "releaseId": "c6466fab-0cf1-495b-84b0-a067f3340bc2",
+      "versionName": "1.0.3",
+      "versionCode": 4,
+      "previousVersionOfferedUpdate": true,
+      "publisherSignatureVerified": true,
+      "downloadSha256Verified": true,
+      "currentVersionNoUpdate": true,
+      "ownerGateEnforced": true
+    },
+    {
+      "slug": "cel3-client-portal-windows",
+      "releaseId": "0483500f-c3f2-4470-9a0f-f6cded62c1d5",
+      "versionName": "1.0.3",
+      "versionCode": 4,
+      "previousVersionOfferedUpdate": true,
+      "publisherSignatureVerified": true,
+      "downloadSha256Verified": true,
+      "currentVersionNoUpdate": true,
+      "ownerGateEnforced": false
+    }
+  ]
+}

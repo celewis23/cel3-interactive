@@ -1,4 +1,4 @@
-param([ValidateSet('console','portal')][string]$App = 'console', [string]$Version = '1.0.2', [int]$VersionCode = 3)
+param([ValidateSet('console','portal')][string]$App = 'console', [string]$Version = '1.0.3', [int]$VersionCode = 4)
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+$' -or $VersionCode -lt 1) { throw 'Invalid version' }
 $owner = $App -eq 'console'
