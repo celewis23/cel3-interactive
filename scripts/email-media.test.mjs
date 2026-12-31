@@ -23,6 +23,39 @@ const preview = load("lib/gmail/attachment-preview.ts");
 const imagePreview = load("lib/gmail/image-preview.ts", { sharp });
 const image = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j9WQAAAAASUVORK5CYII=", "base64");
 const imageHtml = `<img src="data:image/png;base64,${image.toString("base64")}" alt="test">`;
+const viewHelpers = load("lib/gmail/emailViewHelpers.ts", { luxon: {} });
+
+test("embedded image references support quoted, unquoted, encoded and linked MIME IDs", () => {
+  const attachment = { attachmentId: "part:1.2", filename: "logo.png", mimeType: "image/png", size: image.length, contentId: "logo@example.com", inline: true };
+  const expected = "/api/admin/email/attachment/message/part%3A1.2?inline=1";
+  for (const html of [
+    '<img src="cid:logo@example.com">', "<img src='cid:logo@example.com'>", '<img SRC = cid:logo@example.com>',
+    '<a href="CID:%3Clogo%40example.com%3E">View image</a>', '<td background="cid:logo@example.com">',
+    "<div style=\"background-image:url('cid:logo@example.com')\">", '<style>.logo{background:url(cid:logo@example.com)}</style>',
+  ]) {
+    const resolved = viewHelpers.resolveCidReferences(html, "message", [attachment]);
+    assert.ok(resolved.includes(expected), html);
+    assert.doesNotMatch(resolved, /cid:/i);
+  }
+  const unknown = '<img src="cid:missing"><a href="https://example.com/image.png">External</a>';
+  assert.equal(viewHelpers.resolveCidReferences(unknown, "message", [attachment]), unknown);
+});
+
+test("Content-Location references resolve to the message attachment, including image links", () => {
+  const attachment = { attachmentId: "part:2", filename: "photo.png", mimeType: "image/png", size: image.length, contentLocation: "images/photo.png", inline: true };
+  const html = '<a href="images/photo.png"><img src="images/photo.png"></a>';
+  const resolved = viewHelpers.resolveCidReferences(html, "message", [attachment]);
+  assert.equal((resolved.match(/\/api\/admin\/email\/attachment\/message\/part%3A2\?inline=1/g) ?? []).length, 2);
+});
+
+test("in-console preview only matches a known attachment on the current origin and message", () => {
+  const attachment = { attachmentId: "part:1", filename: "photo.png", mimeType: "image/png", size: image.length, inline: true };
+  const path = "/api/admin/email/attachment/message/part%3A1?inline=1";
+  assert.equal(viewHelpers.attachmentForLink(path, "https://example.com", "message", [attachment]), attachment);
+  for (const href of [`https://evil.example${path}`, path.replace("/message/", "/other-message/"), path.replace("part%3A1", "part%3A99"), "javascript:alert(1)"]) {
+    assert.equal(viewHelpers.attachmentForLink(href, "https://example.com", "message", [attachment]), undefined);
+  }
+});
 
 test("MIME parser recovers separate inline images and file attachments, including Unicode names", async () => {
   const raw = mime.buildRawMessage({ to: "reader@example.com", subject: "Photos — café", htmlBody: `<p>Hello</p>${imageHtml}${imageHtml}`,
@@ -172,6 +205,18 @@ test("embedded attachments work for nested and root parts without download token
     assert.equal(attachment.contentId, "logo");
     assert.deepEqual((await api.getVerifiedAttachment("message", attachment.attachmentId)).data, image);
   }
+});
+
+test("MIME Content-Location images are retained as inline attachments even without a filename", async () => {
+  const part = { partId: "0.2", mimeType: "image/png", headers: [{ name: "Content-Location", value: "images/photo.png" }], body: { data: image.toString("base64url"), size: image.length } };
+  const api = gmailApi({ users: {
+    threads: { get: async () => ({ data: { messages: [{ payload: { parts: [part] } }] } }) },
+    messages: { get: async () => ({ data: { payload: { parts: [part] } } }) },
+  } });
+  const attachment = (await api.getThread("thread")).messages[0].attachments[0];
+  assert.equal(attachment.inline, true);
+  assert.equal(attachment.contentLocation, "images/photo.png");
+  assert.deepEqual((await api.getVerifiedAttachment("message", attachment.attachmentId)).data, image);
 });
 
 test("TIFF labeled as JPEG gets a browser preview; downloads keep the exact original", async () => {

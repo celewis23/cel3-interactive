@@ -27,17 +27,47 @@ export function attachmentUrl(messageId: string, att: GmailAttachment, inline = 
   return `/api/admin/email/attachment/${encodeURIComponent(messageId)}/${encodeURIComponent(att.attachmentId)}?${p}`;
 }
 
-/** Replace cid: image references in HTML with proxied attachment URLs */
+function normalizeContentId(value: string): string {
+  let result = value.trim().replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&amp;/gi, "&");
+  try { result = decodeURIComponent(result); } catch { /* Some senders use literal percent signs. */ }
+  return result.replace(/^<|>$/g, "").trim();
+}
+
+/** Resolve MIME images and links without relying on a sender's quote style. */
 export function resolveCidReferences(
   html: string,
   messageId: string,
   attachments: GmailAttachment[]
 ): string {
-  return html.replace(/src="cid:([^"]+)"/gi, (_match, cid) => {
-    const att = attachments.find((a) => a.contentId === cid || a.contentId === cid.trim());
-    if (!att) return `src=""`;
-    return `src="${attachmentUrl(messageId, att, true)}"`;
-  });
+  const resolve = (value: string) => {
+    const reference = value.trim();
+    const isCid = /^cid:/i.test(reference);
+    const id = normalizeContentId(isCid ? reference.slice(4) : reference);
+    const att = attachments.find(a => isCid
+      ? !!a.contentId && normalizeContentId(a.contentId) === id
+      : !!a.contentLocation && normalizeContentId(a.contentLocation) === id);
+    // Keep unmatched references intact rather than requesting the app page as an empty image URL.
+    return att ? `${attachmentUrl(messageId, att, true).split("?")[0]}?inline=1` : null;
+  };
+  const attributes = html.replace(/(\s(?:src|href|background)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi,
+    (match, prefix, doubleQuoted, singleQuoted, unquoted) => {
+      const url = resolve(doubleQuoted ?? singleQuoted ?? unquoted);
+      return url ? `${prefix}"${url}"` : match;
+    });
+  return attributes.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)'"\u0000]+))\s*\)/gi,
+    (match, doubleQuoted, singleQuoted, unquoted) => {
+      const url = resolve(doubleQuoted ?? singleQuoted ?? unquoted);
+      return url ? `url("${url}")` : match;
+    });
+}
+
+/** Only intercept links to a verified attachment belonging to this message. */
+export function attachmentForLink(href: string, origin: string, messageId: string, attachments: GmailAttachment[]): GmailAttachment | undefined {
+  try {
+    const url = new URL(href, origin);
+    if (url.origin !== new URL(origin).origin) return undefined;
+    return attachments.find(att => url.pathname === attachmentUrl(messageId, att).split("?")[0]);
+  } catch { return undefined; }
 }
 
 export function escapeHtml(value: string): string {

@@ -96,7 +96,7 @@ function MessageCard({
       {!collapsed && (
         <div className="border-t border-white/5">
           {message.bodyHtml ? (
-            <EmailBody html={resolveCidReferences(message.bodyHtml, message.id, message.attachments)} />
+            <EmailBody html={resolveCidReferences(message.bodyHtml, message.id, message.attachments)} messageId={message.id} attachments={message.attachments} />
           ) : (
             <pre className="bg-white px-5 py-4 whitespace-pre-wrap text-sm text-gray-900 font-sans leading-relaxed">
               {message.bodyText}

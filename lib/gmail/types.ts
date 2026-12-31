@@ -18,6 +18,8 @@ export type GmailAttachment = {
   size: number;
   /** Content-ID (without angle brackets) for inline images referenced as cid:xxx */
   contentId?: string;
+  /** MIME Content-Location used by some senders instead of a cid: URL. */
+  contentLocation?: string;
   inline: boolean;
 };
 

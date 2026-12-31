@@ -38,11 +38,12 @@ import type { GmailAttachment } from "./types";
 
 function attachmentFromPart(payload: gmail_v1.Schema$MessagePart): GmailAttachment | null {
   const disposition = getHeader(payload.headers ?? [], "content-disposition").toLowerCase();
-  const contentId = getHeader(payload.headers ?? [], "content-id").replace(/^<|>$/g, "");
+  const contentId = getHeader(payload.headers ?? [], "content-id").trim().replace(/^<|>$/g, "");
+  const contentLocation = getHeader(payload.headers ?? [], "content-location").trim();
   const filename = payload.filename ?? "";
   const isAttachment = disposition.startsWith("attachment");
   const hasBody = !!payload.body?.attachmentId || typeof payload.body?.data === "string";
-  if (!hasBody || !(isAttachment || disposition.startsWith("inline") || filename || contentId)) return null;
+  if (!hasBody || !(isAttachment || disposition.startsWith("inline") || filename || contentId || contentLocation)) return null;
   // Gmail download tokens change between requests; MIME part IDs are immutable.
   const reference = payload.partId != null ? `part:${payload.partId}` : payload.body?.attachmentId;
   if (!reference) return null;
@@ -52,7 +53,8 @@ function attachmentFromPart(payload: gmail_v1.Schema$MessagePart): GmailAttachme
     mimeType: payload.mimeType ?? "application/octet-stream",
     size: payload.body?.size ?? 0,
     contentId: contentId || undefined,
-    inline: !!contentId && !isAttachment,
+    contentLocation: contentLocation || undefined,
+    inline: !!(contentId || contentLocation) && !isAttachment,
   };
 }
 
