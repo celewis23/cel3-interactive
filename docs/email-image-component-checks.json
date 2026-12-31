@@ -1,0 +1,13 @@
+{
+  "inlineImage": true,
+  "privateImageLinkPreview": true,
+  "imageClickPreview": true,
+  "noExternalAuthenticationLoss": true,
+  "externalLinkOpens": true,
+  "noReferrer": true,
+  "scriptsBlocked": true,
+  "unsafeLinksBlocked": true,
+  "mobileNoOverflow": true,
+  "attachmentReads": 5,
+  "pageErrors": 0
+}

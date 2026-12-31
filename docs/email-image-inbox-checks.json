@@ -1,0 +1,17 @@
+{
+  "deployment": "dpl_AFshQzviDr1NhuQ3B9y9y45kDmsD",
+  "origin": "https://cel3-interactive-inuw3lf1w-cls-projects-d55444a4.vercel.app",
+  "actualAdminInbox": true,
+  "syntheticMessageOnly": true,
+  "privateImageLoads": true,
+  "privateImageLinkPreview": true,
+  "imageClickPreview": true,
+  "previewStaysInConsole": true,
+  "externalLinkTarget": true,
+  "noReferrer": true,
+  "scriptsBlocked": true,
+  "mobileNoOverflow": true,
+  "newPageErrors": 0,
+  "preExistingAdminHydrationWarnings": 1,
+  "checkedAt": "2026-12-31T22:51:59.836Z"
+}
